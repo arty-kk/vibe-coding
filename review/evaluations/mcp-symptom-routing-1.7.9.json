@@ -16,7 +16,27 @@
       "cases": 12
     },
     "local_candidate_controls": 4,
-    "local_candidate_studio_plan": "web-page-architecture"
+    "local_candidate_studio_plan": "web-page-architecture",
+    "marketplace_package": {
+      "version": "1.7.9",
+      "sha256": "d8dbeb32280a5734ce006163449a5fd758c4552ef04b49f13cd0e798ceb95224",
+      "registered_mcp_url": "https://vibe-coding-library.swift-seal-1081.chatgpt.site/library/mcp",
+      "registered_endpoint_tools": [
+        "search_workflows",
+        "get_workflow",
+        "get_website_plan_workflow"
+      ],
+      "successful_workflow_calls": [
+        {
+          "name": "get_workflow",
+          "workflow": "cache-invalidation-audit"
+        },
+        {
+          "name": "get_website_plan_workflow",
+          "workflow": "web-page-architecture"
+        }
+      ]
+    }
   },
   "changes": {
     ".github/workflows/mcp-library.yml": {
@@ -1167,6 +1187,22 @@
       "before": "544bb37fdcb81e6ba60e7189ef9f0e2a7f5edea33cc925c7e6be1a3861a5a16b",
       "after": "3d86139550fb7f9af4889222cec1bac07ffa92cf955146673e9c99744842c7aa"
     },
+    "plugins/vibe-coding-library/.claude-plugin/plugin.json": {
+      "before": "472a18bb1899f94feae0b36cff6c7d39442eb5c36c45ddbbfc605d574502b928",
+      "after": "ea9a6b3a7cc1906544edcc04a22e6df1296bd526df3672b258269f8fb1556fec"
+    },
+    "plugins/vibe-coding-library/.codex-plugin/plugin.json": {
+      "before": "fbb95ef804917c4442feddca49d771c04a4f578ba302f4696642edd827987133",
+      "after": "edabbf9d57c866d660c67a441bcf6f00b820ccc8131759147733de8fc2d02821"
+    },
+    "plugins/vibe-coding-library/README.md": {
+      "before": "c94993fc943ac4518d95280ed65c43b489afc332ec670eb4e2b3eeb11fe51cbf",
+      "after": "6bf20f0f60841b4e54e6a46a4b064f38b4be8d2e9932cb0964928a179b52f7e9"
+    },
+    "plugins/vibe-coding-library/plugin.json": {
+      "before": "c0f5ed58a9d387b98c3b93a42e9f3f45badf5aae6a46f64a4a518c8f984fbedf",
+      "after": "6667c3bc49e30c46aac14c56561de0df063e88fe7e78732844f65ca76bb2ec58"
+    },
     "plugins/vibe-coding/CATALOG.html": {
       "before": "56b877f886dfc0fcce34f8bd7368a672691e40fafb984207585059cb5e21da5f",
       "after": "570f4a5c144702dc6e9ee07d4aff08644927da73a9c3ebf91f5bc9b8e4dc8576"
@@ -1183,6 +1219,10 @@
       "before": "05028ecdee7f91a84dc31bbe79c61d76fa8d1d106e99859ffe86f62c170ce31e",
       "after": "4c8a8c6d5a5c91b684455058fff9685d3641be65f12f13246f3ad67fefb5b1c8"
     },
+    "scripts/package_openai_mcp.py": {
+      "before": "f4d23307c01573d142c274430483a7801d6793a2f35f49de533ea06223f02423",
+      "after": "0b86f5ec70be1d7fea5e6d8ea05576641c7050916ce3647e6892b3ef6eeaed5d"
+    },
     "site/catalog-engine.js": {
       "before": "14a8d2ecc95a3ed9d4a07034a9081336c82fd55421777fd357ab885293a5423b",
       "after": "87058f8afdb03c216359dcdc20f5df817751de7660de356774b16fe0498c4100"
@@ -1190,6 +1230,10 @@
     "tests/test_evaluations.py": {
       "before": "0c9be3f44b1e6d714e375ec01de2ef83d5518ffa1019d8781e862e8d0e9e56fa",
       "after": "b518fc55284f26b46057228deca278b4816c3f929b7794572e60a0479e852942"
+    },
+    "tests/test_mcp_distribution.py": {
+      "before": "3ceb7c90a8b5e7b0f280d2ad153dbc5cc57a18260303653818342ada517010bd",
+      "after": "af62e7fcd996ab0ffe47301e0c457c2d3ab450f3a6fc7a9c4a3983aaee63cd49"
     },
     "tests/test_site_search.cjs": {
       "before": "2d5534bcf99c81894a5d45c89ab9d64649901fd7994f982a17d9047e45524afc",

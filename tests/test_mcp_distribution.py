@@ -52,6 +52,26 @@ class MCPDistributionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     distribution.package(Path(directory)/'package.zip', url)
 
+    def test_existing_listing_keeps_its_registered_mcp_url_in_both_manifests(self):
+        registered = 'https://existing.example.invalid/library/mcp'
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)/'package.zip'
+            result = distribution.package(
+                output, 'https://example.invalid/demo.mp4', mcp_url=registered
+            )
+            self.assertEqual(result['mcp_url'], registered)
+            with zipfile.ZipFile(output) as archive:
+                for name, transport in [('mcp.json', 'streamable-http'), ('.mcp.json', 'http')]:
+                    manifest = json.loads(archive.read('vibe-coding-library/' + name))
+                    self.assertEqual(manifest['mcpServers']['vibe-library'], {
+                        'type': transport, 'url': registered
+                    })
+            with self.assertRaises(ValueError):
+                distribution.package(
+                    output, 'https://example.invalid/demo.mp4', force=True,
+                    mcp_url='https://user:secret@example.invalid/library/mcp'
+                )
+
     def test_marketplaces_offer_both_variants_with_consistent_source_paths(self):
         codex = json.loads((ROOT/'.agents/plugins/marketplace.json').read_text(encoding='utf-8'))
         claude = json.loads((ROOT/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'))

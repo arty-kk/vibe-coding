@@ -1,6 +1,6 @@
 # Vibe Coding Library
 
-Engineering methods for any coding agent supporting MCP over Streamable HTTP. Search 260 workflow entries from the task goal and load the current prompt with its domain instructions, required references and conditional next steps. Instructions and client distribution share version 1.7.2.
+Engineering methods for any coding agent supporting MCP over Streamable HTTP. Search 260 workflow entries from the task goal and load the current prompt with its domain instructions, required references and conditional next steps. This distribution connects to MCP runtime 1.7.9 and serves the versioned 1.7.2 workflow instructions.
 
 Direct MCP use needs no native skill installation. The optional native packages expose `$vibe-library` in Codex and `/vibe-coding-library:vibe-library` in Claude Code. Search supports English, Spanish, Russian and Simplified Chinese; technical purposes and instructions are English.
 
@@ -14,7 +14,9 @@ Select transport **Streamable HTTP**, authentication **None**. No publisher acco
 
 `search_workflows` accepts a short technical goal, symptom, title or ID, such as `fix stale cache after a write`. Results expose the individual purpose, operation, stable ID and match reason. Explicit filters are preserved; result language does not restrict corpus language. Body search is opt-in.
 
-`get_workflow` loads the ID with `host:generic` by default. `intent:requested` preserves the selected operation; `intent:improve` composes audit, already-authorized repair, relevant checks and repeated Patch Checking. This flag grants no permission. A known implementation starts at its implementation ID. Returned `execution` is an instruction outline, not execution state or a verdict.
+`get_workflow` accepts an ordinary task or symptom in `query` or a known workflow `id`. Use `host:generic` for any MCP client and select `intent:improve` when the user has authorized diagnosis and repair. The returned `execution` outlines the current step and when to load the next one.
+
+`get_website_plan_workflow` loads a method for planning site sections and enquiries, clarifying the offer, or choosing the stack and module boundaries. Choose the corresponding focus.
 
 Apply the text with your project tools and rules. Carry actual evidence between stages and fetch each reached next-step ID. Use `include_context:false` only while the same-version foundations and domain context remain available. Later prompts are not loaded in advance. Recheck corrections against the original patch boundary; only an actual final clean pass may emit the clean marker.
 
@@ -26,7 +28,7 @@ The MCP server reads its compiled public library. It has no repository, local-fi
 
 The complete offline Vibe Coding plugin remains available separately, with 49 local skills and all 260 recipes. The Library distribution uses one selection skill and retrieves the chosen instructions on demand.
 
-Use `response_format:workflow` on both tools for the current purposes and structured outline. Calls that omit the option retain the exact 1.5.1 response shape while still using current search and instruction content; this keeps previously published schemas working during continuous review.
+Use `response_format:workflow` with `search_workflows` and exact-ID `get_workflow` calls to include purposes and structured outlines. Query-based `get_workflow` calls include the outline by default.
 
 Discover before searching when the topic is unknown:
 

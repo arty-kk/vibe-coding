@@ -26,7 +26,7 @@ def public_https(value):
             and parsed.password is None and not parsed.fragment and not any(c.isspace() for c in value))
 
 
-def package(output, demo_url, force=False):
+def package(output, demo_url, force=False, *, mcp_url=None):
     if output.is_relative_to(PLUGIN) or not public_https(demo_url):
         raise ValueError('Use an output outside the plugin and a public HTTPS video URL.')
     if output.exists() and not force:
@@ -43,6 +43,11 @@ def package(output, demo_url, force=False):
         raise ValueError('Use a stable public Streamable HTTP endpoint without credentials.')
     if compatibility != {'mcpServers': {'vibe-library': {'type': 'http', 'url': server['url']}}}:
         raise ValueError('Portable and compatibility endpoints must match.')
+    if mcp_url is not None:
+        if not public_https(mcp_url):
+            raise ValueError('Use a public HTTPS MCP URL without credentials.')
+        server['url'] = mcp_url
+        compatibility['mcpServers']['vibe-library']['url'] = mcp_url
     if codex.get('mcpServers') != './.mcp.json' or codex.get('skills') != './skills/':
         raise ValueError('Invalid compatibility resource paths.')
     for key in ('name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords'):
@@ -64,6 +69,9 @@ def package(output, demo_url, force=False):
     portable['extensions']['com.openai']['review'] = review
     codex.setdefault('extensions', {}).setdefault('com.openai', {})['review'] = copy.deepcopy(review)
     data = {name: (PLUGIN / name).read_bytes() for name in FILES}
+    if mcp_url is not None:
+        for name, value in [('mcp.json', mcp), ('.mcp.json', compatibility)]:
+            data[name] = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
     for name, value in [('plugin.json', portable), ('.codex-plugin/plugin.json', codex)]:
         data[name] = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -88,9 +96,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--demo-url', required=True)
+    parser.add_argument('--mcp-url', help='Keep the registered MCP URL when updating an existing listing.')
     parser.add_argument('--force', action='store_true')
     args = parser.parse_args()
     try:
-        print(json.dumps(package(args.output.resolve(), args.demo_url, args.force), indent=2))
+        print(json.dumps(package(args.output.resolve(), args.demo_url, args.force, mcp_url=args.mcp_url), indent=2))
     except (ValueError, OSError) as error:
         parser.error(str(error))
