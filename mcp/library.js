@@ -13,6 +13,10 @@ const actions = Object.fromEntries(MODES.map(mode => [mode, Object.values(librar
 let prepared;
 let bodies;
 
+function catalogError(code, message) {
+  return new Error(message, {cause: code});
+}
+
 function metadata(row, language) {
   const locale = library.locales[language];
   return {id: row.id, title: locale.titles[row.id], skill: row.skill, mode: row.mode,
@@ -32,9 +36,9 @@ function rankWorkflows(query, {skill = '', mode = '', full_text = false} = {}) {
 }
 
 export function searchWorkflows({query = '', skill, mode, topic, view = 'workflows', language = 'en', full_text = false, limit = 5, offset = 0}) {
-  if (skill && !SKILLS.includes(skill)) throw new Error('Unknown skill. Use a skill identifier returned by search_workflows.');
+  if (skill && !SKILLS.includes(skill)) throw catalogError('unknown_skill', 'Unknown skill. Use a skill identifier returned by search_workflows.');
   if (view === 'catalog' || topic && !discovery.byTopic.has(topic)) {
-    if (view === 'catalog' && query.trim()) throw new Error('Catalog view lists available keys. Leave query empty, choose a returned skill/topic key, then use view:workflows to search.');
+    if (view === 'catalog' && query.trim()) throw catalogError('invalid_catalog_query', 'Catalog view lists available keys. Leave query empty, choose a returned skill/topic key, then use view:workflows to search.');
     const catalog = discovery.catalog({skill, mode, topic, language});
     return {version: VERSION, instruction_version: INSTRUCTION_VERSION, language,
       total: view === 'catalog' ? (catalog.level === 'domains' ? catalog.domains.length : catalog.topics.length) : 0,
@@ -61,20 +65,28 @@ export function searchWorkflows({query = '', skill, mode, topic, view = 'workflo
 }
 
 function workflowForQuery(query) {
-  const [first, second] = rankWorkflows(query);
-  if (!first) throw new Error('No workflow matches that goal. Retry with one technical area and one symptom, or browse domains with search_workflows.');
-  if (second?.match.score === first.match.score) {
-    throw new Error('Several workflows match equally. Compare them with search_workflows or specify the goal or symptom more precisely.');
+  const ranked = rankWorkflows(query);
+  const [first, second] = ranked;
+  if (!first) throw catalogError('no_match', 'No workflow matches that goal. Search with one technical area and one concrete symptom, or browse domains with search_workflows.');
+  if (second?.match.score !== first.match.score) return first.entry.id;
+
+  const tied = ranked.filter(item => item.match.score === first.match.score);
+  const family = library.workflowSpec.families.find(item => item.audit === first.entry.id);
+  if (family) {
+    const members = new Set([family.audit, family.implement, ...family.checks.map(check => check.id)]);
+    if (tied.every(item => members.has(item.entry.id))) return family.audit;
   }
-  return first.entry.id;
+
+  const candidates = tied.slice(0, 4).map(({entry}) => `${entry.id} (${entry.mode})`).join(', ');
+  throw catalogError('ambiguous', `Several workflows match equally. Pick the workflow whose operation fits from ${candidates}, then pass its exact ID to get_workflow. Narrow the goal with search_workflows when you need more detail.`);
 }
 
 export function getWorkflow({id, query, language = 'en', host = 'generic', intent = 'requested', include_context = true}) {
   const hasId = id !== undefined;
-  if (hasId ? query !== undefined : !query?.trim()) throw new Error('Provide one workflow ID or one nonempty task description.');
+  if (hasId ? query !== undefined : !query?.trim()) throw catalogError('invalid_selector', 'Provide one workflow ID or one nonempty task description.');
   const identity = hasId ? id : workflowForQuery(query.trim());
   const row = byId.get(identity);
-  if (!row) throw new Error('Unknown workflow ID. Search the public library with search_workflows first.');
+  if (!row) throw catalogError('unknown_id', 'Unknown workflow ID. Search by technical goal with search_workflows, then load one of the returned IDs.');
   const foundation = ['references/workflow.md', 'references/cycles.md', `skills/${row.skill}/SKILL.md`];
   const paths = [...new Set([...(include_context ? foundation : []), row.path,
     ...row.dependencies.filter(path => include_context || !foundation.includes(path)),

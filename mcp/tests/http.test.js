@@ -69,10 +69,17 @@ for (const mode of ['legacy', 'auto']) {
         assert.equal(invalidPlan.isError, true);
       }
       for (const [query, id] of [
+        ['SQL', 'sql-databases-audit'],
+        ['cache', 'cache-invalidation-audit'],
+        ['MCP', 'mcp-server-audit'],
+        ['api contract', 'api-contract-evolution-audit'],
+        ['Storefront shows old price for several minutes after saving a new price, then updates on its own', 'cache-invalidation-audit'],
+        ['Review this patch and check what could break before it merges.', 'patch-checking'],
         ['Сделать красивый сайт с формой заявки', 'homepage-landing-build'],
         ['На телефоне главная разваливается и выглядит дёшево', 'homepage-landing-audit'],
         ['Бэкэнд глючит, иногда ответ не приходит', 'instant-backend-probe'],
-        ['Intermittent backend hang after clicking Send, no response arrives', 'instant-backend-probe']
+        ['Intermittent backend hang after clicking Send, no response arrives', 'instant-backend-probe'],
+        ['Diagnose intermittent backend request hanging after clicking Send, where the response never arrives', 'instant-backend-probe']
       ]) {
         const match = await connection.callTool({name:'get_workflow', arguments:{query}});
         assert.equal(match.structuredContent?.workflow.id, id, query);
@@ -82,7 +89,8 @@ for (const mode of ['legacy', 'auto']) {
         [{id:'api-audit', query:'api'}, /Provide one workflow ID/],
         [{query:'zzzz-unknown-technical-method'}, /No workflow matches/],
         [{query:'...'}, /No workflow matches/],
-        [{query:'deployment rollout'}, /Several workflows match equally/]
+        [{query:'deployment rollout'}, /feature-flags-rollout-audit.*kubernetes-rollout-failure-check/],
+        [{query:'authorization'}, /auth-permissions-audit.*rbac-abac-policy-audit/]
       ]) {
         const invalidQuery = await connection.callTool({name:'get_workflow', arguments:args});
         assert.equal(invalidQuery.isError, true);

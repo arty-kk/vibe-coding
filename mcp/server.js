@@ -57,8 +57,12 @@ function output(value, format) {
   return {structuredContent: value, content: [{type: 'text', text: JSON.stringify(value)}]};
 }
 
-function failure(tool, message) {
-  console.warn(JSON.stringify({event: 'tool_error', tool}));
+const requestErrorCodes = new Set(['invalid_catalog_query', 'unknown_skill', 'no_match', 'ambiguous', 'invalid_selector', 'unknown_id']);
+
+function failure(tool, error) {
+  const reason = requestErrorCodes.has(error?.cause) ? error.cause : 'internal';
+  const message = reason === 'internal' ? 'The workflow library could not complete this request. Try again.' : error.message;
+  console.warn(JSON.stringify({event: 'tool_error', tool, reason}));
   return {isError: true, content: [{type: 'text', text: message}]};
 }
 
@@ -89,11 +93,11 @@ export function buildServer() {
     try {
       const {searchWorkflows} = await import('./library.js');
       return output(searchWorkflows(args), args.response_format);
-    } catch (error) { return failure('search_workflows', error.message); }
+    } catch (error) { return failure('search_workflows', error); }
   });
   server.registerTool('get_workflow', {
     title: 'Load a workflow for ordinary software engineering work',
-    description: 'Load an engineering playbook before designing, planning, changing, diagnosing, verifying or reviewing software. Cover websites, codebases, database changes, access control, intermittent tests, reviews, compatibility and rollout. Pass one public goal or symptom in query, such as losing a draft when the connection drops or seeing an old price after saving. Pass a known ID to load a specific step. Apply the current method within the user’s scope. Use search_workflows when several methods fit.',
+    description: 'Load a workflow before designing a site, investigating a bug, changing software, reviewing a patch or preparing a release. Pass one short technical goal or symptom in query. Pass a known ID for an exact step. Use search_workflows for a broad topic or to find a method after a lookup fails. Apply the returned instructions within the user’s scope.',
     inputSchema: z.object({
       id: z.string().min(1).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional().describe('Pass a known workflow ID. Supply exactly one of id or query.'),
       query: z.string().trim().min(1).max(240).optional().describe('Describe one task or symptom in ordinary language. Keep the desired outcome and the distinguishing condition. Supply exactly one of query or id. Omit source code, credentials and personal data.'),
@@ -107,7 +111,7 @@ export function buildServer() {
     try {
       const {getWorkflow} = await import('./library.js');
       return output(getWorkflow(args), args.response_format ?? (args.query ? 'workflow' : 'legacy'));
-    } catch (error) { return failure('get_workflow', error.message); }
+    } catch (error) { return failure('get_workflow', error); }
   });
   server.registerTool('get_website_plan_workflow', {
     title: 'Load a website planning workflow',
@@ -122,7 +126,7 @@ export function buildServer() {
     try {
       const {getWorkflow} = await import('./library.js');
       return output(getWorkflow({id: websitePlans[focus], language, host}), 'workflow');
-    } catch (error) { return failure('get_website_plan_workflow', error.message); }
+    } catch (error) { return failure('get_website_plan_workflow', error); }
   });
   return server;
 }

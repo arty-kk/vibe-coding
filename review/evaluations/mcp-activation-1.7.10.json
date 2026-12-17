@@ -1,0 +1,1203 @@
+{
+  "runtime_version": "1.7.10",
+  "instruction_version": "1.7.2",
+  "date": "2026-12-18",
+  "baseline": {
+    "record": "review/evaluations/mcp-symptom-routing-1.7.9.json",
+    "sha256": "b076fee49d674cf52ee70a9ebf1c380fd68c08c9b20052f57992130cb8a35b2f",
+    "commit": "f27732c75b5b3bcdf556a4ffd5be17b24ed150a6"
+  },
+  "checks": {
+    "legacy_and_current_sdk_contract": "passed",
+    "lookup_recovery": [
+      "SQL",
+      "cache",
+      "MCP",
+      "api contract",
+      "stale price after saving",
+      "pre-merge patch review"
+    ],
+    "scope_ambiguity": [
+      "authorization",
+      "deployment rollout"
+    ],
+    "skill_manifest": "passed"
+  },
+  "changes": {
+    "CHANGELOG.md": {
+      "before": "51ca52b1bebbc0d285789f8d1f00bcd9dcf3c5cdff4ba50d28667414dea00768",
+      "after": "1db78fd470de15826ed5e935b9d71cc1151f0de9df9c1ea94c10b5ef99e80aac"
+    },
+    "docs/404.html": {
+      "before": "b457167abff450425fbadfe5b04b0fc5f10a53aaff788e49cb2a9e9bf7f14fff",
+      "after": "58859455c09e4c6cd720b8158f96724fdcc52dd1afa8cc507dafbd795a2dc3e9"
+    },
+    "docs/es/index.html": {
+      "before": "cdcef2d7f5ed7fcae00b3ddcc634c6e31aa9b8a7a034f27d2e6e413411dad42b",
+      "after": "2643374647b30deaa4bcac6cd39c42f15b1e4b22ee461ae1b5cba68ef4f897c6"
+    },
+    "docs/es/privacy.html": {
+      "before": "1f2e06364d88cfe382cf5b79e19c7d495ee87a9831af83ec329c63a0f62d77e4",
+      "after": "0d447a6c11b7351072171b7f7d00feb670c62800f0c3820ad07fe253011d77fb"
+    },
+    "docs/es/terms.html": {
+      "before": "8eab97903d9b4c427d464be273216caeccbbcf75ab4664261ef5fbe848eaa544",
+      "after": "d146c9d0a6004b83d1afc6fe717f736079675f4710670d870c6d962a7017c0a3"
+    },
+    "docs/es/workflows/index.html": {
+      "before": "a01e976e48a77998dfdeb0c9bace38b3e63e7f2a9225a12b9c6b0cc5e4ea59d2",
+      "after": "f49819103dda4faa48749719595a85645bb55dbc7202bcaa8662d238bf949888"
+    },
+    "docs/index.html": {
+      "before": "6c9a569b0ca8956d010612b6777b2773f832c0248bdff9c9c8cdad2d2a32b038",
+      "after": "f1911a2bd7c435ae20ff76fc11f2c2fffe913ffeb9042972fea4b7ff4c6bad9e"
+    },
+    "docs/privacy.html": {
+      "before": "085c59e0ac1aa59319819aa7216d774127546c66a12d6020aa63311007df2269",
+      "after": "851c1600f5bf1673c9a8d27de88d6d6c7c025e572651cebe7d7e2adc5840393c"
+    },
+    "docs/ru/index.html": {
+      "before": "cdfe55256c54cae050f694fb6d1162f62e821f8e530ecddce5798e7b0d322b29",
+      "after": "69a96a079cb37bdf15fbc6e2b4f0fef94407146a37a98dbcd67f4e361a51dfc5"
+    },
+    "docs/ru/privacy.html": {
+      "before": "250d6490d60b839fe0604e41f8ad0228de4cdbed06b7de668e91f0a2877bb5ba",
+      "after": "29ef40237f5dc3bb102f4244aff563d2ec74687deba04fe917ae48fa8807dd03"
+    },
+    "docs/ru/terms.html": {
+      "before": "f7d432204bd2acab8c23c99b14cf5fd374f95a42ec43da0af8bfb76111fb2896",
+      "after": "e09457b69bbeace3995badc0dd9ba79ef1545cbce1dcdabb155c1b8a9f6bc492"
+    },
+    "docs/ru/workflows/index.html": {
+      "before": "df16191304560e6699e26de227dce42ae1bf72bdb0c813907042ca090683ee0a",
+      "after": "c9c4f7ecabf2e20ef6eb855719f91fe0e60d4cf438c82fdf2bc65c5a06663cb5"
+    },
+    "docs/terms.html": {
+      "before": "a001721cd054913eccaaea5b7202a51309e113b1ba15eeb011b0e2efe39c17db",
+      "after": "58eb81c97aee405345fc2d36ceb6abefe771ebe314cea1c8f65e50e962a5919d"
+    },
+    "docs/workflows/accessibility-audit/index.html": {
+      "before": "488d946aad0a391f7708e0a27cbf438cd34529fab1216610a309ff9fb6ca285f",
+      "after": "fd96ce7093fe5a673bb0c8bf1266a24868a074e0a07aa0c8877ecda83c68362f"
+    },
+    "docs/workflows/accessibility-polish/index.html": {
+      "before": "6ce2be4ccca9ae07a769bd359f3081365dcd0f2309cd84b025a532468c50522e",
+      "after": "858735702ae9cff2827f5e4a7e0f874a7f8ce72d66e52b76c037b7207b5cc7d2"
+    },
+    "docs/workflows/agent-harness-audit/index.html": {
+      "before": "a3cb6a36e7a194ea8af93f01592ed4ba54ba0afad98456d04ed2fd5fced2b7b3",
+      "after": "889cff0e579ae0bdab175d57c1ed74b8bb5b5e1011da004980e5bc4aa3bc6a4c"
+    },
+    "docs/workflows/agent-harness-polish/index.html": {
+      "before": "96ee284fb301c169894f27ea85d1b7683d7075a83dd47fe7a2eff1721791fbae",
+      "after": "0cd410aadecea33e4075044e793d432136fac72bf1c1d817eb85516cba4ab1fa"
+    },
+    "docs/workflows/agent-harness-replay-failure-check/index.html": {
+      "before": "97422faea24f63968d2914f5969cb8179771ddd857b3f22d278639b3e04bf05b",
+      "after": "658d761aecc8ec218caa0277685c7e3bcb3b3d27b68942bb54fc66ea6ff95cb1"
+    },
+    "docs/workflows/ai-evaluation-audit/index.html": {
+      "before": "4992eefb6be59e8439729d7b29199cc95cc91461293acb5b4a94b19e18fbd6c2",
+      "after": "61248566f12813e9dfa882a660280631589d0d307b5cafff4b9420c8085bcea6"
+    },
+    "docs/workflows/ai-evaluation-polish/index.html": {
+      "before": "e5b318d56ef61d6fab62e1c3e1ff015ec154734e3e1a0cf740fc22b000d1c04f",
+      "after": "2cc743b9cebbb944b341a79c26557320ae121b1f1c2e3f92d0b4ef0c9d3b6838"
+    },
+    "docs/workflows/ai-feature-audit/index.html": {
+      "before": "c2a3b7c7316dc395c493cd8d718b6685b34cadc07e44dce1323d5d65228b4dbb",
+      "after": "e3f4e3c47299d16fb32e35201761f9392a5f36a191f8cb071c0f18f0b5f3d09d"
+    },
+    "docs/workflows/ai-feature-polish/index.html": {
+      "before": "6ddf09a30dfe94760de2689906773c2296e4370d90489b93b040d3eb4a3c81e5",
+      "after": "f2901be0cf2f86ed1ac5bfbf123923390ac73c2ece845b0be6d02debd04ae330"
+    },
+    "docs/workflows/ai-ml-problem-framing/index.html": {
+      "before": "d362adf93bca3d07a457402b5eff61da77d3c1da7d31ded8d67f88f549bd0e26",
+      "after": "dee0690ef25211972e6a5ad7cc196afb4a5a0d49fabcd40fbc28c5a0e05dce03"
+    },
+    "docs/workflows/ai-navigation-map/index.html": {
+      "before": "d63939f26f24c7e2a7424410eb200d284006dbed32a3ca50a2cf4e7ea3471469",
+      "after": "8202e2a201c422fbb181243e317847e86c24aa3e654317eb7ed1ee693a7271d7"
+    },
+    "docs/workflows/ai-safety-governance-audit/index.html": {
+      "before": "67550fc204c2078444b4b469d9b7a7ef9f40a57bdfb82223c70ab0060d65b76a",
+      "after": "453f0974144419f4f0aa4bc650d523489956130854a4e2033aebfb96ed380d93"
+    },
+    "docs/workflows/ai-safety-governance-polish/index.html": {
+      "before": "9d7373e54401ac370f8c3e1e4c1b0d76678fc5b69637c9d244400170b2e104eb",
+      "after": "f3cd131a83acf347292fb33b618d557e404809452e2e56a751c456968ae3f0a8"
+    },
+    "docs/workflows/api-audit/index.html": {
+      "before": "2ede44363f5b4ce86951c064190e5eb02bf7a8c263fe9889540e9f0c6397e847",
+      "after": "857fd2090d92ba07ce551ce60b556401241a4f67dbe5e54364659db2af824896"
+    },
+    "docs/workflows/api-contract-compatibility-check/index.html": {
+      "before": "48dd411c9fd72045d82b707cfa87136395df3ef64fe26d4def17f4eca33339d1",
+      "after": "6846cac924b4635c9d3e694e0f4c6e6c605e5f337886a1a09c8ff655e0745ded"
+    },
+    "docs/workflows/api-contract-evolution-audit/index.html": {
+      "before": "b15d1baee03b5ecf43764b55057a49b40556c6c0bae1b90b2bed1b53b455c1c3",
+      "after": "e88c9a175ff50730ac630186eece13a097df65806cf7f063e64495db38534253"
+    },
+    "docs/workflows/api-contract-evolution-polish/index.html": {
+      "before": "8d589fb35655df4bd61df3a4b5fa7d4b1b6abd18a10fd81411080c31271e8b5f",
+      "after": "4e00c0a3a56b9cdac1cef3c4874668920b769aaa6719bc98e1d0841460e5a41e"
+    },
+    "docs/workflows/api-navigation-map/index.html": {
+      "before": "832fe692112aa7933b552bbf3ba5f78626c8c36a87e9e80026aa4323c51c6a8d",
+      "after": "b234b7e567688763f37fe636f783889f5e923b3eb75276b793f43ebf6e873a20"
+    },
+    "docs/workflows/api-polish/index.html": {
+      "before": "201fc84988dc0e995667184494a0871e396c1ecfccfc289099cc3b53f2c429c0",
+      "after": "cd773c55a77a5c852aac65d49e9613a423a8d1535a7f9212f636ba5e5271afaf"
+    },
+    "docs/workflows/audit-logging-compliance-audit/index.html": {
+      "before": "428b4b3811ca61e0667e367f80b9bf4eb3f1d82a056c07923fb8db1f305381f3",
+      "after": "395e97cb97b0f4d77a2bca6bf1eeac4894012e54cced08f495b0aafcfe4d00f6"
+    },
+    "docs/workflows/audit-logging-compliance-polish/index.html": {
+      "before": "d4665cbe1c6f7d1a08545a69b867774b90b2b4bf39259da9cc0232a5a1ad29ef",
+      "after": "faf2ffaa53578ddbd492f813a5debec052806a02842f8d7722347ab487c78a75"
+    },
+    "docs/workflows/audit-trail-integrity-check/index.html": {
+      "before": "c2912ecd4dd65ebca83844a9de6479b44e0adc25e4f433c7fea68129f9ae5810",
+      "after": "3fe361d9b7e7cf716da2a390b4961152b7af29e357168e106f0c74a613aedaee"
+    },
+    "docs/workflows/auth-entitlements-map/index.html": {
+      "before": "9de62cf1e62e630d0ce08262e39605eb91dabdbcb292deea1f9b7295cec84bae",
+      "after": "5f289eae732297c5bbcde1baaff6f83ee0b731622e9746c4875920e6c64e38d7"
+    },
+    "docs/workflows/auth-permissions-audit/index.html": {
+      "before": "f8844f57299d07180519ae148f28b9667912fcbf2bcea34a8517a5b4d799d077",
+      "after": "fc6daeafed86d79c3575fb7cb1e9daaa8171e1e8f12c9c41d0f57122c795dff3"
+    },
+    "docs/workflows/auth-permissions-polish/index.html": {
+      "before": "8a475f3f728cea4992a3498d7b545a5a35cb5b3ae205a2262e257fb1df7c6e59",
+      "after": "9fd1946d553a91d6166a26ba15cb30ca69bf2fd75f71c76c918b00857227b43e"
+    },
+    "docs/workflows/backend-integrations-audit/index.html": {
+      "before": "f666b09ac70c6c031197862c1d626263c81d04b6945c45266740e34cdb1ac9c9",
+      "after": "9bf4b330f8c85de02e0f14cfc22de8b4f5819f394398ea55d71fc147e7799e07"
+    },
+    "docs/workflows/backend-integrations-polish/index.html": {
+      "before": "499a3f2e804b3a318556717ce2cd35cca8dc6ee7e2ee671d52ea478682358ae2",
+      "after": "d34c486efc0fd4314b12c56e6f1690e237a5f6ed57eef650d1c18d6c79d318e7"
+    },
+    "docs/workflows/background-jobs-audit/index.html": {
+      "before": "4ce7bb0aa86c1662bef88f32a130f6d619f15606a3d8baaab88fcff5085ed457",
+      "after": "248d84edc08729587a48dd0bd968fc4a6f479e092d5e2fb47930235e72c81eda"
+    },
+    "docs/workflows/background-jobs-polish/index.html": {
+      "before": "1790dfdbf6346ee9383ce771522dfdf52e80450e1253123ca04fa03a4db4871c",
+      "after": "a6439ad5976bedc6588888e2eef31d3f881742a5f8d3917efd4c2a5d1e827eec"
+    },
+    "docs/workflows/behavior-check/index.html": {
+      "before": "1a5e5a232ee2b0429a4eb07c4f80a8accdeff591068ce112150ed5a2bbbfb110",
+      "after": "9387afcd573b18272bb17b1ad12b80b066a9e2a5f52a89307e8545b75872febe"
+    },
+    "docs/workflows/billing-entitlements-audit/index.html": {
+      "before": "c50991f0e4303ffde6da13450d8f8405d6f4763a4e01d01cb0f2bef13b7ff66e",
+      "after": "075b5147ce4cc8356a7d878381bdea99c3d0dbb5a308b88fc4b769dc7789baef"
+    },
+    "docs/workflows/billing-entitlements-polish/index.html": {
+      "before": "e896a7bfcd69018947042d2be262a5a5507b6fdbace6cb37ded080f3e4cbbc0e",
+      "after": "cb6208e95a44f2bc39876d4860ba1a153e9cdb55565863ab4a5e739686d6aa38"
+    },
+    "docs/workflows/bot-audit/index.html": {
+      "before": "994f2404fe76174934dcff13ff20b00637ffb4af1b7d64590d8d1e0f787ac42e",
+      "after": "a17a30d452f3393704c579019777e1accf1202accd02cc16e64974eea310334a"
+    },
+    "docs/workflows/bot-navigation-map/index.html": {
+      "before": "df44bdb668b0b2922b5196202247faa7f86539ffecc6e2aa6d8cc89a1e1c025d",
+      "after": "1bf261e1fdb872974a907e012259690ed94878d6397c5f91db39ea0b8cfece53"
+    },
+    "docs/workflows/bot-polish/index.html": {
+      "before": "1dc9ea006a5e1fa3e1614d97a09c7252e0f401ee460a31e1f85657a91d31ff14",
+      "after": "de918f8ce5f9f631605b48239a19e125f0bfe4c8c6a434a856047515cc1dc786"
+    },
+    "docs/workflows/browser-extension-audit/index.html": {
+      "before": "54ff5346f1ca6c20ae61fd41ba49ea72fdfa9106e7b6d8f14fb1c5e33a850c0f",
+      "after": "6571a3889993d2b6e360e3fdd986b7d7d5220c61c43bd4d7ec737f5fe2f72e1c"
+    },
+    "docs/workflows/browser-extension-polish/index.html": {
+      "before": "3d7ebff7d218b713564076d7924df15aa1f73aa677b54504b00848c2a2ff6d98",
+      "after": "a4b118c5e51c6e3c9690fc02db0aa1d79ed873af11acd2b5b3abceb0f49c2148"
+    },
+    "docs/workflows/build-supply-chain-audit/index.html": {
+      "before": "e33b3be7a18cbe622f54791aa11d75d67a35ec885b01856d0c466232f1d5b324",
+      "after": "3dad9013682eaec7e466a6d69d781ede91d94abd368ae547771a959b72aafd5a"
+    },
+    "docs/workflows/build-supply-chain-polish/index.html": {
+      "before": "5bd8b1348772527763d180d1905620b636ce78ac3682583205e64dfebd7ba4d9",
+      "after": "96efc6caa85a7821906c5387bce4f6efce92c2c484e20440d8324fac66e6fa1e"
+    },
+    "docs/workflows/cache-coherency-check/index.html": {
+      "before": "7208ad520726a0ce459313073fe349c0264b43cd48ef7a071b49d100c5c019ff",
+      "after": "be4004fa3f09704a8b19b200c7f4a06df13fb8ddc44a9bee2fec41f4a0b623a2"
+    },
+    "docs/workflows/cache-invalidation-audit/index.html": {
+      "before": "38b6889f4312a6d888e66bdeffbb9db1e980c5ac8e649e6f28f7df8827604325",
+      "after": "5e9ec0aa2eb0a0eb3f52852100aa5dd4f2d5b7b1b10c56320d49ff80f236e154"
+    },
+    "docs/workflows/cache-invalidation-polish/index.html": {
+      "before": "da7da370eefccff28d5002994f2f130060bbe88ac9113976eaf5ee3c2e1dd9bb",
+      "after": "87fcb638dccfcd628db82c864b0b84c0a28648d5513b8d6d55cf21c7f4011f54"
+    },
+    "docs/workflows/celery-delivery-shutdown-check/index.html": {
+      "before": "ec15528e65730cf3ba57880a170f3a26aef1d4aa14ea35f57ea0b45586aa956c",
+      "after": "c48fb52631b8f4ab22e349c7cabb40eee5a0c2c12924d5d23bc92a85ad3448b4"
+    },
+    "docs/workflows/celery-workers-audit/index.html": {
+      "before": "7182c479998ef031012bde6a830ba8b7e164e6a135e99e3bc2ffba8d6bc944aa",
+      "after": "4daa95935b534d0c345ceab66edbf1a8e1ea7a223c8230c621da87e158c71c06"
+    },
+    "docs/workflows/celery-workers-polish/index.html": {
+      "before": "adf97da9d06161a9aed421e5650659a2eaa9e154a5dd929ad081ab2affa02374",
+      "after": "aabd8a8e3bdcba51ca85564cc78acaf2f6aaa48d18450fa875be9276ef8efa96"
+    },
+    "docs/workflows/clickhouse-audit/index.html": {
+      "before": "b4577b56fe7418bc90da999c572860eb93f81fc6fe4a1bba7a888766f4f06f8b",
+      "after": "10f127ed35add089528aa25124193431fb1043ec27fe71fca3e510e828e40c94"
+    },
+    "docs/workflows/clickhouse-ingestion-query-load-check/index.html": {
+      "before": "aa94d8278327b91aeae078cf04d709cdfd59a1c2e0cf37cb19090fd42e92f281",
+      "after": "d9045c1e3d1f9663c976d1be70f3472b3000dd0e553a40e298d638092dde762a"
+    },
+    "docs/workflows/clickhouse-polish/index.html": {
+      "before": "e941675f3d9a9a79f77067e1a09c1ecc4534b91526d9cae665f5ba067ff03a08",
+      "after": "74cf11e9415557f4362684888b126c3d0e81fc93136725f4b48b1fb41790c945"
+    },
+    "docs/workflows/compatibility-golden-master-check/index.html": {
+      "before": "5b5d7a1daf9c2b4fd4ebb42aa974e8f8652d377ac257126f0d01c850b67e880c",
+      "after": "0153afa04a1c15fe44f0b6e9c78b666b2b47d02090be56179f77b0a0ca5aaa28"
+    },
+    "docs/workflows/consistency-invariants-audit/index.html": {
+      "before": "d0bc63c340356086dd4294dbb7352a2a4d397d3e67dda79dd1cf24197437185a",
+      "after": "1534c51cf8c86e00977639eba28889c5a2b2f873c3b907db76124e6b1124a117"
+    },
+    "docs/workflows/consistency-invariants-polish/index.html": {
+      "before": "13d87e6963469ebfd2de9c0a7f1a15a542fc9d15ca1292c80b12e576152751d3",
+      "after": "47dcfc870a217c691b142bbc782738ef082f736cd869095cfb4571dcb3ede51b"
+    },
+    "docs/workflows/data-model-audit/index.html": {
+      "before": "a57952b99ce370a4667135a04c843d8d46984e4f4716c270be72d5efb25f7cdb",
+      "after": "d6d00affe151400bea9b34f44830bd85b1a86a65768222eb3c4dca98b4a49204"
+    },
+    "docs/workflows/data-model-polish/index.html": {
+      "before": "b92bfdbfa888ea8634128fba8698652a18a75e7de77e911408df09bd00da6c5b",
+      "after": "ce17f3137460955ec088369351ef91315069abd40528de0b0b8f6ebfb1492ac0"
+    },
+    "docs/workflows/data-pipeline-quality-audit/index.html": {
+      "before": "5948975db324d892c1cdbe1199c9fc93648a62924afc9b87e8fd31d95332008c",
+      "after": "547e6eaed26d7b81e5fa86021a1fd2e8d36309bf8469ba0637c01929e1e06aa0"
+    },
+    "docs/workflows/data-pipeline-quality-polish/index.html": {
+      "before": "202aebc6daea53dbe236e189f7a4cded895de30e72725068567dca430471c85a",
+      "after": "40769c463450c4d9012a2132b9c8b55d515c3413e1463795873b0bef8291bcd3"
+    },
+    "docs/workflows/delivery-recovery-audit/index.html": {
+      "before": "2551b13c5c742da267272ccb5bb4c3048d9af56990b60f094123808575323d15",
+      "after": "42b216248216eab4f0431be3765ee34a3a0562a7878a698a21e910d1b1291a72"
+    },
+    "docs/workflows/delivery-recovery-polish/index.html": {
+      "before": "3cff170a46045663cf93d79c20c7666714217605ee05735af10bc74366a70dfc",
+      "after": "ce32efd157f87434fdb0ae7354e20cb34822474952eb5457b58b604a7330025d"
+    },
+    "docs/workflows/delivery-restore-rollback-check/index.html": {
+      "before": "6f7b970fd5f6ec1d5235db3d1bdc6f655fd2bf7c72ff3f90429e03d7403b334d",
+      "after": "8306b0089a46c46810b2ef36634a437510ab9050597661c5c86a76cdeecb9ae0"
+    },
+    "docs/workflows/deploy-bootstrap/index.html": {
+      "before": "38c5e575f5c5ce2838dbd0b8943e91b2ac4d2c73633eb379a01318e018ed8f36",
+      "after": "5929057434c9461671d9018a5422a6f994be16eff365397062d3f133094fdbe9"
+    },
+    "docs/workflows/design-gen/index.html": {
+      "before": "14f3220879cae00c6b0a0ed1c422754ac74c53a15309724268e7c3cbf9baac32",
+      "after": "2494dbb8b330ece2f54ed536946b0b2b925c5f2ccd2f1e9c3aac130fe9f7720c"
+    },
+    "docs/workflows/design-system-audit/index.html": {
+      "before": "5411a2eee37770afb43a3fa543a0a957874ad56dcf5b1da57af10792b7b51441",
+      "after": "13356d9ffae9ad8505b1e7d25419249da93fbdd3f9f1d7601ad1eb8d745d75bb"
+    },
+    "docs/workflows/design-system-polish/index.html": {
+      "before": "29a963d0191be8cd48eef33aae6fb28faca56532c18525a8511bf692a8e5ec60",
+      "after": "eda3fcfa493d649d99aea76b7318c8c3b522b534082c1869ade683cc76cc1dbb"
+    },
+    "docs/workflows/desktop-app-audit/index.html": {
+      "before": "1fb8cff7138d5bd2ad7aaf22418268697f05e80bd752b5bb591c789da0003bd2",
+      "after": "70772b6d333fcddc0501b9e978f1b3e54b87a2ae29c941ea38db0ca1ef7c1f36"
+    },
+    "docs/workflows/desktop-app-polish/index.html": {
+      "before": "ff579af3120f3f592c147e7a7101d74b07664b2938f7914fde17c99216e73f44",
+      "after": "64f49e6962a84b94bc48bb27ceb3a0e8b857bcf4f90ac7a28dac3cbb47ced726"
+    },
+    "docs/workflows/documentation-sync-audit/index.html": {
+      "before": "19e4977708d6d31d8321f467354542f7c16725e5b3f32860ce6c8e80aea2ed23",
+      "after": "ab16a44db5b12ea834bf5a0336cb006ebc15c49159cf662a29522e366d564657"
+    },
+    "docs/workflows/documentation-sync-polish/index.html": {
+      "before": "522ec265b93afa6e09809676fffba00175b32db855105e5e63a811054af3226d",
+      "after": "6a32b8c14adaf3c5be3d733007c53a0678c52ac4c7fdebcc06dd41cb1430a8e5"
+    },
+    "docs/workflows/domain-data-map/index.html": {
+      "before": "ede2ebcf23d38ed01196866d8cc8459504439fa43de46b6a8572af11281e6328",
+      "after": "b13663c31483945fc74fc5f16edb1ed207ad00e2d6f3e3d93d10f39bf6daef1f"
+    },
+    "docs/workflows/evidence-normalization/index.html": {
+      "before": "46db4b9d00f79153b0de8f39ee92956d6fd5bfaeed79ccc039c1b5fd3a54ac96",
+      "after": "df996cf5f1bd7466a88feb0850bbe5821f600a15eb41e4f51e5e2b43fc9560c7"
+    },
+    "docs/workflows/evolution-improvement/index.html": {
+      "before": "400e55c4b940dc45ae97754231308bb5067581c35c276df72d3fa52a725bafb5",
+      "after": "d3e7254f2c6fd9742508a50477b2dde307782def216b01faa624bf2a590c2a5c"
+    },
+    "docs/workflows/experiment-design-audit/index.html": {
+      "before": "72bc2a729a3109aa613cb0ee6a456a96ca76588d8ac0668df2505e9acb83e8fc",
+      "after": "d985bb68448ee42f7043804b2a81ef22150c4ad0d1de60d6ed6fd2f8bb39b0ea"
+    },
+    "docs/workflows/experiment-design-polish/index.html": {
+      "before": "5a86f019f3756df38692fca95ddcbb9ffad24db623fcf207e2650226eafc1fbf",
+      "after": "4d0616782d15c122abbf71c312f3774fe0d1edfea808976ec514130b6bc79bc4"
+    },
+    "docs/workflows/feature-flag-exposure-rollback-check/index.html": {
+      "before": "82a50dd89e3cd5cf3f20936bc916be7a311fc99baa2da015a859bae830a026db",
+      "after": "edb7ec89ee803343eb8bc470decb497f14891e99a157c19464736ca8374d7982"
+    },
+    "docs/workflows/feature-flags-rollout-audit/index.html": {
+      "before": "5c013e919b3ac13f93325caf306fd85060a7be062d2aae27188faae19b4c7aea",
+      "after": "9f79d35d060ef897fb73d9a1d628d86f9e72398f35e4db00ff7c0e2de31158d2"
+    },
+    "docs/workflows/feature-flags-rollout-polish/index.html": {
+      "before": "8e750befd587e28d280168605934873d14dc2e91156256eff6d2e61147721a2e",
+      "after": "f023fb0fb339a82c94d2350bbeea6f6a1ef24adc2bf16d43d23adadc90632376"
+    },
+    "docs/workflows/form-data-ui-audit/index.html": {
+      "before": "a6b12c6f7bfa9c3934b28172ce61ef7dcac86ea43f68c36287d5722d6bb2a365",
+      "after": "9f5b41f88a7cfdfdea066b6196812c8372c6861755586b5c543fd626a40bbaa0"
+    },
+    "docs/workflows/form-data-ui-polish/index.html": {
+      "before": "02d9a17902c1cf62279d0aea1ca740680c812d6a0f5b2c5069b6d18b54791d0b",
+      "after": "4884b6da2a977d4db55b9f169de212e6bf2503e2a866bcd46427bd018be425e4"
+    },
+    "docs/workflows/go-rust-concurrency-shutdown-check/index.html": {
+      "before": "4b52c9b993d5db77a98e608b5d5c05bf6610e57642120f7e1967d406e4d53b77",
+      "after": "685e6e23a5632fc20abc1aebbf5e593b63794d328e15e405084e1dc47af54817"
+    },
+    "docs/workflows/go-rust-microservices-audit/index.html": {
+      "before": "2e4ba4bf93ead8dc154a05f7088c694f6c7c5008ff9a6624793fd274186dfca0",
+      "after": "b4243dc85fc01bb262122cc89719aa1c88923eb7250076f35fbc63d9cf995fcb"
+    },
+    "docs/workflows/go-rust-microservices-polish/index.html": {
+      "before": "240e2d679332321477607f6958166a9aa15493dac8e84bef5f12a52be76ba7fa",
+      "after": "97ee95c2480065ccaea9088d2a05cc116bf9d117d7c7d533eb93d7239eca1161"
+    },
+    "docs/workflows/homepage-landing-audit/index.html": {
+      "before": "7378ed7b282581923ed8bb085c8d7302888553dc74a6008122b5e9740f113ae5",
+      "after": "cf7c91176c71477c7063966cd223d96665845df754293f2cdff0e8424f80688d"
+    },
+    "docs/workflows/homepage-landing-build/index.html": {
+      "before": "050809a28943afe58d0ccfd097be8d99d24097eb348bc7aaef68588831d79c8c",
+      "after": "2a2bbb9fd1fc905e2bc961494ee3de25d79294f00143c44d86e6fe4fcbe4b65a"
+    },
+    "docs/workflows/homepage-landing-polish/index.html": {
+      "before": "f609b3584edd401b86123436c3530262f878a10356743cca0cee7a977c845aca",
+      "after": "00e262f623889a35bd19349793656f9b9a27edac28b2857121b646f53a8179d4"
+    },
+    "docs/workflows/idempotency-concurrency-audit/index.html": {
+      "before": "315b33e9a30a44a2e645ff1ffe1d1a61366f6fd70ffdcd62e96a19441cd5c7d2",
+      "after": "fbde3b8d2b411ef6ce907853f1f4b2bbb38e0e14fd0b18d81af571bc421a36db"
+    },
+    "docs/workflows/idempotency-concurrency-polish/index.html": {
+      "before": "d0f591c0e8d2f83930836403c33d700eefefe15f4c2d0c3b79395768344a850a",
+      "after": "a6486b6aa0109bc94d049ac2762872a5c9e4dccf8f5859f6b608c8315aaee42a"
+    },
+    "docs/workflows/incident-recovery-check/index.html": {
+      "before": "7599992ea4c974786ccde121242d4b624526822604c7b8fdd647017692114224",
+      "after": "0390388ef60a4e262dc21fdfd3a4e86ff8b5cb4a8b156fd8fcf6bd35f6d5cdc2"
+    },
+    "docs/workflows/incident-remediation-polish/index.html": {
+      "before": "74d11f16f5ed6cc3ca54d507634897d06ba33495730d7234c903998837d537df",
+      "after": "fcd29cb2b783c20e8c4c7c56e355abf3206398bb831035f4ebbf280ada0ae9e4"
+    },
+    "docs/workflows/incident-triage-audit/index.html": {
+      "before": "ae60af8b989ec567eb3ec5869c4d4b6e46d8419235455fa3150a3efd247cf44f",
+      "after": "95608c2cd6707f72baef30b1e0dd409aa2a583a6c9ecbef70c6783d74e948dc2"
+    },
+    "docs/workflows/index.html": {
+      "before": "647c6c3395ed7a782fc7a0b61b56bed848ae47d89a93a8871de5ba8385b3e9fb",
+      "after": "0c420af88e9d3926117a5425c20abbad1469836290a14ffe8e3b7996608df11c"
+    },
+    "docs/workflows/infra-ops-audit/index.html": {
+      "before": "f527c4d8bbb769c5c7d034ff039a0634d4e76913732422c8e36d5f9d9cf635ca",
+      "after": "77b1b7de278682932bcf6d96184ad064fb3b728603198f83262ba8a7eda61af2"
+    },
+    "docs/workflows/infra-ops-polish/index.html": {
+      "before": "71c046fb742d468faf19ff51fc5215e9ba1c327c5ea5fcf0ea40f6d71df428bb",
+      "after": "c5fd2eed5c0798724fa69a2e4f5ae60c7b95aa2eee13e991b38eacbac7d4431f"
+    },
+    "docs/workflows/instant-architecture-probe/index.html": {
+      "before": "905aa9bcc69625752d216202491ce4300f18c49ba01729e50a1c41a3dcd059d6",
+      "after": "bd186dd80e8614729c84c12a2cc705c68543813439588a4c81de6066ed333335"
+    },
+    "docs/workflows/instant-backend-probe/index.html": {
+      "before": "59a0af109e9e9158a8eb54481ad00cdb610d7fe25a3746cf18e91be40e535dd3",
+      "after": "5aa1e0afc1a5fd95753f453968d418ed6315ffaf21cb2e18df0901a3438f3cfd"
+    },
+    "docs/workflows/instant-bug-fix-polish/index.html": {
+      "before": "c0db50be63935fe5c760d9f2d99b648341c8313be79a751b03edb5ca79f771e9",
+      "after": "9eb8ad1b78e8a06a2b69a0ea4484f48eef48eaee7808cc4e3b3a2b3b46ff76ba"
+    },
+    "docs/workflows/instant-frontend-probe/index.html": {
+      "before": "92f14d873689cea16a7293a65afc6adc4bbf771affc57d1b8a271cfe1a7c6029",
+      "after": "1313776de2a687e24c14b4cf1b9c67476e3f469e862e810cd65c9e4eca79111a"
+    },
+    "docs/workflows/instant-ui-ux-visual-probe/index.html": {
+      "before": "d167d54c625536b1836e4ee537d74eb7e12a584105d40ce1099ab4da83f644e6",
+      "after": "1d5b03df7bff908af78b503dcae21f156d4c66449995adad4bfe89cfa52fc7e1"
+    },
+    "docs/workflows/integration-map/index.html": {
+      "before": "c8fde68f7646e05aace9e214e212238fa0b6219c8d3088c914f5144fe2fb0e69",
+      "after": "0ae864ab1ad1bc5bddf458d12a94b7418dc9a207461b9e836f3984079a707042"
+    },
+    "docs/workflows/iteration-closure/index.html": {
+      "before": "f6056ad3d80252fe556f6cb3880d1fff4760676751b05728eba53fccced6fe95",
+      "after": "282b7c002c8e8ba4e347199a164701e45d3d7066152da1c9649eaaf37284e5fd"
+    },
+    "docs/workflows/kafka-redpanda-audit/index.html": {
+      "before": "8ec6c28b357e67aea576e23b416bf60943344087c850aab3a3d0d48e1436d534",
+      "after": "7ef9d75877b3fc5a9c597a8e5816b89882204fba048b77c429847ba5d12d42c3"
+    },
+    "docs/workflows/kafka-redpanda-polish/index.html": {
+      "before": "e35db09da45b363b4e51bc36b20fa6f84bce23e820d079369738bc1f6ceb56e7",
+      "after": "de57a316c817dc2ea9bbb2aff71226eca2854cefe283364ce1f3135ad15e14ab"
+    },
+    "docs/workflows/kafka-redpanda-rebalance-failure-check/index.html": {
+      "before": "b2905c2432cc9fa07d5f95e8fd3fd56399ecc27dfa1c392b72396e79fe46e84e",
+      "after": "e882c41bceaad12ca8268a85d49d0dadd59009a5aa4828efef376ab5b72fec4f"
+    },
+    "docs/workflows/kubernetes-platform-audit/index.html": {
+      "before": "c79ef9c15b739e935d3deee38d4823e103c68603a2baa9dabebe7ee403aa5c0a",
+      "after": "04816551ed061ccef7f962b6a5e4d2481c8e3498dd430d9a81c41e34d9d2ab8b"
+    },
+    "docs/workflows/kubernetes-platform-polish/index.html": {
+      "before": "db6b0fe5ef05e300a13f10b5285def6c067080c52342a1591b709b2c4a4c2592",
+      "after": "56f0d1ae4c7464954c626cfaa1c217ad12e4e09ad831af34991f4410b08729a8"
+    },
+    "docs/workflows/kubernetes-rollout-failure-check/index.html": {
+      "before": "29160de3822e41184cb0e07e83da12cc4e12acd132ec712e579caff449d5d55b",
+      "after": "aaac1f0dbf4720fe6243df29e778572365f4a3b2f32b08583e973ffd396c2bc4"
+    },
+    "docs/workflows/llm-agent-tools-audit/index.html": {
+      "before": "96257db1d37fc2cba2b4ca22d2c3d4c80768cb0dcf13fdbf5fc94a6110df4d83",
+      "after": "4542d229d6fbf71fdd1117cf54b443fc0a8bc9f26a44d04b2484359a9b677a95"
+    },
+    "docs/workflows/llm-agent-tools-polish/index.html": {
+      "before": "a4c3d6c87ed01774005f3745f9d6c115877218a63d56cb6107ab542c6ad94b23",
+      "after": "726ae0fff28861b9b6f0cb55ce0d738acb55d5e8a39e37c630e38c26a90a516a"
+    },
+    "docs/workflows/local-client-runtime-security-check/index.html": {
+      "before": "38c5d409117931f92e89ac0f0f34757f5a1c3926938f8c0d299ec606a3bf6436",
+      "after": "ca8ddd89d781d6db4bf397bf62d84ea5f6cad03ca1c8ede73cb4e58b6a43bdc7"
+    },
+    "docs/workflows/localization-audit/index.html": {
+      "before": "d522d157248a1adaeffc8c662aa51217b3ded248fab79ece83c166f79dfaf618",
+      "after": "23a50c9a3ad94f4c9ad013efe1a4d68ac52ab810eff53b697fc08ee0b69ffaf4"
+    },
+    "docs/workflows/localization-polish/index.html": {
+      "before": "d837f5ce0635838c342cedaf9c27c45c68b617c2b861c43893929ac89c71eb3e",
+      "after": "d01a2f495b946740d4756711439efab76acc8937a1a537c2bdae4bb3f2feff14"
+    },
+    "docs/workflows/map-refresh-polish/index.html": {
+      "before": "894db8f5b7150409f46eaa298f71467476887abe2284a64c3f689ce76417a9a0",
+      "after": "5eade7d22a5f82e764c23d74cfba59c0ec190e2ec04c3b8a8ef90c0e58280c87"
+    },
+    "docs/workflows/map-staleness-check/index.html": {
+      "before": "3e86e7fa5668f34d5caf1f2b9736337cf62fbaf7eafd1c65d0126c22db7f6a0b",
+      "after": "3a9fb16767d560898fd9d683397e9dc13f2d3e886beb503ea9ca7035843ecf8c"
+    },
+    "docs/workflows/map-synthesis/index.html": {
+      "before": "5710a9ab67a9bf7d4c933071dce17893d5976a0679b3e77e9917ab43afc44b1f",
+      "after": "51f0c03f4b5d82364ea0a98ffbb3dc19020f5d57a908e41be9be08c9a2296db6"
+    },
+    "docs/workflows/mcp-protocol-auth-check/index.html": {
+      "before": "0d6f8a49e729a5b48bef4a8084f9bb92f516cdb78e4e337ee2b2e7a1df8009bb",
+      "after": "be6f018cb3e2364fd3b3e4c7219861511a0a6582ee22f9730ac5a371d242349a"
+    },
+    "docs/workflows/mcp-server-audit/index.html": {
+      "before": "f3143af0f22bb256a2ddb42ff488bdfee116e0111e4049de451f5dcb0c178809",
+      "after": "001837f601ec7c2a114d76536dfdbe94d64493aac4d580569c9a56ab2183efc9"
+    },
+    "docs/workflows/mcp-server-polish/index.html": {
+      "before": "6520091b05f36f9adcfbb1978b002c012807b0767e5c3ebe9ee88dc9d27f1e32",
+      "after": "9500b5bc44c9ae90e2d54e27ec5614de6477a582582c0c27f2e01847248bf0dc"
+    },
+    "docs/workflows/migration-refactor-plan/index.html": {
+      "before": "21d6514fed622fd869099cea3547eb180b55968aadd9cd3049df620edc29ab47",
+      "after": "0507fa61c5d3d3c1e10fa576ea91957510009c1ba3382847802c2b3a5c46c154"
+    },
+    "docs/workflows/ml-pipeline-audit/index.html": {
+      "before": "e8790de9c4ff4883120a2487652b8c4cfcfe41c56488545dcb675ff2bc5023bc",
+      "after": "da73a85946c53b1a04e0f88f76a5bb36092ce275db4dccd61e2789e2d3bf8e12"
+    },
+    "docs/workflows/ml-pipeline-polish/index.html": {
+      "before": "c1af4e69e5900d331865413224cf6af5183a49d47d0aec2fa2259ccbe58735df",
+      "after": "00b341e0ea356b4214f92d76bd15b48e4b811cf7ff7404ba92e1539cb15015c0"
+    },
+    "docs/workflows/mobile-app-audit/index.html": {
+      "before": "6e745e4e016ba960c45c409ce28baeb13065b76f1426a937cc3ec2450be7e4d2",
+      "after": "693c68fc5dd59c74c2d180c7eeefc29ea9f83672cdc3c5c9a809f42a995d1676"
+    },
+    "docs/workflows/mobile-app-polish/index.html": {
+      "before": "dff4abf22f4b4549f3730a6155ec97012c1849429b2ba35edda2199dba77e8c4",
+      "after": "b676e0b508d228aaf74ce1c6c4f13e38511b6b5031f0da16823313a9512e210d"
+    },
+    "docs/workflows/mobile-release-offline-check/index.html": {
+      "before": "b74a6c7857f401f2f2f818071ed5ac12af59680a16daf4ed654eb8ddd46b56b8",
+      "after": "4356eac6bbdcc72ca1cdc4784f4b98a1eea9684d1d4f15740e490bdbf15c1cf3"
+    },
+    "docs/workflows/model-serving-monitoring-audit/index.html": {
+      "before": "c0231665342edc6697b5b05b9d4d26395549a06ca580a4f3ead3e5953c7f69a1",
+      "after": "a59ba0bea53427328bfe6d1e43b701660c21c2227bbded901ab49991653a0424"
+    },
+    "docs/workflows/model-serving-monitoring-polish/index.html": {
+      "before": "905ca38b3ba502080a1e4f15f6671018e2d9d05c85d5866fbd34a5a33db7b2fb",
+      "after": "a4ab067f507b43f57e5d426899b98d53b9cc03dca7070d6c861ad44db0e4d840"
+    },
+    "docs/workflows/multi-tenant-isolation-audit/index.html": {
+      "before": "42807a3d8b354758bb417be15f4e82f658c84a1074c15338ef98812795621074",
+      "after": "b987eb2f8e9707312a722966660abe7222522da97036153f6376512285ccf0de"
+    },
+    "docs/workflows/multi-tenant-isolation-polish/index.html": {
+      "before": "24c3ae7b797a04ffbea5b9c709639b7cfe18607b17483e61c1916f14fb4dbaf1",
+      "after": "5c4fa19a6de536820ef55340674a23c8da744f4446adddffd8f010199284c657"
+    },
+    "docs/workflows/network-integration-failure-check/index.html": {
+      "before": "472f49c2a23ee6f29e2e9e6bdafd4a8ad2ea13db8e345ea32070c6f643f8d5f8",
+      "after": "39436b4645ce63d635340ab7cc62247df0ec141574a628cf59e2b1c7e7c61e6a"
+    },
+    "docs/workflows/nosql-consistency-hot-partition-check/index.html": {
+      "before": "991e5748d18da228011aad083d1a4a1944306f359b887e0b7297e2908c827d27",
+      "after": "75e1cf4976b4c848d6d3a103607d31f27ca4fcd7f38a1f61c0abe6433c398723"
+    },
+    "docs/workflows/nosql-databases-audit/index.html": {
+      "before": "9ba5ebce2047f447590076cd83c727e035a60e66b3ee6a9c25d6dff2627ce012",
+      "after": "2b23a5f1d80b39a290ceb886046824ca4271ff10684cd467a9371ea00001c9ac"
+    },
+    "docs/workflows/nosql-databases-polish/index.html": {
+      "before": "6e59441cc16736ead9d2c511981a85a9258fd0c0ca1e945384671a266ed7a90a",
+      "after": "c73ee1e75df050772280e59833167d26f40a71150d7f292bb5b814872590ec39"
+    },
+    "docs/workflows/notebook-productionization-audit/index.html": {
+      "before": "094c195cfe33d461125617732ce174382ad7016aad76f73d7d53ee86f6b35c0d",
+      "after": "55cf423045f937e4992dd9488ad252006ccaf3168b2f95296a2c6462a977c80b"
+    },
+    "docs/workflows/notebook-productionization-polish/index.html": {
+      "before": "f7b42c6e4123de81be9800160833af8e66e2c9a2f8739a2bbd49947ed35f368a",
+      "after": "2d60b4302a57f59f8b21e67eaa95ca74e00ce09c3de3a3a6e2cfba88f4b67933"
+    },
+    "docs/workflows/notification-content-audit/index.html": {
+      "before": "c9a2d25c00f51daaae8021f5840658f8be1904e01daa9d581a030a4cad8dc06e",
+      "after": "606e15dd6253923bd02fb045c9d8787b582b63c83369afd253f1cc086526c3bd"
+    },
+    "docs/workflows/notification-content-polish/index.html": {
+      "before": "fdadc217faacdf4bf0b7ed70dc27b3eea21919802f78893bcab227d13c34d00d",
+      "after": "4ffe26e0c6724705c8cfd0e79765943164c607a30a429a8f7fa2be066529f991"
+    },
+    "docs/workflows/notification-delivery-audit/index.html": {
+      "before": "00a3fed9d0418c06f48b519f561e8cadb79a1ff8a23f7aeb81c6f741fe71a29a",
+      "after": "52a2705efe592637ede0901792194dc0e44574ffaa8144c69116244b8d81aee0"
+    },
+    "docs/workflows/notification-delivery-polish/index.html": {
+      "before": "c5e5333615930d9c0f7a12313ec27dad48b73eff4fd39fe9c0ba5dde7e626938",
+      "after": "1c6de24b8ebcdc559f63869b538aa6f90164ee7c1e5b90c254c8d67ca286feac"
+    },
+    "docs/workflows/notification-failure-idempotency-check/index.html": {
+      "before": "5ae007cc45600c3b880b5a7fe49f8aa57d308ffcedc8ff9424427bad06302963",
+      "after": "2691875915beb6f98066e4e2109983f0589c356f071c9eba09b3b0e902bafb0f"
+    },
+    "docs/workflows/oauth-oidc-session-check/index.html": {
+      "before": "52a14bfece8fc507447ad8cd2c400c97f16e8f9bea1be4d11a574afbc62f68a7",
+      "after": "3eced1116368d758607afe819b6343bc27a32b72a28ef2f70dd88f06b0789992"
+    },
+    "docs/workflows/object-storage-audit/index.html": {
+      "before": "2303ac277e6927ac4f7ce13fd758e1a99aa9b6e77b86219c359da1ebd717093b",
+      "after": "079e1dad0c9c920019808c0894be6f910602dd22dcf88061484d3a6ad2ffbcf6"
+    },
+    "docs/workflows/object-storage-integrity-recovery-check/index.html": {
+      "before": "3245c1cfc3e5c31dedec3d87d78d0c15e04f7ba61b144c04700b77575124e739",
+      "after": "7da1a19c56954f0656ae310b076efb4ec700d9f6348931db7912d1c4771da40e"
+    },
+    "docs/workflows/object-storage-polish/index.html": {
+      "before": "019dd7a52dc78b14684af4988d4e4cddea89a2447f2f5fa039be9278824310d8",
+      "after": "28bb243eeb77724debe1642b0bba129230e01b215b679a254efbd07a805a376f"
+    },
+    "docs/workflows/observability-semantics-cost-check/index.html": {
+      "before": "2bc5768bda7612807f0432f06b62b4c562a33610d4413e460466390be5e9a77a",
+      "after": "90f8d91a3ed319e905d135ac2166e84a5bd1c3dae17cc599196f7d26e46f3016"
+    },
+    "docs/workflows/observability-stack-audit/index.html": {
+      "before": "e3050e16640dd759a485aa02171bf838293601cf34b33994874c06f9609a5351",
+      "after": "feaeda1813d141af564f67364691c1c544dbaf5ed08c952ec43e525ac31eb86e"
+    },
+    "docs/workflows/observability-stack-polish/index.html": {
+      "before": "00337fede302a0154d9462ade65c3f5db2562aa670befd0e372ac5f434df111d",
+      "after": "7bfc66b75bf567eb6310c9313ff665e87942e8430ef45db63c0da6d6c4062e41"
+    },
+    "docs/workflows/ocr-document-ai-audit/index.html": {
+      "before": "1ebd1c53067b6b36915db88096e5c829c0e85d7c4cc36ecdc41af69dac0785eb",
+      "after": "b461bc136a7d83dd7c997984672f229fe1aa8592037b87e50aa57b0457ffbc99"
+    },
+    "docs/workflows/ocr-document-ai-polish/index.html": {
+      "before": "8b61d39343da17cca61c180dfaea82a922d3a085b877a5367616d6e1314a773f",
+      "after": "231a5e84b61afd0d26d46c1b1ac3cbeeca6b69fd0e351ec3cea6462f47de8572"
+    },
+    "docs/workflows/onboarding-activation-audit/index.html": {
+      "before": "2def25f3db8b6b857e3a323a2b1bfd0ce809e06b13ff9cd37eeece2031a1ba11",
+      "after": "8302314ab628d3c97f4ad604be053da48fc654527dc27ab83df37578ef38f9bd"
+    },
+    "docs/workflows/onboarding-activation-polish/index.html": {
+      "before": "4f514a2c193ad770755d6fbe99c6da34b2c97973f4bd6855860534c3146e0903",
+      "after": "3ec3b17da6a724f937df6556630eb9191c7bbe3201ca1d8c3a8e34555526233c"
+    },
+    "docs/workflows/ownership-invariant-map/index.html": {
+      "before": "8907cd213cc89d322b051b96fba49dc0af49783ffa88b336222804de67a8488c",
+      "after": "d5fd49c0eea74e1acffbf14afd2519a05e86b6743187a04ff730f87b56b3d738"
+    },
+    "docs/workflows/patch-checking/index.html": {
+      "before": "1725d16b3d8267e16bf17a9c423e8601a34d3dd06879bbd8773afa786463cb67",
+      "after": "13ad111d4f92bfe640dd023534e30fd8422983b8965cd3a956ef8e8476aff693"
+    },
+    "docs/workflows/payments-provider-audit/index.html": {
+      "before": "7cb340c5418a6f0bfeab337f97590dfd66387d6f306cb810f54b96c2867850c4",
+      "after": "37cfafddfa5d6cabf8269639fa0967e41f76e65f58a4f8fb1c3df30bc8e73bc2"
+    },
+    "docs/workflows/payments-provider-polish/index.html": {
+      "before": "dacdad91dcf94054a9df54d392d483728d901cb40ee9487422abc7d1f4fec0f7",
+      "after": "51fe814a3562ab38d12629ac6fd27e5cdb1b539c69f5432507db0691db1a8618"
+    },
+    "docs/workflows/payments-webhook-reconciliation-check/index.html": {
+      "before": "1506beebba94b9296aff2265c471e8d95b63454e7425a6bcdbe64568619e2173",
+      "after": "49507e81003aa39b2cd608a097949f5940494708f96443f0caa6c267bab9ddb5"
+    },
+    "docs/workflows/performance-audit/index.html": {
+      "before": "91e76a32c3ab69b9c609ccb42a901eda56bb43df4f4b4530a9f4a1c67034e71e",
+      "after": "06d922a19ee75cfa40e401546071ccaf867e206cd9b562170a219db4c7dfa273"
+    },
+    "docs/workflows/performance-budget-audit/index.html": {
+      "before": "620b521a494009a99a727906a90ad1a0bfe3b151a0af3e6a8211c3eeae1f77eb",
+      "after": "f7594ab158063655b2bdd0bd86c9c4c1a59a21ff4032966974cad86436a29008"
+    },
+    "docs/workflows/performance-budget-polish/index.html": {
+      "before": "412cde30bce1963568dcfcf4efb7f85ce3623159414d8298844d98662d151d69",
+      "after": "23e214b8d09bd53d9caafe78320189bd217c844bf9c8e0f4f328cf05207a2eed"
+    },
+    "docs/workflows/performance-polish/index.html": {
+      "before": "e8593d4c0fa59a74c11cf61c0781db5da17421c42689f175f8250842a9f923c5",
+      "after": "ffaaa87ac8db83d4eff710a60ebdc20be38190e1a2e68bc4beb75da9074d8303"
+    },
+    "docs/workflows/privacy-data-rights-audit/index.html": {
+      "before": "d5a7b06a108c4f3e39bf3d7d3edc32e05d8e8ca7445226533f6662cc7be3d95b",
+      "after": "3fb8265cd5068c3971110ce0d59edc376b20347be66438eb9b88cc40b952df7c"
+    },
+    "docs/workflows/privacy-data-rights-check/index.html": {
+      "before": "334db2cc843f33d169ca54f784c85bdab03921eceeee8e3cc84bf1fb599364aa",
+      "after": "fbf3b950ae7ccd684a87121033fed8c27f1333a66e602a65fe247a42b7c2d96e"
+    },
+    "docs/workflows/privacy-data-rights-polish/index.html": {
+      "before": "77fc5127888545532a9aa687eeede0c5b753fa22ab29b479f124d54b4cadd4b3",
+      "after": "3de9c8ddce53b46ca0541410337849ee7557c01afbe6dc6912d6f6092057864e"
+    },
+    "docs/workflows/product-acceptance-check/index.html": {
+      "before": "ce12c81e4dab74fbd8509855da61f28e66c3f2106e7e0b43cf478b8825e11798",
+      "after": "5fe72fed9724b8bcb91f48051406d3740b56e94eafb3b1afefe5251a466f0b80"
+    },
+    "docs/workflows/product-analytics-audit/index.html": {
+      "before": "48d4dfeb9de3007a7622b57772dc87748b295e519576effbf4881296d3f23eb6",
+      "after": "e98f7a494d8444ecd10467754111ee99a16629fafb58177e9b07661638846bf9"
+    },
+    "docs/workflows/product-analytics-polish/index.html": {
+      "before": "9c87a27a7bb0896f583f54870a5f07e4dcbc8f7c1bc9e5e97cd9a936fc541f40",
+      "after": "a1d4278cd1ed5cadba19bb82e229c2c8aa0af02eb71b45634b256b3ea1493dea"
+    },
+    "docs/workflows/product-capability-map/index.html": {
+      "before": "eccab8b266759ec95c22ceeaebe5684799fb90df71e94327e66caa8442c6b539",
+      "after": "0793cabe2955059caeca92a6f57cb564b9d27bcc453e722f0f551e8691c4c78b"
+    },
+    "docs/workflows/product-decision-metrics-check/index.html": {
+      "before": "27e6baf3f38346e775f0dc8d8c9548ad2b483559f131e7de97d93147dfb5ac0f",
+      "after": "b75c0ebd7e0963e66a0f8136cdbd85c65ed60ee0dfc1ecb1bcac835165e7aa2f"
+    },
+    "docs/workflows/product-journey-map/index.html": {
+      "before": "43edfa8ee0c7fc2dd4c5e77b85b583916cb47896362fd851bae8db424715ab91",
+      "after": "78139fad3d97aa85594ee0c839c5fe943c8e44198bf47c5316aecfa73f995a0a"
+    },
+    "docs/workflows/product-landing-copy-audit/index.html": {
+      "before": "f34283d5fff87c0d8a1979d21282a6d6e995d56fb92ed0eeda72af7abad53036",
+      "after": "fe76f0a448c7ee12710e4518a633cd5cab98d9e0dafd00c6f06382acd94f1233"
+    },
+    "docs/workflows/product-landing-copy-polish/index.html": {
+      "before": "4948d213d4b72ede58c14aebf315ce5032128495493dacf3806e515c460fadb1",
+      "after": "aa92503ebd5d3c7a398973a62fbf507f6b6c2911dd9b4af71c55c48cc1ec0363"
+    },
+    "docs/workflows/product-metrics-events-map/index.html": {
+      "before": "4ef6754ed8548ba3087662667aa8deea40d5bb86db159a7917061be938d6b10b",
+      "after": "962c7088f2ba88e17071fb64ab7754b6180cb85d5b90276c42970265031c590f"
+    },
+    "docs/workflows/product-requirements-audit/index.html": {
+      "before": "e91fae0d2a9a9ad5d3871ccb0602d9725fe5440fbf4223381fd7144560c412e5",
+      "after": "a59859e7fc25bf24808fe901aacd4486b4a4caac04f30f63e22311dff906e492"
+    },
+    "docs/workflows/product-requirements-map/index.html": {
+      "before": "4288ab0583edf96de31c4995651a4a6f1ecd8a29f8d03d8bd417e6e3ed9ea305",
+      "after": "bcf55a702cbc9f98d5bfeed6845a16fb8a1f25ddbfa7ae930dd50984c508bee5"
+    },
+    "docs/workflows/product-requirements-polish/index.html": {
+      "before": "da7572e71c0e00d1893fdaa113a54be2adbf1de7a5fde50587ff0bc144bba2da",
+      "after": "be3da63487c0abed34c5910cca7349e296bf4d18b833e71abb6baf91f844db03"
+    },
+    "docs/workflows/product-ui-audit/index.html": {
+      "before": "3777ad06ad2530eb148c2346790766db47a6fa0cd748ab79bb0dafc6fb5f3ce9",
+      "after": "74ae2eafe58bfa9c92f5e4e1b13e8459e94fe19939a06a44297abe16193a44ca"
+    },
+    "docs/workflows/product-ui-polish/index.html": {
+      "before": "06303e13f359798bc08843376bebee1df3af4832c5823a3ee4a32706a75b4063",
+      "after": "dac4aa5b38413e28b09f7bd4e7ea98d56e1873b4910140c67827e829d502dd80"
+    },
+    "docs/workflows/project-atlas-map/index.html": {
+      "before": "a998deb79b8ab2b01ddd8b87029599bd8efd5ee8f2a76f330fbd77311202097d",
+      "after": "6daddd319748fc23a92d6a1d91e3154a83d777167d7ec6c4aa1c954a1106b426"
+    },
+    "docs/workflows/prompt-skill-sync-audit/index.html": {
+      "before": "48f78b4fe60c3769e3c48f42270718a172320378be843ab488bdee317f993202",
+      "after": "55e552e0645eadc36718301549777435da003b8ab8c6893e21181cf0ae131223"
+    },
+    "docs/workflows/prompt-skill-sync-polish/index.html": {
+      "before": "2221a10879911443e742e6ec0d26170cdd7df61fa22b3a92abeac32e44172ffc",
+      "after": "3e86f5ebcdf3d5e431e40a0da734da0c1f5af4f982328e4d575983d93f5d6e57"
+    },
+    "docs/workflows/rabbitmq-audit/index.html": {
+      "before": "9de03eea396655afafc2c74b844bd950fcf901a42edb10ab182ec4a4d5ae08c8",
+      "after": "35e04e363cbdee423ad1fe759cfef4d977c82eef97de4f16798c1c30a543df1d"
+    },
+    "docs/workflows/rabbitmq-polish/index.html": {
+      "before": "6a2e1d406306be0b165ea60b3027e774b20c7ca088a85c77e2d68ecc911de27b",
+      "after": "9fa7d770a1bca6e424ee81b3c981584cb7083d98c7b3c8ca66207856a9c3196e"
+    },
+    "docs/workflows/rabbitmq-redelivery-recovery-check/index.html": {
+      "before": "3092b811b9a15d526374647c3db94c34b16829797ab4172f4d1fbbf00d9ae8ee",
+      "after": "4daf6deb70909a83c3dde2693d39e6c332cab408c9c5d6f92d19b3fa931671c6"
+    },
+    "docs/workflows/rag-audit/index.html": {
+      "before": "06e48e7939f84728807e75b47e249d1c78eeb89d75a12b96ffe99f8eb1646092",
+      "after": "be86017c442d1962a97b5dc95cf1195e36049dc73001d1e04b60c534d26baaf1"
+    },
+    "docs/workflows/rag-polish/index.html": {
+      "before": "813f13f3eacb965f892fb761b798846eb5ca0d96e0fca9ae2c94a3dc8b9d3e2c",
+      "after": "1f9d0e46b7bf9c2dc671feddc255c0ba4bc5eb015f8bc7f13167f8f2c6fcf034"
+    },
+    "docs/workflows/rbac-abac-matrix-check/index.html": {
+      "before": "b149c14250cc5b32472bb0f7bd35c97b90d429b4a8187602c87a07a85cea4b0b",
+      "after": "d1b1e226c1d30ecd995bb73d099060f911b96d0cac787a3a42e1ebf8dde68d71"
+    },
+    "docs/workflows/rbac-abac-policy-audit/index.html": {
+      "before": "7bb70ff0387732e1c0d14aebbfedbd327cd919548d14711e888525fa3c1a324e",
+      "after": "39142a91083d6454c4982a8bed9af861a34f1af4c1be4343c916708c994fdd38"
+    },
+    "docs/workflows/rbac-abac-policy-map/index.html": {
+      "before": "558341a7a1cc52f4434ab0b78313a1f6da07c9c9ce86c11513bfa506c24a3be0",
+      "after": "c009a053627613f94df371c34ad8a9a3ad5b1a28686e4893583005e92d93ce9f"
+    },
+    "docs/workflows/rbac-abac-policy-polish/index.html": {
+      "before": "fdaac81e925699b0ff4058b6c34ce4c16ab5881e5718ac3efbc88a4084ff6790",
+      "after": "b6733372591793f7b7d1ab1e7b5517492b0963f1663285bd0891a50d76cc56eb"
+    },
+    "docs/workflows/readme-gen/index.html": {
+      "before": "486a3a0ff12f1f7cfce4aaee16372e0627eebfa6c6624267a046ac4536689bb0",
+      "after": "987d3f7104acea16efa17cefcebaf2bffd98c46b8975c4e4274796a4a56c3bc7"
+    },
+    "docs/workflows/realtime-frontend-audit/index.html": {
+      "before": "4a9a83715688ea3ecc5cbb51be936a012bb662bec4dd91a2cb8089e8a34856bc",
+      "after": "94794fb72facedfc094c52c7c8d4803bae6c7b07d061115d069d1df1224c992c"
+    },
+    "docs/workflows/realtime-frontend-polish/index.html": {
+      "before": "62f6a80e97135012841e69a27f1ffc02133272b1202e3e13b98e970d58cc845b",
+      "after": "fad899c88233c8d6399af46df39aca46a8ad75290aa74e554dc54f8727e42cec"
+    },
+    "docs/workflows/realtime-interface-profiling-recovery-check/index.html": {
+      "before": "e3400c87414718a691ab5bcb2894f1f23cd282b4fd80aa8299471e9766d1ac13",
+      "after": "2d1cd0a282c059134192cfc9799ad2377594ddeab65b38331c2df5a742480b79"
+    },
+    "docs/workflows/redis-job-queues-audit/index.html": {
+      "before": "faedbad67abe5c4b2eaa57f6027328452cb2c0cea418c85cd391c0e7b9a56c44",
+      "after": "0b0db47e01264e42cf46af5fa96457bc2f2662a22e6601a6c1e0bf937589b2c6"
+    },
+    "docs/workflows/redis-job-queues-polish/index.html": {
+      "before": "6eeee76153b98526eff9b1b1c53fab83507f67c3f297958cd67009a01f11ff88",
+      "after": "af31d016964aad24053ad4c9c1dcb615ab9856a82154091947b50c19ae71efb9"
+    },
+    "docs/workflows/redis-queue-load-recovery-check/index.html": {
+      "before": "6a18a37cf65048bc7797740cc6361e4b96cf4a1a30740f99fc143cc96b608910",
+      "after": "1101b857f7d77ace0ed2967bcb0437a5f31b5c82e3c9eac81d7f1ccd22355cf8"
+    },
+    "docs/workflows/refactor-boundary-audit/index.html": {
+      "before": "fe596f188968cc0c47a5720d6de3018a2ffd81e1c779f59689f97e8644005c3b",
+      "after": "a6033a57fee0a54b038e2cf6ea6516da35c5c3fbe702a318e9a4caff5529a272"
+    },
+    "docs/workflows/refactor-boundary-polish/index.html": {
+      "before": "e8d13e91e88bbcf9a9154a44f71f90f0b866e235990aa2ca25be97109421eae2",
+      "after": "199a8053d49fbb545c0c93e11732c433224598f99b2ffab6663805d7021c6441"
+    },
+    "docs/workflows/release-artifact-trust-check/index.html": {
+      "before": "4e2ca9f070fdbe14444b4e0d9ae96b85e2469227dce09a5001bccb9963cf08cc",
+      "after": "a82c7562dadf773737cc0aeb99ac0fdb4416d0d3f0173f2d8906f6f85c69cb17"
+    },
+    "docs/workflows/release-readiness-audit/index.html": {
+      "before": "bbc85eea7e65d29688ce4e648ce83bb9d8c1b6e6d7e2b66f827d04706919134e",
+      "after": "8bb5383e25555c3747ac35e383817d91b74795d8aa3907685fae7ad59048c71e"
+    },
+    "docs/workflows/reliability-audit/index.html": {
+      "before": "0362e0739d0359aeb6d14139c0a6b1c7ab743d2fa4522aef07466eb34f426416",
+      "after": "f6a66e2ba4dcc87c90f4a66d5f70c02ae82e94ab623f7f8c9d1f7047e58357e3"
+    },
+    "docs/workflows/reliability-polish/index.html": {
+      "before": "008673231ddd42a6f0204eae86dadd7d8744c35d9789c692df95fd274c8e360a",
+      "after": "5abbbbbf0dc38abbfaaa59826825bd9469db52d4f7be50d4a728f94e7b871404"
+    },
+    "docs/workflows/reverse-engineering-audit/index.html": {
+      "before": "ed8fe5c05768c0554c97fcef8de36d581b29bd539b949326c189fb6cc69cc607",
+      "after": "78eacc2d42dec301fef9e541f1291f8a9f155c512ebd15a1f60bfcb73330f8b5"
+    },
+    "docs/workflows/reverse-engineering-polish/index.html": {
+      "before": "d5442cfdb4da26feb1c7626d299c0c71e23ba65db1d9d0db4180942fff0af319",
+      "after": "fc5030b410ac8e0621d730edef103c3df1875f5d82b5e2549eae095eb37075b2"
+    },
+    "docs/workflows/risk-release-map/index.html": {
+      "before": "be60794bbbdf8aa284bfd9e95b86c57ad71c548c75dd3e877c4518d56f110beb",
+      "after": "5ecedea53255aab14c84743660d3f2dae6c8e04f38cc9c2029e239b0c820c8b6"
+    },
+    "docs/workflows/runtime-flow-map/index.html": {
+      "before": "b529f9aa186b42e432e541b8e4a93c863ac42c25941821ee1adcc23ab4853407",
+      "after": "54f3ac80321327cc2af3219a883aed8fb6066f3b5fe4c7e88b15f41df62ccfbc"
+    },
+    "docs/workflows/saas-navigation-map/index.html": {
+      "before": "55c619a04daaf9827171c706d5eee0c647bf1ac8b2d93c67f3a22632158727c7",
+      "after": "8b962be0472c815839fb06d4564cc52d2de112c4809928e2382b9d4fa8f1f53e"
+    },
+    "docs/workflows/scoped-audit/index.html": {
+      "before": "ec5272965024bf230380d3e0e2ed804f25528fabb2c54d0f352c473ec67bea3e",
+      "after": "647e3d83026f914cc1475e732f4f3e7b926a04772324e833933de84bbcd66cee"
+    },
+    "docs/workflows/scoped-polish/index.html": {
+      "before": "be1d098e581cb9eb40dfc5eaa5d7dda754455c92cedf544053e219458052428b",
+      "after": "e018045d7efffa1aaacdf3ceb5a7f77624f290601778433f59d1bf5bcaf3a916"
+    },
+    "docs/workflows/search-index-audit/index.html": {
+      "before": "507f2339a535c440506e6020676e352e0c8a3ccd4961b5264e4e0d1b5e08e601",
+      "after": "c8aead24ecd047c1333309ffb01c32a71b414c032267538c198d3148421662ae"
+    },
+    "docs/workflows/search-index-polish/index.html": {
+      "before": "4afcb89a5f3fb72f578e832a83707c03480684457d83824b86f4405259090472",
+      "after": "3a3d88453b90b2ddd3c2e30a67c22dac6ccd51350c82823784dd4ec4790c65ec"
+    },
+    "docs/workflows/search-recall-freshness-check/index.html": {
+      "before": "175a81c8b48482e177f59b3786b24a4d0e7dbd82f6e6e2a8ffbabf5f687ac08c",
+      "after": "d378b1cd44f1198d462c6de4b8344b65c51c37ec4f54cae8e56a4f9745212762"
+    },
+    "docs/workflows/security-abuse-defense-check/index.html": {
+      "before": "81402918258647d80d89b356af75de0082efbd9ed4027162bc3b336b54f50544",
+      "after": "ef0588c948ec650442172af584432f130cf6dbf460bd8eef8bff827103de3afc"
+    },
+    "docs/workflows/security-audit/index.html": {
+      "before": "03270df23d49908b8d1736f66294dd9136c764baed6548a978460a3c4806671d",
+      "after": "d66d65701044bd248c60119048dea89f3849fa87d3fa5d7d493dcaf4b0c4e57d"
+    },
+    "docs/workflows/security-polish/index.html": {
+      "before": "cd1a29df98ddaed87326b62814656a31c9ad41b5a021fe510a72685c9297f109",
+      "after": "43c072b8c8ba7074e183b2f12af3a517bc4724a2c9f0dfb13b7edf12d4e3c2ca"
+    },
+    "docs/workflows/seo-geo-audit/index.html": {
+      "before": "7f14e1d151f78f25897a502e077a5266ecabaf20dd82d1e01ad9b5e5bc197a0d",
+      "after": "56982cfb077ab8be57704435c4f4750922a5aeb24381281b4329f3bbe388b17d"
+    },
+    "docs/workflows/seo-geo-polish/index.html": {
+      "before": "8490c435e0343111016f9acdcc38c8cc6b8e657e9204e6c65330cd6894cd3b72",
+      "after": "e757f351a0ccfe597dc21dfa4c7e4a4af1cea3d2b6a43d09e3b8a92c75f6497a"
+    },
+    "docs/workflows/serverless-invocation-check/index.html": {
+      "before": "f055bc84754e77bf813bc3a6a81210390eed5075427b28f13a461201a6ddb5b3",
+      "after": "eb709a56315399cc40aa45f25a0cd16b75bed19e04f9685f456b6e34547898af"
+    },
+    "docs/workflows/serverless-runtime-audit/index.html": {
+      "before": "cd7315b82fbc856757976a23db634b3dbe35830c0a61b6a70fcf76fb09b7339a",
+      "after": "15cf67f9c3bbb2cab61a8a6b861f7503637dff9e52f3bc587562623a6b62a954"
+    },
+    "docs/workflows/serverless-runtime-polish/index.html": {
+      "before": "c0bab721e236dff8a7a5bc816a74f5dfff7019373da45f10af4aa30594424f12",
+      "after": "471163e78b93bc189c1b2fd439f440b1f0c11f99c26a1e0dd051737787a0cd72"
+    },
+    "docs/workflows/sql-databases-audit/index.html": {
+      "before": "e602ec4f339c13be45cd18e364b93c865e5f171b21fd8926e063ebaa6e602d70",
+      "after": "352122c5dd2bc35008ebf9f22ff4e7ab280c1c631ff08a9a0168a0d784f00132"
+    },
+    "docs/workflows/sql-databases-polish/index.html": {
+      "before": "94bac3ce97f4b16914e7dab7cd6ea7b01dad9233d121beae04c737c1e5acb65b",
+      "after": "cfa65fb1fe52eb372db9e5c149b2ec7cbeaf196bde674b166024d2edc56b749d"
+    },
+    "docs/workflows/sql-load-lock-failover-check/index.html": {
+      "before": "7cc4ffa2cb9aa5a8e1267cdd47f251cd0b1b2233e060cb613b5b7ec333f4a328",
+      "after": "71914fbc2d82eb11491f86f1c7ebbe5b3a64724cc18e29e0b4a359def8ec9a06"
+    },
+    "docs/workflows/synthesis/index.html": {
+      "before": "e4eb3f115b0d775e8346bb42df39339326341f0c19c8bd3919157030903c34db",
+      "after": "8f7b07b83bd573dc47ed21d30b03f205b286a57741227ec6f94a2026457b3812"
+    },
+    "docs/workflows/system-security-hardening-audit/index.html": {
+      "before": "3c81902bcb61353c8d780193cb7c93be145dc46844e77a62d95ea12ddb7b7c21",
+      "after": "6bb2486b9c7424b0e5c4488542fa88dc981c2b642e5d416785a2b6bde76dfbb3"
+    },
+    "docs/workflows/system-security-hardening-polish/index.html": {
+      "before": "739e808aaf8e1959336cc7f4e82afe05971bbf4910d16a27cf56c73c00a431f5",
+      "after": "8f5f2ae7fe8762561bcf3f9fe69576d18a1c81a7e1dcec4f7ac7b10ca77f15f5"
+    },
+    "docs/workflows/task-shaping/index.html": {
+      "before": "34d362d80c83a724412a17dc1bf09daa85d6af2fe3c316f13e6f4ede19d50f5c",
+      "after": "a1aeae6621ab651572175270541b714212ec5ef308aa7a7b9c4ea50028465a1b"
+    },
+    "docs/workflows/temporal-replay-versioning-check/index.html": {
+      "before": "5603e378542575027549fec9316a004dfbe2b18f962388c593c7473285eed4cf",
+      "after": "5c2b0e6efb960cc45b80738eab16266214295ea8ca134ac54421118555e876e9"
+    },
+    "docs/workflows/temporal-workflows-audit/index.html": {
+      "before": "7f7af77e5a1fea0c31fa23312038e64ce0a111eb96e934a0f646feecbee82766",
+      "after": "d259b3d38d11c3ab230c4d2b92e3a85c4381d45225115eaa0dff77c89839e5b9"
+    },
+    "docs/workflows/temporal-workflows-polish/index.html": {
+      "before": "dd19f9beb2f6bb417f698bb144a7fc21226b13584444b346228cd0220822b29e",
+      "after": "2227f77ee6c38b0c32f0f39b69d17ad28df27c63bc4f07c5b974d9ac3afb74ed"
+    },
+    "docs/workflows/tenant-isolation-check/index.html": {
+      "before": "d97365858f7e3bf9eff5d2ee80c5fbc4e7e97a8ab54e6998f69a378ec8f0ec11",
+      "after": "6cb99aec7a295f08052487199ad61116b7ab15aef985e74e66cb239ebdb1612a"
+    },
+    "docs/workflows/terraform-delivery-audit/index.html": {
+      "before": "2ee1eab5e768393ac610e7c0dd9ef04fef68d86bb66f98619ffd9bd366fbcf68",
+      "after": "3e483c23a141ebcb9cd78ae98233a15ca075a363cbd1b8c11fc3d21cf5dc738a"
+    },
+    "docs/workflows/terraform-delivery-polish/index.html": {
+      "before": "a2e6aead774330f98d97d78a81e697b7ea913f56f0892127ba4a7940973bfff4",
+      "after": "4b6fd35a2be0fc0db2dce7d751859ca6278b31a84d8da2a5681167fa9c2d8340"
+    },
+    "docs/workflows/terraform-plan-state-check/index.html": {
+      "before": "d72c259847266c0f59226b15ebbcfd19ec78f70203053ba9237f78a181fb030e",
+      "after": "d4288c18e5ba1fef8f49874984c33837baa3036b5403b2269f00e2ef1842a013"
+    },
+    "docs/workflows/test-coverage-audit/index.html": {
+      "before": "41cfc1762e95a9631ae418f258893f306893416009e61d2c5b7344e5b4cfa66c",
+      "after": "388854709a3bc96a96321048bd437994b884decf90f9da12291faec1dc5beec0"
+    },
+    "docs/workflows/test-coverage-map/index.html": {
+      "before": "58f89a42544c254e3903b297b49ef91a35074d3dbe1cee4183cba21efece6c6a",
+      "after": "76d96bb8766da5f0be53b272634b6b567a56dba3dadd785fffdb8796745d2cee"
+    },
+    "docs/workflows/test-harness-polish/index.html": {
+      "before": "fda3de111ef3d8f42104212c9be9bc11e6c55169f666fbb006e4867da5d6ced5",
+      "after": "90a1aa0185d90e6438ebe69842ee04003d02f79ef815563e071eed4b7f7828f8"
+    },
+    "docs/workflows/traceability-map/index.html": {
+      "before": "f3c2e5e593940efbbd8746fe903d43c0ffe15167a7150a3160847f398368301c",
+      "after": "ad8f9f6d734cc54f999ce755fd2b58c487ddf98b8b158cee7db2d611af21f26c"
+    },
+    "docs/workflows/transactional-delivery-check/index.html": {
+      "before": "4f350be7a8c492641ab7fdd3479a786a86fb8968f23258e3975523161c0855db",
+      "after": "44c3a3e5a4c8c3f7bd545b4a18daaa17836d1586a11906ae20977586c797dc1c"
+    },
+    "docs/workflows/ux-flow-audit/index.html": {
+      "before": "c4ddb2e7b5329300569c027801df4a3846d5e59fc4b7e13e842f699e8dff4a9e",
+      "after": "3338dbc10947f69dc13a8625eb17e4ea1294eeb7443ea729dfa53ef80e61232c"
+    },
+    "docs/workflows/ux-flow-polish/index.html": {
+      "before": "8f59513e1488bc308145686d591e2cad2b222bd9bd9ab27064f7145b12c34280",
+      "after": "dd145e7b9762f20adcc62fc115179ebefc4777ccc68d6d69f7a79e3158b183c9"
+    },
+    "docs/workflows/validation-clarification/index.html": {
+      "before": "da2ff257bec667bda04cacb515737eea32a652e34e242a1c92df59aa958c2729",
+      "after": "4567b84e3ce65666682baff8ae957328d1f8662251de20aeda1f1a7c65b39c0f"
+    },
+    "docs/workflows/vector-databases-audit/index.html": {
+      "before": "79298bcc9ac4c022cd5f5dfa8cde78b22802fc2ea69b2a379de8fef7916f0356",
+      "after": "cd1f0ea0f62f51105c83916b8fd908f5563f8d5599e26144b6fbd9f51ffe8ee9"
+    },
+    "docs/workflows/vector-databases-polish/index.html": {
+      "before": "db8d0634d2a9d825a9fee273a9b37e31413930e605f3e9c2bf73dc64b02566aa",
+      "after": "8d71572c1f8843f24b4307ded13eae63e13d6337c1e4287df27f777a07139377"
+    },
+    "docs/workflows/vector-recall-degradation-check/index.html": {
+      "before": "275fd2c873dd12c8a3b9da42e39dae2d7424abc7b54b6a64564a5b4d5478d592",
+      "after": "e4daaaf71ecf025905cc4d3148467657346734bdbb6a67a39ed271e3f810cd07"
+    },
+    "docs/workflows/visual-regression-check/index.html": {
+      "before": "40da392b00608a944b62ce890ed3c71a4a6cc96e8e6eb16b015eba75942ba8a3",
+      "after": "0dcc4202fd534dbb250fd13d142529613b0b7061cbf1c6d9db1da26605f26241"
+    },
+    "docs/workflows/web-art-direction/index.html": {
+      "before": "7e6e125772db32b3fd0ab5731d97c8aac772b10b08dc3827d5c175826b56d44f",
+      "after": "eb84c10e20d35dfae6952b61ba1fc7cad5f5ce7e6eea440da00a0068efb05d19"
+    },
+    "docs/workflows/web-boundary-check/index.html": {
+      "before": "c86891204e4c13109cad5d329e3829b3bef03c3fc3ed79b7b4430986fb02877f",
+      "after": "f09f05a7a51142776b0de67a995c7ae3520070f6caec588c27752bc45ea174f8"
+    },
+    "docs/workflows/web-brand-assets/index.html": {
+      "before": "6f227bd28113ee4df12412473737f81a0e40a6c823e3cd8003e05aea47f0d887",
+      "after": "d693a499d90652ed25c5f3466866d05cb66c2cc660f9494a0f093dc7a59bd4f8"
+    },
+    "docs/workflows/web-design-kit/index.html": {
+      "before": "2afbf48576ed24e8bbd70a024570c5b0ceaf37277e2bbdbd166e963101aefe4a",
+      "after": "68e42ca5b64c112df759c13a6eef9f416bbf443a19b736172465d4592b611cff"
+    },
+    "docs/workflows/web-experience-brief/index.html": {
+      "before": "d56bc7b98c36f56b33ed298e22d3e6e824de015af39bc8f50aa47ddb6574b6b6",
+      "after": "7e559741ebf11b4195d6ab6dc9a9c4ccb0eb81a119141b046a127ce6b3bcc9b0"
+    },
+    "docs/workflows/web-interaction-motion-check/index.html": {
+      "before": "4324581352541e5192b2ce7376493d1b83a4e613268ab69c40096cd18f032a77",
+      "after": "0bc59b4d89e6d6d859bac354b62306581f8601136ac464a73afd65d510c117ff"
+    },
+    "docs/workflows/web-interaction-storyboard/index.html": {
+      "before": "d007ec1c1a60b205371ec532b69139d33f7948335b11df3e351249fd0cfc4f0d",
+      "after": "100aff9b6f8719cad1305c449e3dc5a4a05449c20a3ff5171c4ccf976730a0a8"
+    },
+    "docs/workflows/web-navigation-state-check/index.html": {
+      "before": "3df32ecccabda30d9f8f5d931b97f066757c8c094e03a684627bfd4884c6399f",
+      "after": "f8e1364f46a2d7449f71c6bfc261f403e82512b2e45f396c28c26b1aad0fc264"
+    },
+    "docs/workflows/web-offer-synthesis/index.html": {
+      "before": "82ca3e60dab50d00d47559659edd402a04bc814bffd1d21d3fc05131fd30dc78",
+      "after": "e403ebae7f7d2f01060d7180567a5eb75ac272cb1d231ae3349152ad02d6f116"
+    },
+    "docs/workflows/web-page-acceptance-check/index.html": {
+      "before": "eee5eae82dbecb47bd07a141907cc9271eaea13998e8892ea34a3e026b7341bc",
+      "after": "3597d295e0b0889e1a255fc6366b224a27c12d344f1c2aa19794680a41e5e343"
+    },
+    "docs/workflows/web-page-architecture/index.html": {
+      "before": "8cc0f835ed95efe793338a12d225603463f0b2606078c7f6fede41eb9bfb3003",
+      "after": "496aa5d8b60a1306a49cfcb23225fb5b00b75defc1b57081e01299cec7eb20a0"
+    },
+    "docs/workflows/web-page-copy/index.html": {
+      "before": "96a0790cb316eeb45b26905dc24e635bba329f62aa0274f27d071aa540962c2f",
+      "after": "03c7558b65bcd7202e4d97b25369b244f22998ce65b2a352421381eb2116f943"
+    },
+    "docs/workflows/web-project-architecture/index.html": {
+      "before": "a32ab76032c4bedfa9fa9e242dc9c9cedb3046f2dcf0c85ed217047431e8352f",
+      "after": "9267ec3af034fedd7f20bc433cb7f03b1377b06fb5fb082290544a8b7c64c0ec"
+    },
+    "docs/workflows/web-reference-research/index.html": {
+      "before": "1f28cdaf2d58a885584cc29c7947445bdc631e6f374be29ed9c75255eae275cd",
+      "after": "48b3f51b91f6a3e06b9de953456ace31d00c54dbfde63b9d88ba5946fc47c5a7"
+    },
+    "docs/workflows/web-rendering-audit/index.html": {
+      "before": "c9ba74d04d1dca9a5958548453012137b965726e28fa5429dece750c74b573cb",
+      "after": "0a2b8fc6249cff288cd6bfb77c2b50da84b016759c74a0ac775f86cb4b5bcb86"
+    },
+    "docs/workflows/web-rendering-polish/index.html": {
+      "before": "6469c06ab195a615f3b6430624caca2921c55d9eb9cdf9813c0b25c800be0cf9",
+      "after": "8e6bc9aecbd1b72f50eeca06db59d843f8a543ee3b7e78958bbdb1ebefd91c3c"
+    },
+    "docs/workflows/web-search-performance-check/index.html": {
+      "before": "7b97f049366906d079ec45c6b3a82561ebfc302cd489a1c0f69680ef91d56809",
+      "after": "183a80481707e173e7aba786c026444ca58e08d6bb759f6bcb31852fa2289b50"
+    },
+    "docs/workflows/web-visual-hierarchy-check/index.html": {
+      "before": "a3d67c085b3b38693f879678fb90458f923a8de57a1081f64294e4c0a80b05d8",
+      "after": "e647cabfb5b6ba924d348d53186df1fbb1f1c11a8479419558d2993a0a76d3da"
+    },
+    "docs/workflows/web-visual-system/index.html": {
+      "before": "df7d33d58fdf20b7c02bd7b371c62779b05d99686f5ab13b796da63ab3c8bbef",
+      "after": "28fd6b371285d923baa87b829007730db7269c6b9e949c1a6646a0d713f7e5e0"
+    },
+    "docs/workflows/workstream-decomposition/index.html": {
+      "before": "ff97e1288c6a3df01befd8e39f1a4a4af0a3018e933a71674cb494709e6b7268",
+      "after": "5d6bda426e5693bd7732dfb9470e54963f8ee128b763ef511968baf0360a754e"
+    },
+    "docs/zh-CN/index.html": {
+      "before": "4f65132f7fb5ecb2ab5cdada8f65b81813187672a6acb8532e982b5980ebc45e",
+      "after": "acf95d7db5819a064f742bfb2b33452a4179c77a4fffb910ff6a2459316f2ef7"
+    },
+    "docs/zh-CN/privacy.html": {
+      "before": "5ecc6782ade6eb6c9a111b96d11fcc60e36973a30b180ea6a3ca8b3da170d4c2",
+      "after": "1516779b5288834aaa9b28f6f506332062ba7784767b9000fedb8231e1f3af76"
+    },
+    "docs/zh-CN/terms.html": {
+      "before": "e30e8db104f409ef3509316d8110dd62b640530a46c20a5be58efe9dd19dbff7",
+      "after": "8d82ea6ea1e883a39903071356e9e51611926041a65dfd6ae4ee8ebfe38537af"
+    },
+    "docs/zh-CN/workflows/index.html": {
+      "before": "5015e04fb8834974f1412dffaabaca213efa94bbf64977f2b5c1cde442d661e8",
+      "after": "f1aecd6edea5c267a4c820c7da45f1a5f061411600817faf056dc57f86662b4f"
+    },
+    "mcp/README.md": {
+      "before": "6178f0d0b0ae1260e6ec37171b10ea0d6cf9f41b7aa11b84b1a1baebe0918ff6",
+      "after": "3b04d34777cde374355ac2f61d57c827b6e185f97b5f130e56fb3785b912933b"
+    },
+    "mcp/library.js": {
+      "before": "7a0366406025d26b3bb9f736cf69bba895015c121c26fe3c559bdc2537114278",
+      "after": "5d919dfcfdc543ea4ba6f660ba367d79cbd02e744245f1803edeb0a5d0932900"
+    },
+    "mcp/package-lock.json": {
+      "before": "2b310bbe7e23b90ec705d08bd7cf39e0b3b0253961a21bf1799746c56f18196f",
+      "after": "1b9897309de383b9d9de7cea91806eede091308653ee3c9f8fde7914baff1cf4"
+    },
+    "mcp/package.json": {
+      "before": "213359871e8fa6bd8f0df0c41e431d88ac065b4cf978c8872d2513da09d5a6c9",
+      "after": "93909be90e6fa9350f6ea57b5aab09f779089d4032c7a7102846c1fbc79d58b8"
+    },
+    "mcp/server.js": {
+      "before": "846af85e0e20910c468e207cb15d14f51859dac1c5a4417d6ab7388b7a2fed13",
+      "after": "5f3e9461ada829403e2f0ca9d8f8149b5a4e4d17769bc346e628bb96a1064d1f"
+    },
+    "mcp/tests/http.test.js": {
+      "before": "3d86139550fb7f9af4889222cec1bac07ffa92cf955146673e9c99744842c7aa",
+      "after": "ee972ceb0692d93957a56fb7ec05722bb6183759499b12c282ec706c8311fca2"
+    },
+    "plugins/vibe-coding-library/.claude-plugin/plugin.json": {
+      "before": "ea9a6b3a7cc1906544edcc04a22e6df1296bd526df3672b258269f8fb1556fec",
+      "after": "8839255bf56f995993c04a76a462c10aba1a0a4567534afd5e7ce135f9d76df0"
+    },
+    "plugins/vibe-coding-library/.codex-plugin/plugin.json": {
+      "before": "edabbf9d57c866d660c67a441bcf6f00b820ccc8131759147733de8fc2d02821",
+      "after": "c8c08846cb305264f2b247d1bbf009c7fd855a2681046bbd4be6d6ff4a1ad933"
+    },
+    "plugins/vibe-coding-library/README.md": {
+      "before": "6bf20f0f60841b4e54e6a46a4b064f38b4be8d2e9932cb0964928a179b52f7e9",
+      "after": "bdfcd1cba75bd868e742c234dc1523fb4260c84d3312ea0a12480215f156cd28"
+    },
+    "plugins/vibe-coding-library/plugin.json": {
+      "before": "6667c3bc49e30c46aac14c56561de0df063e88fe7e78732844f65ca76bb2ec58",
+      "after": "4aad7fbd15a8c19b73b9477376d918632450abf78799ff26235474b37b69f8fa"
+    },
+    "plugins/vibe-coding-library/skills/vibe-library/SKILL.md": {
+      "before": "457a98c1ec0694b8cdd83089b0bb444297428f79ec9f91890bb9f1a132cb8a35",
+      "after": "2cfa149d564054599a9045159f84f8e2cb40a0ab082df105c1040c2d10ec36b4"
+    },
+    "plugins/vibe-coding-library/skills/vibe-library/agents/openai.yaml": {
+      "before": "83ba4006b256721771f4ed369a6eec20b4dbc422f9e3bff9b29fa6652269cbd7",
+      "after": "99529fe556925688683f09f05c8a53ef5c1fe745df9689979076da8facf1eb65"
+    },
+    "plugins/vibe-coding/CATALOG.html": {
+      "before": "570f4a5c144702dc6e9ee07d4aff08644927da73a9c3ebf91f5bc9b8e4dc8576",
+      "after": "c057ded51a21d817da5ac5e3f06fc367658498ad1f8a7016385c5f1c7a0c46f6"
+    },
+    "plugins/vibe-coding/assets/catalog/search-lexicon.json": {
+      "before": "5beabfa66f76d917cd32f6961b1ad5573eae653f787264aa871721f0662fd1e6",
+      "after": "d513180d251fc37174e7c9bd7e80ee00decc4030904751459a551d91fd6c23c7"
+    },
+    "tests/test_evaluations.py": {
+      "before": "b518fc55284f26b46057228deca278b4816c3f929b7794572e60a0479e852942",
+      "after": "50c6c0658c65b31e5e262629afc21681de3958ed507e1c06d952d5dd9fcd7c8d"
+    }
+  },
+  "new_files": {
+    "docs/assets/catalog-engine.adaa72657da6.js": "adaa72657da69cb07d4883c2246999b4c1b61184fac0bbff3fd746b5c2de1591"
+  }
+}

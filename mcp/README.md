@@ -1,6 +1,6 @@
 # Vibe Coding Library MCP service
 
-Connect any coding agent that supports MCP over Streamable HTTP. Use `get_workflow` to select and load an engineering method from the user's ordinary goal or symptom. Cover planning, schema changes, access, diagnosis, tests, review, compatibility and rollout. Use `get_website_plan_workflow` for a website plan or `search_workflows` to compare methods. The host and model select tools. Runtime 1.7.9 serves the versioned 1.7.2 instructions.
+Connect any coding agent that supports MCP over Streamable HTTP. Use `get_workflow` to select and load an engineering method from the user's ordinary goal or symptom. Cover planning, schema changes, access, diagnosis, tests, review, compatibility and rollout. Use `get_website_plan_workflow` for a website plan or `search_workflows` to compare methods. The host and model select tools. Runtime 1.7.10 serves the versioned 1.7.2 instructions.
 
 ## Codex startup
 
@@ -58,7 +58,7 @@ get_workflow({"query":"Бэкэнд глючит, иногда ответ не �
 get_workflow({"query":"Тесты то проходят, то падают без правок","language":"ru"})
 ```
 
-Compare results with `search_workflows` when the top matches tie. If a description misses, retry with the technical area and one concrete symptom. Browse the catalog when the area is unclear.
+When the top matches are steps in one workflow family, `get_workflow` can start at its read-only audit. When distinct workflows tie, the response lists candidate IDs and their operations. If a description misses, search with the technical area and one concrete symptom. Browse the catalog when the area is unclear.
 
 ```text
 search_workflows({"view":"catalog"})

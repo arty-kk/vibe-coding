@@ -1,5 +1,11 @@
 # Changelog
 
+## MCP 1.7.10 — improve workflow selection and recovery
+
+- Start at the read-only audit when equally ranked results are steps of the same workflow family. Include candidate IDs when separate workflows tie.
+- Recognize more descriptions of outdated prices and pre-merge patch review. Log why a request failed without recording its text or IDs.
+- Clarify when to invoke the library skill and load the first step.
+
 ## MCP 1.7.9 — find workflows from symptoms
 
 - Match everyday descriptions of login loops, stale data, duplicate notifications, missing search results, slow pages and other engineering problems.

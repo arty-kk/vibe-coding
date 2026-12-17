@@ -1,6 +1,6 @@
 {
   "name": "vibe-coding-library",
-  "version": "1.7.9",
+  "version": "1.7.10",
   "description": "Engineering playbooks for any MCP coding agent: find a method, load its current prompt and follow its verification workflow.",
   "author": {
     "name": "Arty S.",
@@ -44,7 +44,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Find workflows from everyday descriptions of defects, data changes, access issues, tests, releases, and website plans. Load a matching workflow in one call, or load the focused website planning method. Search in English, Spanish, Russian, or Simplified Chinese.",
+        "release_notes": "Clarify when to use the workflow skill and how to load its first step. Start at the audit when related steps tie, and choose from concrete suggestions when different workflows fit.",
         "translations": {
           "es-ES": {
             "subtitle": "Flujos de código bajo demanda",

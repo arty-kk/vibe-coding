@@ -1,6 +1,6 @@
 # Vibe Coding Library
 
-Engineering methods for any coding agent supporting MCP over Streamable HTTP. Search 260 workflow entries from the task goal and load the current prompt with its domain instructions, required references and conditional next steps. This distribution connects to MCP runtime 1.7.9 and serves the versioned 1.7.2 workflow instructions.
+Engineering methods for any coding agent supporting MCP over Streamable HTTP. Search 260 workflow entries from the task goal and load the current prompt with its domain instructions, required references and conditional next steps. This distribution connects to MCP runtime 1.7.10 and serves the versioned 1.7.2 workflow instructions.
 
 Direct MCP use needs no native skill installation. The optional native packages expose `$vibe-library` in Codex and `/vibe-coding-library:vibe-library` in Claude Code. Search supports English, Spanish, Russian and Simplified Chinese; technical purposes and instructions are English.
 
