@@ -4,6 +4,14 @@
 
 Engineering workflows for coding agents with MCP: project mapping, planning, code review, debugging, implementation and verification. The library offers 260 focused entry points; native offline packages provide 49 skills for Codex and Claude Code.
 
+## Repository profile
+
+Choose an [installation](#install) for the host. The [offline plugin](plugins/vibe-coding) ships workflows and local tools. The [MCP server](mcp/server.js) offers discovery and retrieval through a separate [service package](mcp/README.md). [Development](#development) covers local validation, tests and packaging. The [site guide](site/README.md) describes the catalog build.
+
+## Product and design system
+
+Developers can browse by topic or search for a task, select a mode and open the matching workflow. The [catalog engine](site/catalog-engine.js), [browser interactions](site/site.js) and [stylesheet](site/site.css) define the site experience. The [MCP site](mcp/site/app) has its own layout and styles. In a coding agent, the host renders responses and controls tool permissions.
+
 [Browse the catalog](https://arty-kk.github.io/vibe-coding) · [Русский](README.ru.md) · [Releases](https://github.com/arty-kk/vibe-coding/releases) · [Support](https://github.com/arty-kk/vibe-coding/issues)
 
 For a new homepage, start with `web-offer-synthesis` to prepare a proposal or `homepage-landing-build` to implement a ready brief. Use `homepage-landing-polish` to finish or redesign an existing site. The visual, navigation, interaction and search checks each load independently.
