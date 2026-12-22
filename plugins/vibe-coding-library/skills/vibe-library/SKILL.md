@@ -1,20 +1,19 @@
 ---
 name: vibe-library
-description: "Choose an engineering workflow at the start of substantive coding work. Use for requests to build or redesign a site, investigate a bug or flaky test, change architecture or data, review a patch, or prepare a release. Recognize an ordinary symptom or desired change as the starting point."
+description: "Check whether a workflow fits the user's goal, including early ideas, product decisions, customer journeys, design, writing, data, AI, documentation, implementation, troubleshooting and review. Use ordinary requests in any language, even when the user describes only a problem or desired outcome."
 ---
 
 # Vibe Coding Library
 
-## Load the first step
+## Find a matching method
 
-Choose a workflow before drafting a plan or making the first edit. Keep the requested scope. Use `intent:improve` for authorized diagnosis and repair. Keep advice-only and findings-only requests read-only.
+For each new goal, identify what the user wants to produce, decide, understand or fix. Use the conversation to resolve short follow-ups. Continue a relevant loaded step when the goal is unchanged.
 
-- For site structure, enquiries, an offer or a technical stack, use `get_website_plan_workflow` with the matching focus. If that tool is unavailable, load `web-page-architecture`, `web-offer-synthesis` or `web-project-architecture` by ID.
-- For an intermittent backend hang with an unknown cause, load `instant-backend-probe`.
-- For a concrete goal or symptom, call `get_workflow` with one concise `query`, such as “checkout hangs after submitting the form”. For a workflow already chosen, pass its exact `id` and `response_format:workflow`.
-- Use `search_workflows` for a broad topic or a failed lookup. When the error lists candidates, pick the exact ID whose purpose and operation fit. If a search is empty, refine with one technical area and one concrete symptom, or browse with an empty query and supported catalog filters. Preserve explicit user filters.
-
-Use the fields exposed by the active tools. When `get_workflow` only offers `id`, search first. Send only a public technical description. Keep code, credentials and personal information in the project context.
+- Start with the requested outcome. A confusing signup may need journey analysis, clearer copy, or debugging. Choose by what the user wants changed and what evidence exists.
+- When the method is unclear, call `search_workflows` with `view:catalog` and an empty query. Pick a domain by meaning, browse its topics with the returned `skill`, and choose a listed ID by purpose and operation. This works even when the user supplies no searchable words.
+- For a clear subject, search with a short public phrase using `response_format:workflow`. Load a known exact `id` with `get_workflow`. If a text lookup misses, use the catalog once. Respect explicit filters. When the library lacks a suitable method, continue with the agent's usual capabilities.
+- For a site plan, use `get_website_plan_workflow` with the matching focus. For an unexplained backend hang, load `instant-backend-probe`.
+- Use only options the client exposes. Keep private details, credentials and code out of queries. Omit optional diagnostics unless the user has opted in. Keep advice and review read-only. Use `intent:improve` for authorized diagnosis and repair.
 
 ## Follow the loaded workflow
 

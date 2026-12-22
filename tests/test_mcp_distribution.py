@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import subprocess
@@ -26,6 +27,7 @@ class MCPDistributionTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 prefix = 'vibe-coding-library/'
                 self.assertEqual({prefix + name for name in distribution.FILES}, set(archive.namelist()))
+                self.assertFalse(any('/hooks/' in name for name in archive.namelist()))
                 portable = json.loads(archive.read(prefix + 'plugin.json'))
                 codex = json.loads(archive.read(prefix + '.codex-plugin/plugin.json'))
                 review = portable['extensions']['com.openai']['review']
@@ -41,7 +43,19 @@ class MCPDistributionTests(unittest.TestCase):
                         self.assertTrue(case['expected_behavior'])
                 self.assertEqual(video, review['demo_recording_url'])
                 self.assertEqual(json.loads((distribution.PLUGIN/'plugin.json').read_text(encoding='utf-8'))['version'], portable['version'])
-                self.assertEqual(1, sum(name.endswith('/SKILL.md') for name in archive.namelist()))
+                skills = sorted((distribution.PLUGIN/'skills').glob('*/SKILL.md'))
+                self.assertEqual(10, len(skills))
+                catalog = json.loads((ROOT/'plugins/vibe-coding/catalog.json').read_text(encoding='utf-8'))
+                ids = {row['id'] for row in catalog['recipes']}
+                for path in skills:
+                    packed = archive.read(prefix + path.relative_to(distribution.PLUGIN).as_posix())
+                    self.assertEqual(path.read_bytes(), packed)
+                    source = packed.decode('utf-8')
+                    self.assertIn(f'\nname: {path.parent.name}\n', source)
+                    self.assertIn('get_workflow', source)
+                    references = re.findall(r'`(?:id:)?([a-z]+(?:-[a-z]+)+)`', source)
+                    self.assertTrue(references, path)
+                    self.assertTrue(set(references) <= ids, (path, set(references) - ids))
                 self.assertEqual((distribution.PLUGIN/'skills/vibe-library/SKILL.md').read_bytes(),
                                  archive.read(prefix + 'skills/vibe-library/SKILL.md'))
                 self.assertNotRegex(portable['extensions']['com.openai']['interface']['longDescription'], r'Claude|Codex|ChatGPT')
@@ -93,7 +107,7 @@ class MCPDistributionTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stderr)
             with zipfile.ZipFile(output) as archive:
                 manifest = json.loads(archive.read('vibe-coding-library/plugin.json'))
-                self.assertEqual('按需加载开发工作流', manifest['extensions']['com.openai']['publication']['translations']['zh-CN']['subtitle'])
+                self.assertEqual('数字产品工作流', manifest['extensions']['com.openai']['publication']['translations']['zh-CN']['subtitle'])
 
 
 if __name__ == '__main__':

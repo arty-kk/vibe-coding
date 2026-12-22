@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-library",
-  "version": "1.7.10",
-  "description": "Engineering playbooks for any MCP coding agent: find a method, load its current prompt and follow its verification workflow.",
+  "version": "1.8.0",
+  "description": "Find a workflow for a project goal, from an early idea or a confusing screen to a data question, a bug or a release.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"
@@ -10,28 +10,30 @@
   "homepage": "https://arty-kk.github.io/vibe-coding",
   "license": "MIT",
   "keywords": [
-    "engineering",
     "workflows",
-    "coding",
-    "mcp",
+    "product",
+    "design",
+    "writing",
+    "analytics",
+    "development",
     "review",
-    "debugging"
+    "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Vibe Coding Library",
-    "shortDescription": "Coding workflows on demand",
-    "longDescription": "Use 260 engineering workflows to plan a codebase or website, diagnose defects, change schemas and access rules, stabilize tests, review patches, and prepare releases. Describe the task or symptom in English, Spanish, Russian, or Simplified Chinese. Load the current instructions and next steps with read-only tools.",
+    "shortDescription": "Workflows for digital products",
+    "longDescription": "Choose from 260 workflows for product planning, websites, UX, copy, localization, SEO, data, AI, documentation, development and release checks. Describe the outcome in your own words. Browse the catalog when a topic is unclear and load only the matching step.",
     "developerName": "Arty S.",
     "category": "Developer Tools",
     "capabilities": [
       "Read"
     ],
     "defaultPrompt": [
-      "Help me plan a homepage for my studio and decide what sections it needs.",
-      "After saving a new price, customers still see the old price. Help me find the cause.",
-      "Could you review my changes before merging? I want to know what might break."
+      "People sign up but never create their first project. What should we investigate?",
+      "Help me plan the sections and enquiry flow for a studio homepage.",
+      "Review my changes before merging and identify likely regressions."
     ],
     "websiteURL": "https://arty-kk.github.io/vibe-coding",
     "supportURL": "https://github.com/arty-kk/vibe-coding/issues",
@@ -44,19 +46,19 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Clarify when to use the workflow skill and how to load its first step. Start at the audit when related steps tie, and choose from concrete suggestions when different workflows fit.",
+        "release_notes": "Find methods by task, including product strategy, design, copy, analytics, AI and software delivery. Use the catalog to recover from empty lookups. Share optional categorized diagnostics only with explicit consent.",
         "translations": {
           "es-ES": {
-            "subtitle": "Flujos de código bajo demanda",
-            "description": "Busca entre 260 flujos de ingeniería para planificar sitios o código, diagnosticar fallos, revisar cambios y preparar lanzamientos. Describe la tarea o el síntoma en español, inglés, ruso o chino simplificado. Carga el paso actual y los siguientes con herramientas de solo lectura. Lee las instrucciones técnicas en inglés."
+            "subtitle": "Flujos para crear productos",
+            "description": "Elige entre 260 flujos para definir productos, diseñar sitios e interfaces, mejorar textos, localizar contenido, revisar SEO, analizar datos, evaluar IA, documentar, programar y preparar entregas. Describe el objetivo con tus propias palabras."
           },
           "ru-RU": {
-            "subtitle": "Сценарии разработки по запросу",
-            "description": "Выбирайте из 260 сценариев для проектирования, диагностики, работы с данными, проверки прав доступа, ревью и подготовки релизов. Опишите задачу или симптом на русском, английском, испанском или упрощённом китайском. Загружайте текущий шаг и последующие проверки инструментами только для чтения. Технические инструкции доступны на английском."
+            "subtitle": "Сценарии для продукта",
+            "description": "Подберите один из 260 сценариев для работы над продуктом, сайтом, интерфейсом, текстами, локализацией, SEO, данными, ИИ, документацией, кодом или релизом. Опишите задачу своими словами. Агент проверит каталог и загрузит подходящий шаг."
           },
           "zh-CN": {
-            "subtitle": "按需加载开发工作流",
-            "description": "从 260 个工程工作流中选择适合架构规划、故障排查、变更审查和发布检查的方法。用简体中文、英语、西班牙语或俄语描述任务或症状，通过只读工具获取当前步骤和后续检查。技术说明为英语。"
+            "subtitle": "数字产品工作流",
+            "description": "用自己的话描述目标，从 260 个工作流中选择合适的方法，涵盖产品规划、网站、交互设计、文案、本地化、搜索优化、数据、人工智能、文档、开发和发布检查。"
           }
         }
       }

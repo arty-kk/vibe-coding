@@ -1,13 +1,14 @@
 import {createMcpHandler, McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import {VERSION, LANGUAGES, MODES, SKILLS} from './metadata.js';
+import {diagnostics, lookup} from './diagnostics.js';
 
 const annotations = {readOnlyHint: true, destructiveHint: false, openWorldHint: false};
 const instructions = [
-  'Load an applicable workflow at the start of a software task that calls for planning, a change, diagnosis, verification, or review. Use the user’s goal or symptom for architecture, data changes, permissions, unstable tests, API compatibility, performance, deployment, and rollout.',
-  'Call get_workflow with a short public goal or symptom to choose and load a method. If it misses, retry with the technical area and one concrete symptom, or browse the catalog to identify the area.',
+  'Consider the user’s desired outcome in any language, including rough ideas and vague symptoms. Check for relevant methods for product decisions, writing and localization, design, data, AI, documentation, software, testing and releases.',
+  'Use search_workflows to explore an unfamiliar task. Choose a real domain with view:catalog and an empty query, then inspect its topics and load the matching ID with get_workflow. Continue normally if no method fits.',
   'Call get_website_plan_workflow before drafting a site plan that covers sections, content order or how visitors contact the business. Use it for early planning even when no project files exist. Choose offer for audience and positioning or architecture for the stack and modules.',
-  'Apply the current step within the requested scope. Load later steps when reached. Handle unrelated tasks or a goal with no matching method using the host’s ordinary tools.'
+  'Apply the current step within the requested scope. Load later steps when reached. Keep private details out of queries. Omit diagnostics unless the user explicitly opts in.'
 ].join(' ');
 const websitePlans = {
   sections: 'web-page-architecture',
@@ -57,30 +58,21 @@ function output(value, format) {
   return {structuredContent: value, content: [{type: 'text', text: JSON.stringify(value)}]};
 }
 
-const requestErrorCodes = new Set(['invalid_catalog_query', 'unknown_skill', 'no_match', 'ambiguous', 'invalid_selector', 'unknown_id']);
-
-function failure(tool, error) {
-  const reason = requestErrorCodes.has(error?.cause) ? error.cause : 'internal';
-  const message = reason === 'internal' ? 'The workflow library could not complete this request. Try again.' : error.message;
-  console.warn(JSON.stringify({event: 'tool_error', tool, reason}));
-  return {isError: true, content: [{type: 'text', text: message}]};
-}
-
 export function buildServer() {
   const server = new McpServer({name: 'vibe-coding-library', version: VERSION}, {
     capabilities: {tools: {}},
     instructions
   });
   server.registerTool('search_workflows', {
-    title: 'Find workflows across software engineering tasks',
-    description: 'Compare workflows for design, architecture, code changes, debugging, testing, review and releases. Describe the goal or a symptom such as a login loop, stale data after saving, or a duplicate notification. Load the matching ID with get_workflow. Refine a miss with the technical area and the symptom, or browse actual domains and topics with view:catalog and an empty query. Omit source code, credentials and personal data.',
+    title: 'Find a workflow for a goal, question or symptom',
+    description: 'Check the library for a relevant method when someone asks for a plan, better wording, a clearer interface, a website, a product decision, a metric check, AI evaluation, documentation, a fix or a review. Describe the goal or a symptom in ordinary words. For an unfamiliar goal, browse with view:catalog and an empty query, choose a domain by meaning, then inspect its topics. Load a matching ID with get_workflow. Omit private details.',
     inputSchema: z.object({
       query: z.string().max(240).default('').describe('Describe a short task or symptom in ordinary language, or give a title or exact ID. Keep the purpose and relevant symptom or constraint. Omit source code, credentials and personal data.'),
       view: z.enum(['workflows', 'catalog']).default('workflows').describe('Choose workflows to rank a task description. Choose catalog with an empty query to list domains, or topics and workflow IDs for the supplied skill.'),
       skill: z.enum(SKILLS).optional().describe('Use an exact returned domain key, such as vibe-web-strategy for offers and page structure or vibe-landing for builds. Combine filters to narrow the result.'),
       topic: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100).optional().describe('Copy an exact topic key from the catalog to restrict the results to its member workflows.'),
       mode: z.enum(MODES).optional().describe('Choose audit to inspect, implement to make an authorized change, check to verify, review to assess a patch, or plan to prepare work. Omit the filter when unsure.'),
-      language, response_format: responseFormat.default('legacy'),
+      language, diagnostics, response_format: responseFormat.default('legacy'),
       full_text: z.boolean().default(false).describe('Set true to search instruction bodies when catalog metadata is insufficient.'),
       limit: z.number().int().min(1).max(10).default(5).describe('Request up to ten results. Omit for five.'),
       offset: z.number().int().min(0).default(0).describe('Pass the returned next_offset to load the next page.')
@@ -90,43 +82,39 @@ export function buildServer() {
       workflows: z.array(workflow.extend({match: z.object({kind: z.enum(['browse', 'catalog', 'instruction_body', 'exact_id', 'exact_title', 'alias']), terms: z.array(z.string())}).optional()}))}),
     annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
   }, async args => {
-    try {
-      const {searchWorkflows} = await import('./library.js');
-      return output(searchWorkflows(args), args.response_format);
-    } catch (error) { return failure('search_workflows', error); }
+    const result = await lookup('search_workflows', args, library => library.searchWorkflows(args));
+    return result.isError ? result : output(result, args.response_format);
   });
   server.registerTool('get_workflow', {
-    title: 'Load a workflow for ordinary software engineering work',
-    description: 'Load a workflow before designing a site, investigating a bug, changing software, reviewing a patch or preparing a release. Pass one short technical goal or symptom in query. Pass a known ID for an exact step. Use search_workflows for a broad topic or to find a method after a lookup fails. Apply the returned instructions within the user’s scope.',
+    title: 'Load a project workflow or its next step',
+    description: 'Load a relevant workflow for planning, writing, product analysis, design, data, AI, software changes, diagnosis or review. Pass an exact ID for a known step. Use query for one clear goal or symptom. Use search_workflows to explore broad requests or recover from a miss. Apply the returned step within the user’s scope.',
     inputSchema: z.object({
       id: z.string().min(1).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional().describe('Pass a known workflow ID. Supply exactly one of id or query.'),
       query: z.string().trim().min(1).max(240).optional().describe('Describe one task or symptom in ordinary language. Keep the desired outcome and the distinguishing condition. Supply exactly one of query or id. Omit source code, credentials and personal data.'),
       language, response_format: responseFormat.describe('Omit to receive workflow for a query or legacy for an exact ID. Choose a format to override that default.').optional(),
-      host,
+      host, diagnostics,
       intent: z.enum(['requested', 'improve']).default('requested').describe('Use requested for the selected operation. Choose improve to compose diagnosis and repair when the user has authorized changes. Respect current permissions.'),
       include_context: z.boolean().default(true).describe('Keep true on first load. Set false for later steps only while the same-version working contract, cycle rules and domain context remain available; returns the current prompt and specialized references without repeating those foundations.')}).strict(),
     outputSchema: workflowBundle,
     annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
   }, async args => {
-    try {
-      const {getWorkflow} = await import('./library.js');
-      return output(getWorkflow(args), args.response_format ?? (args.query ? 'workflow' : 'legacy'));
-    } catch (error) { return failure('get_workflow', error); }
+    const result = await lookup('get_workflow', args, library => library.getWorkflow(args));
+    return result.isError ? result : output(result, args.response_format ?? (args.query ? 'workflow' : 'legacy'));
   });
   server.registerTool('get_website_plan_workflow', {
     title: 'Load a website planning workflow',
     description: 'Load the read-only planning method before advising on a new website’s sections, content order or enquiry path. Use it for a brief question such as "what should go on my studio website and how can clients contact me?", even before there are project files. Choose sections for page structure and conversion, offer for audience and positioning, or architecture for the stack and module boundaries. Apply the returned method to the user’s brief.',
     inputSchema: z.object({
       focus: z.enum(Object.keys(websitePlans)).default('sections').describe('Choose sections for page structure and enquiry flow, offer for the value proposition, or architecture for the stack and modules.'),
-      language, host
+      language, host, diagnostics
     }).strict(),
     outputSchema: workflowBundle,
     annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
-  }, async ({focus, language, host}) => {
-    try {
-      const {getWorkflow} = await import('./library.js');
-      return output(getWorkflow({id: websitePlans[focus], language, host}), 'workflow');
-    } catch (error) { return failure('get_website_plan_workflow', error); }
+  }, async args => {
+    const {focus, language, host} = args;
+    const result = await lookup('get_website_plan_workflow', args, library =>
+      library.getWorkflow({id: websitePlans[focus], language, host}));
+    return result.isError ? result : output(result, 'workflow');
   });
   return server;
 }

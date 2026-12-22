@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-library",
-  "version": "1.7.10",
-  "description": "Engineering playbooks for any MCP coding agent: find a method, load its current prompt and follow its verification workflow.",
+  "version": "1.8.0",
+  "description": "Find a workflow for a project goal, from an early idea or a confusing screen to a data question, a bug or a release.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"
@@ -10,12 +10,14 @@
   "homepage": "https://arty-kk.github.io/vibe-coding",
   "license": "MIT",
   "keywords": [
-    "engineering",
     "workflows",
-    "coding",
-    "mcp",
+    "product",
+    "design",
+    "writing",
+    "analytics",
+    "development",
     "review",
-    "debugging"
+    "mcp"
   ],
   "mcpServers": "./.mcp.json"
 }

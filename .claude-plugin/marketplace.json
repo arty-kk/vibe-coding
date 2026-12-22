@@ -13,7 +13,7 @@
     {
       "name": "vibe-coding-library",
       "source": "./plugins/vibe-coding-library",
-      "description": "Engineering methods for any MCP coding agent, with current-step retrieval, evidence handoffs and verification."
+      "description": "Find a workflow for product planning, writing, design, data, AI, documentation, development or review."
     }
   ],
   "metadata": {

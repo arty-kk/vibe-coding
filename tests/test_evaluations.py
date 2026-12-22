@@ -30,6 +30,7 @@ MCP_FAST_STARTUP = ROOT/'review/evaluations/mcp-fast-startup-1.7.7.json'
 MCP_EVERYDAY_REQUESTS = ROOT/'review/evaluations/mcp-everyday-1.7.8.json'
 MCP_SYMPTOM_ROUTING = ROOT/'review/evaluations/mcp-symptom-routing-1.7.9.json'
 MCP_ACTIVATION = ROOT/'review/evaluations/mcp-activation-1.7.10.json'
+TASK_DISCOVERY = ROOT/'review/evaluations/task-discovery-1.8.0.json'
 
 
 class EvaluationRecordTests(unittest.TestCase):
@@ -61,13 +62,21 @@ class EvaluationRecordTests(unittest.TestCase):
         self.mcp_everyday = json.loads(MCP_EVERYDAY_REQUESTS.read_text(encoding='utf-8'))
         self.mcp_symptom_routing = json.loads(MCP_SYMPTOM_ROUTING.read_text(encoding='utf-8'))
         self.mcp_activation = json.loads(MCP_ACTIVATION.read_text(encoding='utf-8'))
+        self.task_discovery = json.loads(TASK_DISCOVERY.read_text(encoding='utf-8'))
+
+    def task_fingerprint(self, name, expected):
+        change = self.task_discovery['changes'].get(name)
+        if change:
+            self.assertEqual(expected, change['before'], name)
+            return change['after']
+        return expected
 
     def activation_fingerprint(self, name, expected):
         change = self.mcp_activation['changes'].get(name)
         if change:
             self.assertEqual(expected, change['before'], name)
-            return change['after']
-        return expected
+            expected = change['after']
+        return self.task_fingerprint(name, expected)
 
     def symptom_fingerprint(self, name, expected):
         change = self.mcp_symptom_routing['changes'].get(name)
@@ -514,9 +523,19 @@ class EvaluationRecordTests(unittest.TestCase):
     def test_mcp_activation_has_current_fingerprints(self):
         record = self.mcp_activation
         self.assertEqual(hashlib.sha256(MCP_SYMPTOM_ROUTING.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertEqual(self.mcp_symptom_routing['instruction_version'], record['instruction_version'])
+        self.assertTrue(record['checks'])
+        for name, value in record['changes'].items():
+            self.assertEqual(self.task_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+        for name, value in record['new_files'].items():
+            self.assertEqual(self.task_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+
+    def test_task_discovery_has_current_fingerprints(self):
+        record = self.task_discovery
+        self.assertEqual(hashlib.sha256(MCP_ACTIVATION.read_bytes()).hexdigest(), record['baseline']['sha256'])
         runtime = json.loads((ROOT/'mcp/package.json').read_text(encoding='utf-8'))
         self.assertEqual(runtime['version'], record['runtime_version'])
-        self.assertEqual(self.mcp_symptom_routing['instruction_version'], record['instruction_version'])
+        self.assertEqual(self.mcp_activation['instruction_version'], record['instruction_version'])
         self.assertTrue(record['checks'])
         for name, value in record['changes'].items():
             self.assertEqual(value['after'], hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)

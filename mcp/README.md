@@ -1,6 +1,6 @@
 # Vibe Coding Library MCP service
 
-Connect any coding agent that supports MCP over Streamable HTTP. Use `get_workflow` to select and load an engineering method from the user's ordinary goal or symptom. Cover planning, schema changes, access, diagnosis, tests, review, compatibility and rollout. Use `get_website_plan_workflow` for a website plan or `search_workflows` to compare methods. The host and model select tools. Runtime 1.7.10 serves the versioned 1.7.2 instructions.
+Connect any coding agent that supports MCP over Streamable HTTP. Use `get_workflow` to select and load a method for product, writing, design, data, AI or software work from the user's ordinary goal or symptom. Cover planning, schema changes, access, diagnosis, tests, review, compatibility and rollout. Use `get_website_plan_workflow` for a website plan or `search_workflows` to compare methods. The host and model select tools. Runtime 1.8.0 serves the versioned 1.7.2 instructions.
 
 ## Codex startup
 
@@ -18,6 +18,14 @@ Explicit composition in `plugins/vibe-coding/workflows.json` preserves all 260 I
 The canonical browser engine is `plugins/vibe-coding/assets/catalog/engine.js`. The public site uses an identical copy, and the CLI uses equivalent Python ranking. Search preserves exact IDs and filters, recognizes task goals in the supported languages, and can retry an empty metadata search using the request's known terms. Body search is explicit in MCP and the public site. The offline catalog and CLI also search instruction bodies.
 
 The official TypeScript MCP SDK 2.3.1 serves both 2025 initialization-era clients and MCP 2026-07-28 self-contained requests. Inputs are strict and bounded. The HTTP entry rejects conflicting protocol headers, invalid origins and bodies over 64 KiB. There is no runtime outbound lookup or filesystem access. Errors are logged without arguments or results.
+
+## Lookup diagnostics
+
+Run `node mcp/report-lookups.js < events.ndjson` after generating the library to summarize one JSON event or one Sites `events` object per line. Use a single export for each period to avoid overlap.
+
+Omit `diagnostics` for standard use. A client with the user's explicit consent can attach a category to a single call, for example `{"diagnostics":{"consent":true,"trigger":"implicit","area":"product","operation":"audit"}}`. Only send the field to a server that advertises it. Use `unknown` when the caller cannot identify how a request started.
+
+Read `workflow_lookup` events in the hosting logs. Group by trigger, area, operation, outcome and public catalog concepts. A search with zero results and a failed query-based load both report `no_match`. Count these separately by tool. Use `page_exhausted` for an out-of-range page. Count the ordinary `tool_error` log separately to avoid counting the same call twice. Per-call diagnostics describe requests that reached the tool handler. They cannot measure missed activations or reconstruct the original prompt.
 
 ## Local development
 

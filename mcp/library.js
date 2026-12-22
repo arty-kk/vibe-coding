@@ -13,6 +13,12 @@ const actions = Object.fromEntries(MODES.map(mode => [mode, Object.values(librar
 let prepared;
 let bodies;
 
+export function catalogConcepts(query) {
+  if (!query || !prepared) return [];
+  const {terms} = prepared[0].rules.query(query);
+  return terms.filter(term => Object.hasOwn(library.searchLexicon.terms, term)).sort().slice(0, 3);
+}
+
 function catalogError(code, message) {
   return new Error(message, {cause: code});
 }
@@ -67,7 +73,11 @@ export function searchWorkflows({query = '', skill, mode, topic, view = 'workflo
 function workflowForQuery(query) {
   const ranked = rankWorkflows(query);
   const [first, second] = ranked;
-  if (!first) throw catalogError('no_match', 'No workflow matches that goal. Search with one technical area and one concrete symptom, or browse domains with search_workflows.');
+  if (!first) {
+    const concepts = catalogConcepts(query);
+    const hint = concepts.length ? ` Try one recognized subject: ${concepts.join(', ')}.` : '';
+    throw catalogError('no_match', `No workflow matches that goal.${hint} Call search_workflows with view:catalog and an empty query, choose a domain by meaning, then load a listed ID only if it fits.`);
+  }
   if (second?.match.score !== first.match.score) return first.entry.id;
 
   const tied = ranked.filter(item => item.match.score === first.match.score);

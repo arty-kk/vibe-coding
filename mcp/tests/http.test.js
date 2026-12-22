@@ -29,7 +29,8 @@ for (const mode of ['legacy', 'auto']) {
       assert.match(tools[2].description, /^Load the read-only planning method/);
       if (mode === 'legacy') {
         const instructions = connection.getInstructions();
-        assert.match(instructions, /Load an applicable workflow at the start of a software task/);
+        assert.match(instructions, /product decisions, writing and localization, design, data, AI, documentation, software/);
+        assert.match(instructions, /view:catalog and an empty query/);
         assert.match(instructions, /Call get_website_plan_workflow before drafting a site plan/);
       }
       for (const tool of tools) {
@@ -134,6 +135,47 @@ for (const mode of ['legacy', 'auto']) {
     } finally {await connection.close();}
   });
 }
+
+test('diagnostics distinguish misses from successful loads and keep request text private', async t => {
+  const connection = await client('auto');
+  const events = [];
+  t.mock.method(console, 'info', line => events.push(JSON.parse(line)));
+  t.mock.method(console, 'warn', line => events.push(JSON.parse(line)));
+  const diagnostics = {consent: true, trigger: 'implicit', area: 'writing', operation: 'plan'};
+  const query = 'microcopy restricted-example-561@example.invalid arbitraryxyz unlistedfeature';
+  const call = (name, args) => connection.callTool({name, arguments: args});
+  try {
+    await call('search_workflows', {query});
+    await call('get_workflow', {id: 'web-page-copy'});
+    assert.deepEqual(events, []);
+    const invalid = await call('get_workflow', {query, diagnostics: {...diagnostics, trigger: 'private-value'}});
+    assert.equal(invalid.isError, true);
+    assert.equal((await call('get_workflow', {query, diagnostics: {...diagnostics, consent: false}})).isError, true);
+    assert.deepEqual(events, []);
+    const miss = await call('search_workflows', {query, diagnostics});
+    assert.equal(miss.structuredContent.total, 0);
+    const failure = await call('get_workflow', {query, diagnostics});
+    assert.equal(failure.isError, true);
+    assert.match(failure.content[0].text, /view:catalog/);
+    assert.ok(!failure.content[0].text.includes('restricted-example'));
+    await call('get_workflow', {id: 'private-value', diagnostics});
+    await call('get_workflow', {query: 'authorization', diagnostics});
+    await call('get_workflow', {id: 'web-page-copy', diagnostics});
+    await call('search_workflows', {query: 'SQL', offset: 1000, diagnostics});
+    await call('search_workflows', {topic: 'secret-topic', diagnostics});
+    await call('get_website_plan_workflow', {focus: 'sections', diagnostics});
+    const lookups = events.filter(e => e.event === 'workflow_lookup');
+    assert.deepEqual(lookups.map(e => e.outcome), [
+      'no_match', 'no_match', 'unknown_id', 'ambiguous', 'loaded', 'page_exhausted', 'unknown_topic', 'loaded'
+    ]);
+    assert.deepEqual(lookups[0].concepts, ['microcopy']);
+    assert.equal(lookups[0].area, 'writing');
+    assert.equal(lookups[0].trigger, 'implicit');
+    assert.equal(lookups[4].workflow, 'web-page-copy');
+    assert.equal(lookups[7].workflow, 'web-page-architecture');
+    assert.doesNotMatch(JSON.stringify(events), /restricted-example|arbitraryxyz|unlistedfeature|private-value|secret-topic/);
+  } finally { await connection.close(); }
+});
 
 test('Origin denial and malformed protocol do not look like successful tool calls', async () => {
   const headers = {'Content-Type': 'application/json', Accept: 'application/json, text/event-stream'};
