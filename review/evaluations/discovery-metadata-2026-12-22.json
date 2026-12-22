@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "record": "review/evaluations/query-tree-2026-12-22.json",
+    "sha256": "5b43549d2ca19642cabcc2860fafc12adae20823aa920c6e5537002dd0020617"
+  },
+  "checks": {
+    "inventory": "Check native manifests, marketplace listing, skill identity and catalog counts in each locale.",
+    "discovery": "Verify server title, distinct tool titles, purpose, valid options and references in initialization and tool discovery.",
+    "compatibility": "Keep the same server identity and tool identifiers. Check existing SDK calls and workflow examples."
+  },
+  "changes": {
+    ".claude-plugin/marketplace.json": {
+      "before": "a573e19b0a4f727679443d09f4435a739c355a99dc10563574f8721a5da15425",
+      "after": "385f316a19df132c9fb260f8cd97c3c34be9fe21654a18d91ba914b406db1378"
+    },
+    "README.md": {
+      "before": "eb6abb1e236789089c82d1e365911570a3c50091aee5344ccf48d0e7c3567f0b",
+      "after": "e9f0d7e4f83c9f778294aa82b6c5655635f7ae81013651dfd996e9b4924567ef"
+    },
+    "README.ru.md": {
+      "before": "bbbcae2cafda6882de45d0fbed576d9b8001f69750a4b351c04913343e998a63",
+      "after": "e646b0dc1c7d1e4f8f70f9c090d813e92e47ea4ac3ba2d5ff883aa36fd8d7ccc"
+    },
+    "mcp/README.md": {
+      "before": "f3e571a2607dc09cb428aa3d95cb2d5c279542d7eaab53e3d5d20662ebfd9502",
+      "after": "ab1ea219f615d9283db75180e2a5671e4ea9b0a12940fbf52ae493b63a0d0932"
+    },
+    "mcp/server.js": {
+      "before": "6249c8d54992b0467517a27d087baa25bbfbe9b1920d43174a35f413e645e9b1",
+      "after": "8390442819af83d934ead1c0b4774a52588914dac6eb3c065edeeb7c57fa055b"
+    },
+    "mcp/tests/http.test.js": {
+      "before": "ad09d046b5226ee3693966616e3a4509260974796739da389a7c95764c69acf8",
+      "after": "bc9fe21299560b54705703b48b5abb4bcaa9558056e80d1a22b68d8641e020ed"
+    },
+    "plugins/vibe-coding-library/.claude-plugin/plugin.json": {
+      "before": "7d228f09ecb58f508ee6c8a476e7768a21d70e585279d7da53f128124a46aa8a",
+      "after": "2ad0c77aacef6c9d800fca9d4f1a262c2f1508e0c8219b1ea5270a129d4d8c7f"
+    },
+    "plugins/vibe-coding-library/.codex-plugin/plugin.json": {
+      "before": "d557723f49e52923bef98cd3b6ab68b4d7718601bfdf825df83a42226714c7cb",
+      "after": "d6951d490e2e4eda402227f736a8117164fb4993ac54c2cafafc50e0c00d91ff"
+    },
+    "plugins/vibe-coding-library/README.md": {
+      "before": "dc13bede8fd7843d488725dd18ccbd063947cc9d770d0dfbda229deb7e250d66",
+      "after": "9da295170655ac2ee34695dd7b23b2bb79c5f7b2d0914946632f907df951cc40"
+    },
+    "plugins/vibe-coding-library/plugin.json": {
+      "before": "571b7d64faf1f13c68c3de0a52df2c90222ede315c14f8a046e70075550acf14",
+      "after": "97d421d9ae85f31c1ce06c70a12a36b526aede9f4aed852ff5970459cee3af25"
+    },
+    "plugins/vibe-coding-library/skills/search-workflows-first-for-every-new-task-or-question/agents/openai.yaml": {
+      "before": "e967ed78d9ab8f6a7cf0518860825c16bb92bb6c4e249e88fb9efa7af6453ee3",
+      "after": "fe97b793cdac043868a3384b39e115c9ff4a99091e9b669afd07a917df2349a8"
+    },
+    "tests/test_evaluations.py": {
+      "before": "dfb89f7847d0ec562686283fec399320c83eee4ec1e8239f6365c6c22f425858",
+      "after": "93077188ec1d46f60873e05888d490baf280b6c81255cde5c1a8d915f0208900"
+    },
+    "tests/test_mcp_distribution.py": {
+      "before": "c3f41fb0964953f5a2372c354070d0476f000d921644d55713f13858fe357385",
+      "after": "883ade31a4be87a37e8c32dde745001c3c0077938d1fec4b9867d2c3fbe1b7d3"
+    }
+  }
+}

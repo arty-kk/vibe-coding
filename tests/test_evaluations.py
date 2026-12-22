@@ -31,6 +31,11 @@ MCP_EVERYDAY_REQUESTS = ROOT/'review/evaluations/mcp-everyday-1.7.8.json'
 MCP_SYMPTOM_ROUTING = ROOT/'review/evaluations/mcp-symptom-routing-1.7.9.json'
 MCP_ACTIVATION = ROOT/'review/evaluations/mcp-activation-1.7.10.json'
 TASK_DISCOVERY = ROOT/'review/evaluations/task-discovery-1.8.0.json'
+INITIAL_DISCOVERY = ROOT/'review/evaluations/initial-discovery-2026-12-22.json'
+QUERY_TREE = ROOT/'review/evaluations/query-tree-2026-12-22.json'
+DISCOVERY_METADATA = ROOT/'review/evaluations/discovery-metadata-2026-12-22.json'
+TASK_METADATA = ROOT/'review/evaluations/task-metadata-2026-12-22.json'
+WORKFLOW_LIST = ROOT/'review/evaluations/workflow-list-1.9.0.json'
 
 
 class EvaluationRecordTests(unittest.TestCase):
@@ -63,17 +68,60 @@ class EvaluationRecordTests(unittest.TestCase):
         self.mcp_symptom_routing = json.loads(MCP_SYMPTOM_ROUTING.read_text(encoding='utf-8'))
         self.mcp_activation = json.loads(MCP_ACTIVATION.read_text(encoding='utf-8'))
         self.task_discovery = json.loads(TASK_DISCOVERY.read_text(encoding='utf-8'))
+        self.initial_discovery = json.loads(INITIAL_DISCOVERY.read_text(encoding='utf-8'))
+        self.query_tree = json.loads(QUERY_TREE.read_text(encoding='utf-8'))
+        self.discovery_metadata = json.loads(DISCOVERY_METADATA.read_text(encoding='utf-8'))
+        self.task_metadata = json.loads(TASK_METADATA.read_text(encoding='utf-8'))
+        self.workflow_list = json.loads(WORKFLOW_LIST.read_text(encoding='utf-8'))
 
     def current_digest(self, name):
         target = self.task_discovery['renamed'].get(name, name)
+        target = self.initial_discovery['renamed'].get(target, target)
         return hashlib.sha256((ROOT/target).read_bytes()).hexdigest()
+
+    def list_fingerprint(self, name, expected):
+        change = self.workflow_list['changes'].get(name)
+        if change:
+            self.assertEqual(expected, change['before'], name)
+            return change['after']
+        return expected
+
+    def task_metadata_fingerprint(self, name, expected):
+        change = self.task_metadata['changes'].get(name)
+        if change:
+            self.assertEqual(expected, change['before'], name)
+            expected = change['after']
+        return self.list_fingerprint(name, expected)
+
+    def metadata_fingerprint(self, name, expected):
+        change = self.discovery_metadata['changes'].get(name)
+        if change:
+            self.assertEqual(expected, change['before'], name)
+            expected = change['after']
+        return self.task_metadata_fingerprint(name, expected)
+
+    def query_tree_fingerprint(self, name, expected):
+        target = self.initial_discovery['renamed'].get(name, name)
+        change = self.query_tree['changes'].get(target)
+        if change:
+            self.assertEqual(expected, change['before'], target)
+            expected = change['after']
+        return self.metadata_fingerprint(target, expected)
+
+    def initial_fingerprint(self, name, expected):
+        target = self.task_discovery['renamed'].get(name, name)
+        change = self.initial_discovery['changes'].get(target)
+        if change:
+            self.assertEqual(expected, change['before'], target)
+            expected = change['after']
+        return self.query_tree_fingerprint(target, expected)
 
     def task_fingerprint(self, name, expected):
         change = self.task_discovery['changes'].get(name)
         if change:
             self.assertEqual(expected, change['before'], name)
-            return change['after']
-        return expected
+            expected = change['after']
+        return self.initial_fingerprint(name, expected)
 
     def activation_fingerprint(self, name, expected):
         change = self.mcp_activation['changes'].get(name)
@@ -537,14 +585,61 @@ class EvaluationRecordTests(unittest.TestCase):
     def test_task_discovery_has_current_fingerprints(self):
         record = self.task_discovery
         self.assertEqual(hashlib.sha256(MCP_ACTIVATION.read_bytes()).hexdigest(), record['baseline']['sha256'])
-        runtime = json.loads((ROOT/'mcp/package.json').read_text(encoding='utf-8'))
-        self.assertEqual(runtime['version'], record['runtime_version'])
+        self.assertEqual('1.8.0', record['runtime_version'])
         self.assertEqual(self.mcp_activation['instruction_version'], record['instruction_version'])
         self.assertTrue(record['checks'])
         for name, value in record['changes'].items():
-            self.assertEqual(value['after'], self.current_digest(name), name)
+            self.assertEqual(self.initial_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in record['new_files'].items():
-            self.assertEqual(value, self.current_digest(name), name)
+            self.assertEqual(self.initial_fingerprint(name, value), self.current_digest(name), name)
+
+    def test_initial_discovery_preserves_released_evidence(self):
+        record = self.initial_discovery
+        self.assertEqual('1.8.1', record['runtime_version'])
+        self.assertEqual(self.task_discovery['instruction_version'], record['instruction_version'])
+        self.assertEqual(hashlib.sha256(TASK_DISCOVERY.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertTrue(record['checks'])
+        self.assertTrue(record['renamed'].keys() <= record['changes'].keys())
+        for name, value in record['changes'].items():
+            self.assertEqual(self.query_tree_fingerprint(name, value['after']), self.current_digest(name), name)
+        for name, value in record['new_files'].items():
+            self.assertEqual(self.query_tree_fingerprint(name, value), self.current_digest(name), name)
+
+    def test_query_tree_preserves_installed_baseline(self):
+        record = self.query_tree
+        self.assertEqual(hashlib.sha256(INITIAL_DISCOVERY.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertTrue(record['checks'])
+        for name, value in record['changes'].items():
+            self.assertEqual(self.metadata_fingerprint(name, value['after']), self.current_digest(name), name)
+
+    def test_discovery_metadata_preserves_query_tree_evidence(self):
+        record = self.discovery_metadata
+        self.assertEqual(hashlib.sha256(QUERY_TREE.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertTrue(record['checks'])
+        for name, value in record['changes'].items():
+            self.assertEqual(self.task_metadata_fingerprint(name, value['after']), self.current_digest(name), name)
+
+    def test_task_metadata_preserves_discovery_evidence(self):
+        record = self.task_metadata
+        self.assertEqual(hashlib.sha256(DISCOVERY_METADATA.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertTrue(record['checks'])
+        for name, value in record['changes'].items():
+            self.assertEqual(self.list_fingerprint(name, value['after']), self.current_digest(name), name)
+
+    def test_workflow_list_preserves_prior_metadata_and_current_versions(self):
+        record = self.workflow_list
+        self.assertEqual(hashlib.sha256(TASK_METADATA.read_bytes()).hexdigest(), record['baseline']['sha256'])
+        self.assertTrue(record['checks'])
+        runtime = json.loads((ROOT/'mcp/package.json').read_text(encoding='utf-8'))
+        self.assertEqual(runtime['version'], record['runtime_version'])
+        for manifest in ('plugin.json', '.codex-plugin/plugin.json', '.claude-plugin/plugin.json'):
+            metadata = json.loads((ROOT/'plugins/vibe-coding-library'/manifest).read_text(encoding='utf-8'))
+            self.assertEqual(runtime['version'], metadata['version'])
+        self.assertEqual(self.initial_discovery['instruction_version'], record['instruction_version'])
+        for name, expected in record['new_files'].items():
+            self.assertEqual(expected, self.current_digest(name), name)
+        for name, value in record['changes'].items():
+            self.assertEqual(value['after'], self.current_digest(name), name)
 
 
 if __name__ == '__main__':

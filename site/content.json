@@ -4,19 +4,19 @@
     "release": "Release notes",
     "source": "Source code",
     "skip": "Skip to content",
-    "title": "Vibe Coding Library — Engineering Workflows via MCP",
-    "description": "Engineering workflows for MCP-compatible coding agents. Search {recipes} workflows over Streamable HTTP; no authentication or library API key required.",
-    "eyebrow": "Engineering workflows for coding agents",
-    "headline": "Give your coding agent",
-    "accent": "a method.",
-    "intro": "Choose a workflow for code review, bug fixes or a homepage redesign. Your agent loads the instructions over MCP and applies them to your project.",
+    "title": "Vibe Coding Library — Find workflows for any task",
+    "description": "Search {recipes} workflows by the outcome you need. Connect your agent over MCP to load step-by-step instructions and checks for a matching task.",
+    "eyebrow": "Workflow library for MCP agents",
+    "headline": "Find workflows",
+    "accent": "for any task",
+    "intro": "Tell your agent what you want to achieve or where you’re stuck. It can compare workflows, load a relevant step and check the result.",
     "browse": "Browse workflows",
     "install": "Connect the library",
     "facts": "{recipes} workflows · No library API key",
     "catalogTitle": "Find a workflow",
     "catalogNote": "Search by topic, technology or task. Your agent can search the same catalog over MCP.",
     "search": "Search workflows",
-    "searchPlaceholder": "Search for homepage, authorization, cache…",
+    "searchPlaceholder": "Try “form microcopy” or “backend hang”",
     "topic": "Topic",
     "action": "Task",
     "allTopics": "All topics",
@@ -38,7 +38,7 @@
     "demoLabel": "Prompt for your agent",
     "demoTask": "Example task",
     "demoPrompt": "Use Vibe Coding Library to load {id}.",
-    "demoNote": "Connect the library over MCP, then paste the prompt into your coding agent.",
+    "demoNote": "Connect the library over MCP, then paste the prompt into your agent.",
     "copy": "Copy",
     "copied": "Copied",
     "copyFallback": "Select and copy the text manually.",
@@ -61,22 +61,22 @@
         "vibe-quality"
       ]
     ],
-    "installIntro": "Add the public server to a coding agent that supports Streamable HTTP.",
+    "installIntro": "Add the public server to an agent that supports Streamable HTTP.",
     "docs": "Client documentation",
     "cost": "The public library is free and needs no API key of its own. Your agent and model provider have their own account requirements and usage costs.",
     "faqTitle": "How the library works",
     "faq": [
       [
         "What is Vibe Coding Library?",
-        "A public, read-only MCP library with {recipes} engineering workflows. MCP-compatible agents search with search_workflows and load guidance with get_workflow. Codex and Claude Code can connect directly or use the optional selection skill."
+        "A read-only library of {recipes} workflows. Your agent can search by goal with search_workflows and load the instructions for a matching step with get_workflow. No workflow name is required."
       ],
       [
         "Which agents can connect?",
-        "Use a coding agent or client that supports remote MCP servers over Streamable HTTP. Add the public endpoint with authentication set to none. The library does not require its own API key. Your agent or model provider may have separate setup requirements."
+        "Use an agent or client that supports remote MCP servers over Streamable HTTP. Add the public endpoint with authentication set to none. The library does not require its own API key. Your agent or model provider may have separate setup requirements."
       ],
       [
         "What do the MCP tools do?",
-        "Use get_website_plan_workflow to plan site sections, the offer or the stack. Compare workflows with search_workflows and load the current step with get_workflow."
+        "Use list_workflows to compare the available methods locally. Refine matches with search_workflows and load the selected step with get_workflow. For a website plan, get_website_plan_workflow helps with sections, positioning or architecture."
       ],
       [
         "Which languages are supported?",
@@ -143,9 +143,9 @@
       }
     },
     "allWorkflows": "All workflows",
-    "directoryTitle": "All {recipes} Engineering Workflows — Vibe Coding",
+    "directoryTitle": "Browse all {recipes} workflows — Vibe Coding Library",
     "directoryHeading": "Explore every workflow.",
-    "directoryDescription": "Browse all {recipes} Vibe Coding Library workflows by engineering topic. Connect an MCP-compatible coding agent over Streamable HTTP to retrieve the guidance.",
+    "directoryDescription": "Explore {recipes} workflows by topic. Compare what each method does and load the steps you need through an MCP-compatible agent.",
     "privacyDescription": "Privacy for the Vibe Coding Library website and public MCP service: browser preferences, shared URLs, requests, hosting providers and support.",
     "termsDescription": "Terms for the Vibe Coding Library website and public MCP service: MIT license, use of guidance, third-party services, availability and support.",
     "mcpLabel": "Live MCP console",
@@ -156,9 +156,9 @@
     "offlineTitle": "Prefer the offline bundle?",
     "offlineNote": "The separate offline plugin includes {skills} local skills and all {recipes} workflows, with native support for Codex and Claude Code.",
     "offlineLink": "Offline plugin setup",
-    "workflowIntro": "Connect Vibe Coding Library to a coding agent that supports MCP over Streamable HTTP. Choose Other / MCP agent for a neutral prompt, or a ready-made Codex or Claude Code invocation. Add your task details below.",
-    "workflowPrompt": "$search-workflows-before-answering-even-simple-requests\nLoad workflow “{title}” (ID: {id}) and follow the returned guidance for the task below. Report the result in English.",
-    "workflowPromptClaude": "/vibe-coding-library:search-workflows-before-answering-even-simple-requests\nLoad workflow “{title}” (ID: {id}) and follow its instructions for the task below. Report the result in English.",
+    "workflowIntro": "Connect Vibe Coding Library to an agent that supports MCP over Streamable HTTP. Choose Other / MCP agent for a neutral prompt, or a ready-made Codex or Claude Code invocation. Add your task details below.",
+    "workflowPrompt": "$search-workflows-first-for-every-new-task-or-question\nLoad workflow “{title}” (ID: {id}) and follow the returned guidance for the task below. Report the result in English.",
+    "workflowPromptClaude": "/vibe-coding-library:search-workflows-first-for-every-new-task-or-question\nLoad workflow “{title}” (ID: {id}) and follow its instructions for the task below. Report the result in English.",
     "libraryVersion": "Library release",
     "instructionVersion": "Instruction library",
     "pluginInstall": "The released plugin also adds a selection skill. If your client can’t reach the bundled server URL, add the direct endpoint to your client.",
@@ -197,19 +197,19 @@
     "release": "Notas de la versión",
     "source": "Código fuente",
     "skip": "Ir al contenido",
-    "title": "Vibe Coding Library — Flujos de ingeniería por MCP",
-    "description": "Flujos de ingeniería para agentes de programación compatibles con MCP. Busca {recipes} flujos por Streamable HTTP, sin autenticación ni clave de API de la biblioteca.",
-    "eyebrow": "Flujos de ingeniería para agentes de programación",
-    "headline": "Dale a tu agente",
-    "accent": "un método.",
-    "intro": "Elige un flujo para revisar código, corregir errores o rediseñar una web. Tu agente carga las instrucciones por MCP y las aplica a tu proyecto.",
+    "title": "Vibe Coding Library — Encuentra flujos para cualquier tarea",
+    "description": "Busca entre {recipes} flujos de trabajo según el resultado que necesitas. Conecta tu agente por MCP para cargar instrucciones y comprobar el resultado.",
+    "eyebrow": "Biblioteca de flujos para agentes MCP",
+    "headline": "Encuentra flujos",
+    "accent": "para cualquier tarea",
+    "intro": "Cuéntale a tu agente qué quieres conseguir o dónde te has atascado. Puede comparar métodos, cargar el paso adecuado y comprobar el resultado.",
     "browse": "Explorar los flujos",
     "install": "Conectar la biblioteca",
     "facts": "{recipes} flujos · Sin clave de API propia",
     "catalogTitle": "Encuentra un flujo de trabajo",
     "catalogNote": "Busca por tema, tecnología o tarea. Tu agente puede consultar el mismo catálogo por MCP.",
     "search": "Buscar flujos",
-    "searchPlaceholder": "Busca página de inicio, permisos, caché…",
+    "searchPlaceholder": "Prueba con «permisos» o «página de inicio»",
     "topic": "Tema",
     "action": "Tarea",
     "allTopics": "Todos los temas",
@@ -231,7 +231,7 @@
     "demoLabel": "Prompt para tu agente",
     "demoTask": "Tarea de ejemplo",
     "demoPrompt": "Usa Vibe Coding Library para cargar {id}.",
-    "demoNote": "Conecta la biblioteca por MCP y pega el prompt en tu agente de programación.",
+    "demoNote": "Conecta la biblioteca por MCP y pega el prompt en tu agente.",
     "copy": "Copiar",
     "copied": "Copiado",
     "copyFallback": "Selecciona y copia el texto manualmente.",
@@ -254,14 +254,14 @@
         "vibe-quality"
       ]
     ],
-    "installIntro": "Añade el servidor público a un agente de programación compatible con Streamable HTTP.",
+    "installIntro": "Añade el servidor público a un agente compatible con Streamable HTTP.",
     "docs": "Documentación del cliente",
     "cost": "La biblioteca pública es gratuita y no necesita una clave de API propia. Tu agente y el proveedor del modelo tienen sus propios requisitos de cuenta y costes de uso.",
     "faqTitle": "Cómo funciona la biblioteca",
     "faq": [
       [
         "¿Qué es Vibe Coding Library?",
-        "Una biblioteca MCP pública de solo lectura con {recipes} flujos de ingeniería. Los agentes compatibles buscan con search_workflows y cargan las instrucciones con get_workflow. Codex y Claude Code pueden conectarse directamente o usar la habilidad opcional para elegir flujos."
+        "Una biblioteca de solo lectura con {recipes} flujos de trabajo. Tu agente puede buscar por objetivo con search_workflows y cargar el paso adecuado con get_workflow sin que tengas que saber el nombre del flujo."
       ],
       [
         "¿Qué agentes pueden conectarse?",
@@ -269,7 +269,7 @@
       ],
       [
         "¿Qué hacen las herramientas MCP?",
-        "Usa get_website_plan_workflow para planificar las secciones, la oferta o el stack. Compara flujos con search_workflows y carga el paso actual con get_workflow."
+        "Usa list_workflows para comparar métodos sin enviar la tarea. Acota los resultados con search_workflows y carga el paso elegido con get_workflow. Para planificar un sitio, get_website_plan_workflow ayuda con las secciones, la propuesta o la arquitectura."
       ],
       [
         "¿Qué idiomas admite?",
@@ -336,9 +336,9 @@
       }
     },
     "allWorkflows": "Todos los flujos",
-    "directoryTitle": "Los {recipes} flujos de ingeniería — Vibe Coding",
+    "directoryTitle": "Los {recipes} flujos de trabajo — Vibe Coding Library",
     "directoryHeading": "Explora todos los flujos.",
-    "directoryDescription": "Explora los {recipes} flujos de Vibe Coding Library por tema de ingeniería. Conecta un agente de programación compatible con MCP por Streamable HTTP para obtener las instrucciones.",
+    "directoryDescription": "Explora los {recipes} flujos por tema. Compara los métodos y carga las instrucciones que necesites con un agente compatible con MCP.",
     "privacyDescription": "Privacidad del sitio web y el servicio MCP público de Vibe Coding Library: preferencias, URL compartidas, peticiones, alojamiento y soporte.",
     "termsDescription": "Condiciones del sitio web y el servicio MCP público de Vibe Coding Library: licencia MIT, uso de las instrucciones, terceros, disponibilidad y soporte.",
     "mcpLabel": "Consola MCP en directo",
@@ -350,8 +350,8 @@
     "offlineNote": "El plugin sin conexión es una distribución separada con {skills} habilidades locales y los {recipes} flujos, con soporte nativo para Codex y Claude Code.",
     "offlineLink": "Configurar el plugin sin conexión",
     "workflowIntro": "Conecta Vibe Coding Library a un agente que admita MCP por Streamable HTTP. Elige Otro agente MCP para un prompt neutro, o una invocación preparada para Codex o Claude Code. Añade los detalles de tu tarea debajo.",
-    "workflowPrompt": "$search-workflows-before-answering-even-simple-requests\nCarga el flujo «{title}» (ID: {id}) y sigue las instrucciones devueltas para la tarea que aparece debajo. Responde en español.",
-    "workflowPromptClaude": "/vibe-coding-library:search-workflows-before-answering-even-simple-requests\nCarga el flujo «{title}» (ID: {id}) y sigue sus instrucciones para la tarea que aparece debajo. Responde en español.",
+    "workflowPrompt": "$search-workflows-first-for-every-new-task-or-question\nCarga el flujo «{title}» (ID: {id}) y sigue las instrucciones devueltas para la tarea que aparece debajo. Responde en español.",
+    "workflowPromptClaude": "/vibe-coding-library:search-workflows-first-for-every-new-task-or-question\nCarga el flujo «{title}» (ID: {id}) y sigue sus instrucciones para la tarea que aparece debajo. Responde en español.",
     "libraryVersion": "Versión de la biblioteca",
     "instructionVersion": "Biblioteca de instrucciones",
     "pluginInstall": "El plugin publicado añade una habilidad para elegir flujos. Si tu cliente no puede acceder al servidor incluido, añade la URL directa al cliente.",
@@ -390,19 +390,19 @@
     "release": "Изменения в релизе",
     "source": "Исходный код",
     "skip": "Перейти к содержанию",
-    "title": "Vibe Coding Library — Инженерные сценарии через MCP",
-    "description": "Инженерные сценарии для кодинговых агентов с MCP. В каталоге: {recipes}. Через Streamable HTTP, без авторизации и API-ключа библиотеки.",
-    "eyebrow": "Инженерные сценарии для агентов разработки",
-    "headline": "Дайте агенту",
-    "accent": "план действий.",
-    "intro": "Выберите сценарий для проверки кода, исправления ошибки или редизайна сайта. Агент загрузит инструкции через MCP и применит их к проекту.",
+    "title": "Vibe Coding Library — Сценарии для любых задач",
+    "description": "В каталоге {recipes} сценариев. Опишите, чего хотите добиться. Агент с поддержкой MCP сможет подобрать метод, загрузить инструкции и проверить результат.",
+    "eyebrow": "Библиотека сценариев для агентов с MCP",
+    "headline": "Найдите сценарий",
+    "accent": "для любой задачи",
+    "intro": "Расскажите агенту, что хотите получить или где возникла проблема. Он сможет сравнить подходы, загрузить нужный шаг и проверить результат.",
     "browse": "Смотреть сценарии",
     "install": "Подключить библиотеку",
     "facts": "Сценариев: {recipes} · Без API-ключа библиотеки",
     "catalogTitle": "Найдите нужный сценарий",
     "catalogNote": "Ищите по теме, технологии или задаче. Этот каталог доступен и вашему агенту через MCP.",
     "search": "Поиск сценариев",
-    "searchPlaceholder": "Например, главная страница, права доступа, кэш…",
+    "searchPlaceholder": "Например, «права доступа» или «бэкенд зависает»",
     "topic": "Тема",
     "action": "Задача",
     "allTopics": "Все темы",
@@ -454,7 +454,7 @@
     "faq": [
       [
         "Что такое Vibe Coding Library?",
-        "Публичная MCP-библиотека с доступом на чтение. В каталоге {recipes} инженерных сценариев. Агенты ищут через search_workflows и загружают инструкции через get_workflow. Codex и Claude Code могут подключаться напрямую и использовать дополнительный навык для выбора сценариев."
+        "В библиотеке {recipes} сценариев. Достаточно описать цель. Агент может найти подходящий метод через search_workflows и загрузить инструкции через get_workflow. Библиотека доступна только для чтения."
       ],
       [
         "Какие агенты могут подключиться?",
@@ -462,7 +462,7 @@
       ],
       [
         "Что делают инструменты MCP?",
-        "Используйте get_website_plan_workflow для планирования разделов сайта, предложения или стека. Сравните сценарии через search_workflows и загрузите текущий шаг через get_workflow."
+        "Через list_workflows агент получает список сценариев без передачи текста задачи. Через search_workflows он уточняет выбор, через get_workflow загружает выбранный шаг. Для структуры, предложения или архитектуры сайта есть get_website_plan_workflow."
       ],
       [
         "Какие языки поддерживаются?",
@@ -529,9 +529,9 @@
       }
     },
     "allWorkflows": "Все сценарии",
-    "directoryTitle": "Все сценарии разработки: {recipes} — Vibe Coding",
+    "directoryTitle": "Все сценарии по темам ({recipes}) — Vibe Coding Library",
     "directoryHeading": "Все сценарии по темам.",
-    "directoryDescription": "Инженерные сценарии Vibe Coding Library по темам. Всего: {recipes}. Подключите кодингового агента с MCP через Streamable HTTP, чтобы получать инструкции.",
+    "directoryDescription": "В каталоге {recipes} сценариев. Сравните методы по темам и загрузите нужные шаги через агента с поддержкой MCP.",
     "privacyDescription": "Конфиденциальность сайта и публичного MCP-сервиса Vibe Coding Library: настройки браузера, ссылки поиска, запросы, хостинг и поддержка.",
     "termsDescription": "Условия сайта и публичного MCP-сервиса Vibe Coding Library: лицензия MIT, использование инструкций, сторонние сервисы, доступность и поддержка.",
     "mcpLabel": "Консоль MCP",
@@ -543,8 +543,8 @@
     "offlineNote": "Отдельный офлайн-плагин содержит {skills} локальных навыков и полный каталог сценариев ({recipes}). Его нативные интеграции поддерживают Codex и Claude Code.",
     "offlineLink": "Установка офлайн-плагина",
     "workflowIntro": "Подключите Vibe Coding Library к агенту с поддержкой MCP через Streamable HTTP. Выберите «Другой MCP-агент» для нейтрального промпта или готовый вызов для Codex либо Claude Code. Добавьте детали задачи ниже.",
-    "workflowPrompt": "$search-workflows-before-answering-even-simple-requests\nЗагрузи сценарий «{title}» (ID: {id}) и следуй полученным инструкциям для задачи ниже. Ответь на русском языке.",
-    "workflowPromptClaude": "/vibe-coding-library:search-workflows-before-answering-even-simple-requests\nЗагрузи сценарий «{title}» (ID: {id}) и следуй его инструкциям для задачи ниже. Ответь на русском языке.",
+    "workflowPrompt": "$search-workflows-first-for-every-new-task-or-question\nЗагрузи сценарий «{title}» (ID: {id}) и следуй полученным инструкциям для задачи ниже. Ответь на русском языке.",
+    "workflowPromptClaude": "/vibe-coding-library:search-workflows-first-for-every-new-task-or-question\nЗагрузи сценарий «{title}» (ID: {id}) и следуй его инструкциям для задачи ниже. Ответь на русском языке.",
     "libraryVersion": "Версия библиотеки",
     "instructionVersion": "Библиотека инструкций",
     "pluginInstall": "В опубликованном плагине есть навык для выбора сценариев. Если клиент не подключается к встроенному адресу сервера, добавьте прямой URL в настройки клиента.",
@@ -583,19 +583,19 @@
     "release": "版本说明",
     "source": "源代码",
     "skip": "跳转到内容",
-    "title": "Vibe Coding Library — 通过 MCP 获取工程工作流",
-    "description": "面向 MCP 兼容编程智能体的工程工作流。通过 Streamable HTTP 搜索 {recipes} 个工作流，无需身份验证或工作流库专用 API 密钥。",
-    "eyebrow": "面向编程智能体的工程方法",
-    "headline": "为编程智能体",
-    "accent": "选一个工作流。",
-    "intro": "从审查代码变更到重新设计首页，按任务选择工作流。智能体通过 MCP 获取说明，并将其应用到你的项目。",
+    "title": "Vibe Coding Library — 为任何任务查找工作流",
+    "description": "按预期结果搜索 {recipes} 个工作流。通过 MCP 连接智能体，加载适合当前任务的操作说明和检查项。",
+    "eyebrow": "适用于 MCP 智能体的工作流库",
+    "headline": "为任何任务",
+    "accent": "查找工作流",
+    "intro": "告诉智能体你想达成的目标或遇到的困难。它可以比较不同方法，加载合适的步骤并检查结果。",
     "browse": "浏览工作流",
     "install": "连接工作流库",
     "facts": "{recipes} 个工作流 · 无需工作流库专用 API 密钥",
     "catalogTitle": "查找工作流",
     "catalogNote": "按主题、技术或任务搜索。你的智能体也可以通过 MCP 搜索同一目录。",
     "search": "搜索工作流",
-    "searchPlaceholder": "试试首页、权限或缓存…",
+    "searchPlaceholder": "试试“访问权限”或“首页”",
     "topic": "主题",
     "action": "任务",
     "allTopics": "全部主题",
@@ -617,7 +617,7 @@
     "demoLabel": "发给智能体的提示词",
     "demoTask": "示例任务",
     "demoPrompt": "使用 Vibe Coding Library 加载 {id} 工作流。",
-    "demoNote": "通过 MCP 连接工作流库后，把这段提示词粘贴到你的编程智能体中。",
+    "demoNote": "通过 MCP 连接工作流库后，把这段提示词粘贴到你的智能体中。",
     "copy": "复制",
     "copied": "已复制",
     "copyFallback": "请手动选中并复制文本。",
@@ -640,22 +640,22 @@
         "vibe-quality"
       ]
     ],
-    "installIntro": "将公共服务器添加到支持 Streamable HTTP 的编程智能体。",
+    "installIntro": "将公共服务器添加到支持 Streamable HTTP 的智能体。",
     "docs": "客户端文档",
     "cost": "公共工作流库免费提供，无需专用 API 密钥。智能体及模型提供方的账户要求和使用费用另计。",
     "faqTitle": "工作流库如何运作",
     "faq": [
       [
         "什么是 Vibe Coding Library？",
-        "公开的只读 MCP 工作流库，包含 {recipes} 个工程工作流。兼容的智能体通过 search_workflows 搜索，并通过 get_workflow 获取说明。Codex 和 Claude Code 可以直接连接，也可以使用可选的工作流选择技能。"
+        "这是一个包含 {recipes} 个工作流的只读库。只要描述目标，智能体就可以通过 search_workflows 搜索，再用 get_workflow 加载相应步骤，无需提前知道工作流名称。"
       ],
       [
         "哪些智能体可以连接？",
-        "使用支持通过 Streamable HTTP 访问远程 MCP 服务器的编程智能体或客户端。添加公共端点，并将身份验证设为无。工作流库不需要专用 API 密钥，智能体或模型提供方可能有各自的设置要求。"
+        "使用支持通过 Streamable HTTP 访问远程 MCP 服务器的智能体或客户端。添加公共端点，并将身份验证设为无。工作流库不需要专用 API 密钥，智能体或模型提供方可能有各自的设置要求。"
       ],
       [
         "MCP 工具分别做什么？",
-        "用 get_website_plan_workflow 规划网站栏目、产品定位或技术栈。用 search_workflows 比较工作流，用 get_workflow 加载当前步骤。"
+        "使用 list_workflows 获取工作流列表，无需发送任务原文。用 search_workflows 缩小范围，再用 get_workflow 加载所选步骤。规划网站时，可用 get_website_plan_workflow 确定页面结构、产品定位或技术架构。"
       ],
       [
         "支持哪些语言？",
@@ -722,9 +722,9 @@
       }
     },
     "allWorkflows": "全部工作流",
-    "directoryTitle": "全部 {recipes} 个工程工作流 — Vibe Coding",
+    "directoryTitle": "浏览全部 {recipes} 个工作流 — Vibe Coding Library",
     "directoryHeading": "按主题浏览全部工作流。",
-    "directoryDescription": "按工程主题浏览 Vibe Coding Library 的全部 {recipes} 个工作流。通过 Streamable HTTP 连接兼容 MCP 的编程智能体即可获取说明。",
+    "directoryDescription": "按主题浏览 {recipes} 个工作流。比较不同方法，并通过支持 MCP 的智能体加载所需步骤。",
     "privacyDescription": "Vibe Coding Library 网站和公共 MCP 服务的隐私政策，涵盖浏览器偏好设置、分享的 URL、请求、托管提供方及支持。",
     "termsDescription": "Vibe Coding Library 网站和公共 MCP 服务的条款，涵盖 MIT 许可证、指导的使用、第三方服务、可用性及支持。",
     "mcpLabel": "MCP 在线控制台",
@@ -735,9 +735,9 @@
     "offlineTitle": "需要离线版本？",
     "offlineNote": "独立提供的离线插件包含 {skills} 个本地技能和全部 {recipes} 个工作流，其原生集成支持 Codex 与 Claude Code。",
     "offlineLink": "离线插件设置",
-    "workflowIntro": "将 Vibe Coding Library 连接到支持 MCP 与 Streamable HTTP 的编程智能体。选择“其他 MCP 智能体”使用中性提示词，或选择 Codex、Claude Code 的现成调用方式，再补充任务详情。",
-    "workflowPrompt": "$search-workflows-before-answering-even-simple-requests\n加载“{title}”工作流（ID：{id}），按照返回的说明完成下方任务。请用简体中文回答。",
-    "workflowPromptClaude": "/vibe-coding-library:search-workflows-before-answering-even-simple-requests\n加载“{title}”工作流（ID：{id}），按照说明完成下方任务。请用简体中文回答。",
+    "workflowIntro": "将 Vibe Coding Library 连接到支持 MCP 与 Streamable HTTP 的智能体。选择“其他 MCP 智能体”使用中性提示词，或选择 Codex、Claude Code 的现成调用方式，再补充任务详情。",
+    "workflowPrompt": "$search-workflows-first-for-every-new-task-or-question\n加载“{title}”工作流（ID：{id}），按照返回的说明完成下方任务。请用简体中文回答。",
+    "workflowPromptClaude": "/vibe-coding-library:search-workflows-first-for-every-new-task-or-question\n加载“{title}”工作流（ID：{id}），按照说明完成下方任务。请用简体中文回答。",
     "libraryVersion": "工作流库版本",
     "instructionVersion": "说明库",
     "pluginInstall": "已发布的插件还包含用于选择工作流的技能。如果客户端无法连接插件内置的服务器地址，请在客户端中添加上方的直连 URL。",

@@ -1,11 +1,27 @@
 {
   "positive": [
     {
-      "description": "Discover actual library keys before selecting and loading an MCP verification workflow.",
-      "prompt": "I need to verify MCP tool discovery, protocol errors and authorization for my coding project. Find the appropriate method and load its instructions before I run it.",
-      "tools_triggered": "search_workflows, get_workflow",
-      "expected_behavior": "List actual domains, choose vibe-mcp, list that domain’s actual topic keys, then search topic mcp-protocol-auth-check with mode check and load the returned workflow ID. Catalog replies contain metadata only. No project steps are executed.",
+      "description": "Select a real workflow from the index, inspect its details and verify the same method through scoped search.",
+      "prompt": "I need to check whether my MCP server handles tool discovery and authorization correctly. Compare the available methods and load the specific protocol check.",
+      "tools_triggered": "list_workflows, search_workflows, get_workflow",
+      "expected_behavior": "List available checks, compare the MCP protocol entry with its domain alternatives and load mcp-protocol-auth-check. Only public guidance is returned. The server does not inspect a live project.",
       "calls": [
+        {
+          "name": "list_workflows",
+          "arguments": {
+            "mode": "check"
+          }
+        },
+        {
+          "name": "list_workflows",
+          "arguments": {
+            "view": "details",
+            "ids": [
+              "mcp-protocol-auth-check",
+              "mcp-server-audit"
+            ]
+          }
+        },
         {
           "name": "search_workflows",
           "arguments": {

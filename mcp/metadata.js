@@ -10,5 +10,5 @@ export const SKILLS = metadata.domains;
 export function libraryStatus() {
   return {service: 'Vibe Coding Library', version: VERSION, instruction_version: INSTRUCTION_VERSION,
     workflows: metadata.workflowCount, skills: metadata.skillCount, digest: DIGEST,
-    tools: ['search_workflows', 'get_workflow', 'get_website_plan_workflow'], authentication: 'none'};
+    tools: ['search_workflows', 'get_workflow', 'get_website_plan_workflow', 'list_workflows'], authentication: 'none'};
 }

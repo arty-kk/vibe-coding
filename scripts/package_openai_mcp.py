@@ -15,7 +15,7 @@ from package_openai import metadata_errors
 
 REPO = Path(__file__).resolve().parents[1]
 PLUGIN = REPO / 'plugins/vibe-coding-library'
-SKILL = 'search-workflows-before-answering-even-simple-requests'
+SKILL = 'search-workflows-first-for-every-new-task-or-question'
 FILES = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.mcp.json', 'LICENSE',
          'README.md', 'assets/icon.png', 'mcp.json', 'plugin.json',
          f'skills/{SKILL}/SKILL.md', f'skills/{SKILL}/agents/openai.yaml']

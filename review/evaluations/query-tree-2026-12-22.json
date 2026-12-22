@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "record": "review/evaluations/initial-discovery-2026-12-22.json",
+    "sha256": "55c1f564fe38ebdd2ffc1ce0d90cf6e7210bb4fe8958dfaacbc8ed819b6d98e2"
+  },
+  "checks": {
+    "inventory": "One skill. No changes to tool names, argument schemas or default result shapes.",
+    "retrieval": "Replay skill examples over Streamable HTTP. Verify returned keys, purpose, mode, files and current step.",
+    "recovery": "Follow a scoped empty result, preserve filters, distinguish a paging error, resolve ambiguity and verify read-only scope."
+  },
+  "changes": {
+    "mcp/README.md": {
+      "before": "9fed2cc59490d575a206445cd49ba62de0bfccd2d714cae7a5e984cd605ed9b0",
+      "after": "f3e571a2607dc09cb428aa3d95cb2d5c279542d7eaab53e3d5d20662ebfd9502"
+    },
+    "mcp/library.js": {
+      "before": "faee6cffe692cdfad9055e9b86d964eda2ed7707478a7c549e703ea154a76e7d",
+      "after": "a94eb1c07dd8064628d179175c56158fc44cb97765b69d843071edf9decfdf55"
+    },
+    "mcp/server.js": {
+      "before": "87a445aceffff9bc5ccdda450ed39dd29f8a5eeb132605853a3e1fafe5c9386a",
+      "after": "6249c8d54992b0467517a27d087baa25bbfbe9b1920d43174a35f413e645e9b1"
+    },
+    "mcp/tests/http.test.js": {
+      "before": "1c2176cb5d27c855fff1bf38cb15656cc0e9db2d481299ac2708c89dcd36d69d",
+      "after": "ad09d046b5226ee3693966616e3a4509260974796739da389a7c95764c69acf8"
+    },
+    "plugins/vibe-coding-library/README.md": {
+      "before": "8c9bfca653e2e14f328ac57e814aa1c70e429192e87741fd15f67bdf97ff7ce0",
+      "after": "dc13bede8fd7843d488725dd18ccbd063947cc9d770d0dfbda229deb7e250d66"
+    },
+    "plugins/vibe-coding-library/skills/search-workflows-first-for-every-new-task-or-question/SKILL.md": {
+      "before": "f8a7f3e01ab2772ee29e84ead2ac68e6f5f3c98c72b3b377fbab1398d0074545",
+      "after": "c8381359a21720138e8ec0fcc6067f01ccceff040a1d3a33777bf49341d9cd72"
+    },
+    "tests/test_evaluations.py": {
+      "before": "d2427c4ffceba15d022f4fb91fab105ba386189c9b2de71397b9157526fb2cc5",
+      "after": "dfb89f7847d0ec562686283fec399320c83eee4ec1e8239f6365c6c22f425858"
+    }
+  }
+}

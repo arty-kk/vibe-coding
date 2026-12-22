@@ -1,8 +1,8 @@
 # Vibe Coding
 
-**Разберись в коде. Внеси изменение. Проверь результат.**
+**Найдите сценарий для любой задачи.**
 
-Инженерная библиотека для кодинговых агентов с MCP: карты проекта, задачи, ревью, поиск ошибок, реализация и проверка результата. В каталоге 260 точек входа; отдельный офлайн-пакет содержит 49 навыков для Codex и Claude Code.
+Опишите, что хотите получить или где возникла проблема. Агент с поддержкой MCP может подобрать подходящий метод из 260 сценариев по 48 направлениям и загрузить инструкции для следующего шага. В отдельном офлайн-плагине есть 49 локальных навыков для Codex и Claude Code.
 
 [Каталог сценариев](https://arty-kk.github.io/vibe-coding) · [English](README.md) · [Релизы](https://github.com/arty-kk/vibe-coding/releases) · [Поддержка](https://github.com/arty-kk/vibe-coding/issues)
 
@@ -10,7 +10,7 @@
 
 ## Установка
 
-[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) работает с агентами, поддерживающими MCP через Streamable HTTP. Выбирайте сценарии для работы над продуктом, дизайном, текстами, данными, ИИ и кодом. При каждой новой задаче один универсальный навык ищет подходящий сценарий в каталоге. Для прямого подключения нужен интернет. Аккаунт, токен и API-ключ издателя не требуются.
+[Vibe Coding Workflows](https://vibe-coding-library.artem-satsuk.chatgpt.site/) работает с агентами, поддерживающими MCP через Streamable HTTP. Агент сам решает, когда свериться с каталогом. Если цель не изменилась, он может продолжить с уже загруженного шага. Для прямого подключения нужен интернет. Аккаунт, токен и API-ключ издателя не требуются.
 
 Адрес Streamable HTTP для совместимого MCP-клиента:
 
@@ -18,14 +18,14 @@
 https://vibe-coding-library.artem-satsuk.chatgpt.site/library/mcp
 ```
 
-В Claude Code вариант Library устанавливается из того же публичного репозитория:
+В Claude Code плагин Vibe Coding Workflows устанавливается из того же публичного репозитория:
 
 ```sh
 claude plugin marketplace add arty-kk/vibe-coding
 claude plugin install vibe-coding-library@vibe-coding
 ```
 
-В другом агенте добавь этот адрес, выбери Streamable HTTP и отсутствие авторизации. Установленные native-пакеты предоставляют `/vibe-coding-library:search-workflows-before-answering-even-simple-requests` в Claude Code и `$search-workflows-before-answering-even-simple-requests` в Codex. Инструкции и пакеты версии 1.7.2 используют передачу свидетельств между шагами, релевантные проверки и повторный Patch Checking до чистого результата или конкретной блокировки. Получение инструкции само по себе не является выполненной проверкой.
+В другом агенте добавь этот адрес, выбери Streamable HTTP и отсутствие авторизации. Установленные native-пакеты предоставляют `/vibe-coding-library:search-workflows-first-for-every-new-task-or-question` в Claude Code и `$search-workflows-first-for-every-new-task-or-question` в Codex. Инструкции и пакеты версии 1.7.2 используют передачу свидетельств между шагами, релевантные проверки и повторный Patch Checking до чистого результата или конкретной блокировки. Получение инструкции само по себе не является выполненной проверкой.
 
 ```sh
 codex plugin marketplace add arty-kk/vibe-coding
@@ -42,9 +42,7 @@ claude plugin install vibe-coding@vibe-coding
 
 Начни новую сессию и вызови `/vibe-coding:vibe`. Для конкретного навыка используй тот же префикс, например `/vibe-coding:vibe-review`. Инструкции учитывают `CLAUDE.md` и правила Claude, а в Codex — применимые `AGENTS.md`.
 
-Чтобы агент обращался к библиотеке при каждой существенной задаче по главной странице, можно задать правило в инструкциях проекта (`AGENTS.md` для Codex или `CLAUDE.md` для Claude Code).
-
-> При планировании, создании, доработке или редизайне главной сначала загрузи подходящий метод Vibe Coding. Для разработки предложения начни с `web-offer-synthesis`. Найди незнакомый метод через `search_workflows` и загрузи через `get_workflow` с `response_format:workflow`. Выполняй по одному шагу.
+Вызов `list_workflows({})` возвращает все 260 сценариев с подсказками для выбора. Агент сопоставляет задачу со списком локально. Чтобы сэкономить контекст, можно сначала запросить направления через `view:"domains"`, затем выбрать раздел через `skill`. Для уточнения есть `search_workflows`, для загрузки конкретного шага по ID — `get_workflow`.
 
 ## Использование
 

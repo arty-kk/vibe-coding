@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-library",
-  "version": "1.8.0",
-  "description": "Search the workflow library for each new task and load the relevant instructions when a method fits.",
+  "version": "1.9.0",
+  "description": "Find workflows for any task. Describe the result you want or the problem you see. Match it to a method in the catalog and load only the instructions and checks that fit.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"
@@ -11,10 +11,12 @@
   "license": "MIT",
   "keywords": [
     "workflows",
-    "product",
-    "design",
+    "skills",
+    "task planning",
+    "problem solving",
+    "analysis",
     "writing",
-    "analytics",
+    "design",
     "development",
     "review",
     "mcp"
@@ -22,18 +24,18 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "Vibe Coding Library",
-    "shortDescription": "Workflows for digital products",
-    "longDescription": "Choose from 260 workflows for product planning, websites, UX, copy, localization, SEO, data, AI, documentation, development and release checks. Describe the outcome in your own words. Browse the catalog when a topic is unclear and load only the matching step.",
+    "displayName": "Vibe Coding Workflows",
+    "shortDescription": "Find workflows for any task",
+    "longDescription": "Describe what you want to accomplish in your own words. Your agent can search 260 workflows across 48 areas, compare methods and load the next step. Ask how to get started, why two results disagree or how to check a change. If the catalog has no suitable method, your agent can continue on its own.",
     "developerName": "Arty S.",
     "category": "Developer Tools",
     "capabilities": [
       "Read"
     ],
     "defaultPrompt": [
-      "People sign up but never create their first project. What should we investigate?",
-      "Help me plan the sections and enquiry flow for a studio homepage.",
-      "Review my changes before merging and identify likely regressions."
+      "I want a website for my studio. What should go on it, and how can people get in touch?",
+      "Two reports give different totals for the same day. Help me work out why.",
+      "People keep getting stuck on this form. How can I make the next step clearer?"
     ],
     "websiteURL": "https://arty-kk.github.io/vibe-coding",
     "supportURL": "https://github.com/arty-kk/vibe-coding/issues",
@@ -46,19 +48,19 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Use a single skill to search for a suitable workflow at the beginning of each new task. Check coverage without sending the original request. Optional categorized diagnostics require explicit consent.",
+        "release_notes": "Browse all 260 workflows in one compact index without sending your task. Compare candidate methods, load the selected step by ID or browse by domain to save context. Existing search and retrieval calls remain available.",
         "translations": {
           "es-ES": {
-            "subtitle": "Flujos para crear productos",
-            "description": "Elige entre 260 flujos para definir productos, diseñar sitios e interfaces, mejorar textos, localizar contenido, revisar SEO, analizar datos, evaluar IA, documentar, programar y preparar entregas. Describe el objetivo con tus propias palabras."
+            "subtitle": "Busca flujos para cada tarea",
+            "description": "Describe con tus palabras qué quieres conseguir o qué problema has observado. Tu agente puede comparar 260 flujos de trabajo en 48 áreas y cargar las instrucciones del siguiente paso. Pregunta por dónde empezar, por qué difieren dos resultados o cómo verificar un cambio. Si ningún método encaja, el agente puede continuar por su cuenta."
           },
           "ru-RU": {
-            "subtitle": "Сценарии для продукта",
-            "description": "Подберите один из 260 сценариев для работы над продуктом, сайтом, интерфейсом, текстами, локализацией, SEO, данными, ИИ, документацией, кодом или релизом. Опишите задачу своими словами. Агент проверит каталог и загрузит подходящий шаг."
+            "subtitle": "Сценарии для любых задач",
+            "description": "Опишите своими словами, чего хотите добиться или что пошло не так. Агент может подобрать подходящий метод из 260 сценариев по 48 направлениям и загрузить инструкции для следующего шага. Спросите, с чего начать, почему расходятся результаты или как проверить изменения. Если сценарий не подходит, агент продолжит работу самостоятельно."
           },
           "zh-CN": {
-            "subtitle": "数字产品工作流",
-            "description": "用自己的话描述目标，从 260 个工作流中选择合适的方法，涵盖产品规划、网站、交互设计、文案、本地化、搜索优化、数据、人工智能、文档、开发和发布检查。"
+            "subtitle": "为任何任务查找工作流",
+            "description": "用自己的话描述想要的结果或遇到的问题。智能体可以从 48 个领域的 260 个工作流中选择合适的方法，加载下一步的操作说明和检查项。你可以询问从哪里开始、为什么两个结果不一致，或如何验证一项改动。如果没有合适的工作流，智能体可以自行继续。"
           }
         }
       }

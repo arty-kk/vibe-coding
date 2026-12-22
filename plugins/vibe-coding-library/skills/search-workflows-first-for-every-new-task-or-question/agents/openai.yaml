@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vibe Coding Workflows"
+  short_description: "Find workflows for any task"
+  default_prompt: "Use $search-workflows-first-for-every-new-task-or-question to find a workflow for my task and apply the first relevant step."
+policy:
+  allow_implicit_invocation: true

@@ -38,9 +38,10 @@ export default async function Home({searchParams}: PageProps) {
     <section className="about">
       <h2>{c.aboutTitle}</h2>
       <div className="tool-grid">
-        <article><h3><code>get_website_plan_workflow</code></h3><p>{c.planAbout}</p></article>
+        <article><h3><code>list_workflows</code></h3><p>{c.listAbout}</p></article>
         <article><h3><code>search_workflows</code></h3><p>{c.searchAbout}</p></article>
         <article><h3><code>get_workflow</code></h3><p>{c.getAbout}</p></article>
+        <article><h3><code>get_website_plan_workflow</code></h3><p>{c.planAbout}</p></article>
       </div>
       <p>{c.about}</p><p>{text(c.offline, {skills: status.skills})} <a href="https://github.com/arty-kk/vibe-coding/blob/main/plugins/vibe-coding/docs/INSTALL.md">{c.offlineLink} →</a></p><a className="setup-link" href="https://github.com/arty-kk/vibe-coding/blob/main/plugins/vibe-coding-library/README.md">{c.setup} →</a>
     </section>

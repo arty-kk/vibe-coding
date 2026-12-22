@@ -4,10 +4,15 @@ import {VERSION, LANGUAGES, MODES, SKILLS} from './metadata.js';
 import {diagnostics, searchDiagnostics, lookup} from './diagnostics.js';
 
 const annotations = {readOnlyHint: true, destructiveHint: false, openWorldHint: false};
+const serverInfo = {
+  name: 'vibe-coding-library',
+  version: VERSION,
+  title: 'Vibe Coding Workflows',
+  description: 'Find workflows for any task. Search by the outcome you need, then load the matching instructions and checks.'
+};
 const instructions = [
-  'Check workflow coverage at the start of a new task. Use search_workflows with view:catalog and an empty query for an unfamiliar goal. Match the user’s intended outcome in any language to a listed purpose and operation.',
-  'Load a matching ID with get_workflow. Continue normally if no method fits. Use get_website_plan_workflow for a selected website planning step.',
-  'Apply the current step within the requested scope. Load later steps when reached. Keep private details out of queries. Omit diagnostics unless the user explicitly opts in.'
+  'Call list_workflows before answering or acting on a new task that benefits from instructions or checks, including short questions and edits to interface text. Choose locally from the complete index, even for an unfamiliar subject. Reuse an active step for the same goal.',
+  'For conflicting results, trace their sources with mode:map before a broad audit. For a stalled operation use probe. For a patch use review. Load a matching ID with get_workflow or use get_website_plan_workflow for a selected website plan. If the list is unavailable, use search_workflows with view:catalog and an empty query. Skip unrelated methods. Keep private details local. Send diagnostics only with explicit consent.'
 ].join(' ');
 const websitePlans = {
   sections: 'web-page-architecture',
@@ -15,7 +20,7 @@ const websitePlans = {
   architecture: 'web-project-architecture'
 };
 const language = z.enum(LANGUAGES).default('en').describe('Choose a language for titles and summaries. Read the technical instructions in English.');
-const host = z.enum(['generic', 'codex', 'claude']).default('generic').describe('Choose the coding agent for optional host guidance. Use generic for any other MCP client.');
+const host = z.enum(['generic', 'codex', 'claude']).default('generic').describe('Choose codex or claude for optional client-specific guidance. Keep generic for any other agent.');
 const workflow = z.object({id: z.string(), title: z.string(), skill: z.string(), mode: z.string(),
   category: z.string(), summary: z.string(), purpose: z.string().optional(), url: z.string()});
 const responseFormat = z.enum(['workflow', 'legacy']).describe('Use workflow for purpose, match reasons and step outlines. Choose legacy for the original compact response.');
@@ -58,23 +63,23 @@ function output(value, format) {
 }
 
 export function buildServer(countGap) {
-  const server = new McpServer({name: 'vibe-coding-library', version: VERSION}, {
+  const server = new McpServer(serverInfo, {
     capabilities: {tools: {}},
     instructions
   });
   server.registerTool('search_workflows', {
-    title: 'Find a workflow for a goal, question or symptom',
-    description: 'Check whether a workflow fits a new request before answering or acting. Describe the goal or a symptom in ordinary words. To check any topic privately, use view:catalog with an empty query, then compare the goal to the listed domains and methods. Load a relevant ID with get_workflow. If nothing fits, continue the task normally.',
+    title: 'Find workflows for any task',
+    description: 'Find workflows for any task when you need ranked matches, topic filters or a fallback for list_workflows. Search with view:catalog and an empty query to keep the request local. Compare purpose and mode. On a miss, try a listed keyword or another relevant topic. Keep explicit filters. Load a matching ID with get_workflow. If nothing fits, continue normally.',
     inputSchema: z.object({
-      query: z.string().max(240).default('').describe('Describe a short task or symptom in ordinary language, or give a title or exact ID. Keep the purpose and relevant symptom or constraint. Omit source code, credentials and personal data.'),
-      view: z.enum(['workflows', 'catalog']).default('workflows').describe('Choose workflows to rank a task description. Choose catalog with an empty query to list domains, or topics and workflow IDs for the supplied skill.'),
+      query: z.string().max(240).default('').describe('Use ordinary language or an exact ID or title. Pair a public subject with a symptom or outcome, such as "form microcopy" or "backend hang". Leave empty for catalog and topic browsing. Never send the original message, code, credentials or private details.'),
+      view: z.enum(['workflows', 'catalog']).default('workflows').describe('Choose catalog with an empty query for domains, then add skill for topics, keywords, modes and IDs. An empty workflows array is normal here. Switch to workflows for ranked results.'),
       skill: z.enum(SKILLS).optional().describe('Use an exact returned domain key, such as vibe-web-strategy for offers and page structure or vibe-landing for builds. Combine filters to narrow the result.'),
-      topic: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100).optional().describe('Copy an exact topic key from the catalog to restrict the results to its member workflows.'),
-      mode: z.enum(MODES).optional().describe('Choose audit to inspect, implement to make an authorized change, check to verify, review to assess a patch, or plan to prepare work. Omit the filter when unsure.'),
+      topic: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100).optional().describe('Copy catalog.topics[].key exactly. Keywords belong in query. Omit topic until known.'),
+      mode: z.enum(MODES).optional().describe('Use a listed topic mode. Choose plan to design, map to trace, probe to diagnose one failure, audit to inspect, check to verify, review for a patch, implement for authorized changes, document for a reference or closure for completion. Omit when unsure.'),
       language, diagnostics: searchDiagnostics, response_format: responseFormat.default('legacy'),
       full_text: z.boolean().default(false).describe('Set true to search instruction bodies when catalog metadata is insufficient.'),
       limit: z.number().int().min(1).max(10).default(5).describe('Request up to ten results. Omit for five.'),
-      offset: z.number().int().min(0).default(0).describe('Pass the returned next_offset to load the next page.')
+      offset: z.number().int().min(0).default(0).describe('Use next_offset for the same search only. Reset to zero after changing a query or filter.')
     }).strict(),
     outputSchema: z.object({version: z.string(), instruction_version: z.string(), language: z.enum(LANGUAGES),
       total: z.number().int(), next_offset: z.number().int().nullable(), suggested_action: z.string().optional(), catalog: catalog.optional(),
@@ -85,8 +90,8 @@ export function buildServer(countGap) {
     return result.isError ? result : output(result, args.response_format);
   });
   server.registerTool('get_workflow', {
-    title: 'Load a project workflow or its next step',
-    description: 'Load a relevant workflow for planning, writing, product analysis, design, data, AI, software changes, diagnosis or review. Pass an exact ID for a known step. Use query for one clear goal or symptom. Use search_workflows to explore broad requests or recover from a miss. Apply the returned step within the user’s scope.',
+    title: 'Load instructions and checks for a selected task',
+    description: 'Load the instructions and checks for one step of the current task. Pass the exact ID returned by list_workflows or search_workflows and response_format:workflow for steps and completion criteria. Use a short public query only when the ID is unknown. Resolve ambiguity through search. This tool returns guidance and makes no changes.',
     inputSchema: z.object({
       id: z.string().min(1).max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional().describe('Pass a known workflow ID. Supply exactly one of id or query.'),
       query: z.string().trim().min(1).max(240).optional().describe('Describe one task or symptom in ordinary language. Keep the desired outcome and the distinguishing condition. Supply exactly one of query or id. Omit source code, credentials and personal data.'),
@@ -101,8 +106,8 @@ export function buildServer(countGap) {
     return result.isError ? result : output(result, args.response_format ?? (args.query ? 'workflow' : 'legacy'));
   });
   server.registerTool('get_website_plan_workflow', {
-    title: 'Load a website planning workflow',
-    description: 'Load the read-only planning method before advising on a new website’s sections, content order or enquiry path. Use it for a brief question such as "what should go on my studio website and how can clients contact me?", even before there are project files. Choose sections for page structure and conversion, offer for audience and positioning, or architecture for the stack and module boundaries. Apply the returned method to the user’s brief.',
+    title: 'Plan website sections, enquiries or technical architecture',
+    description: 'Load a website planning workflow when the selected task is a website plan. Choose sections for content order and visitor actions, offer for audience and positioning, or architecture for the stack and module boundaries. This returns read-only guidance for the selected planning step.',
     inputSchema: z.object({
       focus: z.enum(Object.keys(websitePlans)).default('sections').describe('Choose sections for page structure and enquiry flow, offer for the value proposition, or architecture for the stack and modules.'),
       language, host, diagnostics
@@ -114,6 +119,37 @@ export function buildServer(countGap) {
     const result = await lookup('get_website_plan_workflow', args, library =>
       library.getWorkflow({id: websitePlans[focus], language, host}));
     return result.isError ? result : output(result, 'workflow');
+  });
+  server.registerTool('list_workflows', {
+    title: 'Choose a workflow from the catalog',
+    description: 'Choose a method for a task, from drafting a label to investigating a symptom or reviewing a patch. Call with no arguments to compare the full index by when_to_use and mode. Never send the task text. Use view:details with listed ids to resolve ties, then get_workflow by id. Do not load an unrelated method.',
+    inputSchema: z.object({
+      view: z.enum(['index', 'domains', 'details']).default('index').describe('Index lists all matching IDs, modes and selection cues in English. Domains lists available skill keys. Details adds titles, purposes and keywords for one skill or up to eight ids.'),
+      skill: z.enum(SKILLS).optional().describe('Use an exact domain key from view:domains. Omit for all domains.'),
+      mode: z.enum(MODES).optional().describe('Filter by operation only if known.'),
+      ids: z.array(z.string().max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).min(1).max(8).optional().describe('Copy workflow IDs in comparison order. Other filters still apply.'),
+      language
+    }).strict(),
+    outputSchema: z.object({
+      version: z.string(), instruction_version: z.string(), view: z.enum(['index', 'domains', 'details']),
+      total: z.number().int(), domains: catalog.shape.domains.optional(),
+      workflows: z.array(z.object({
+        id: z.string(), mode: z.string(), when_to_use: z.string(), skill: z.string().optional(),
+        title: z.string().optional(), purpose: z.string().optional(), keywords: z.array(z.string()).optional()
+      })).optional()
+    }),
+    annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
+  }, async args => {
+    const result = await lookup('list_workflows', args, library => library.listWorkflows(args), countGap);
+    if (result.isError) return result;
+    const text = result.view === 'details' ? JSON.stringify(result) : [
+      result.view === 'domains' ? 'skill | domain | keywords' : 'id | mode | when_to_use',
+      ...(result.domains
+        ? result.domains.map(row => [row.key, row.title, row.keywords.join(', ')].join(' | '))
+        : result.workflows.map(row => [row.id, row.mode, row.when_to_use].join(' | '))),
+      result.total ? 'End of list (' + result.total + ').' : 'No entries match the selected filters.'
+    ].join('\n');
+    return {structuredContent: result, content: [{type: 'text', text}]};
   });
   return server;
 }

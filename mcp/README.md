@@ -1,10 +1,18 @@
-# Vibe Coding Library MCP service
+# Vibe Coding Workflows MCP service
 
-Connect any coding agent that supports MCP over Streamable HTTP. Use `get_workflow` to select and load a method for product, writing, design, data, AI or software work from the user's ordinary goal or symptom. Cover planning, schema changes, access, diagnosis, tests, review, compatibility and rollout. Use `get_website_plan_workflow` for a website plan or `search_workflows` to compare methods. The host and model select tools. Runtime 1.8.0 serves the versioned 1.7.2 instructions.
+Find workflows for any task. Connect an agent that supports MCP over Streamable HTTP. Use `list_workflows` to compare real entries by outcome without sending a task description. The displayed title is Vibe Coding Workflows. The server ID remains `vibe-coding-library`. Use `search_workflows` for ranked results or as a fallback on older clients. Load a matching step with `get_workflow` or a selected website plan with `get_website_plan_workflow`. Continue normally if no method fits. Reuse the active step for the same goal. The host and model select tools. Runtime 1.9.0 serves the versioned 1.7.2 instructions.
+
+## Selecting a method
+
+Call `list_workflows({})` once for all 260 IDs, operations and English selection cues. For a smaller response, call `list_workflows({"view":"domains"})` and pass the chosen key as `skill`. The two routes cover the same workflows. Reuse a current list within the conversation.
+
+Compare a shortlist with `list_workflows({"view":"details","ids":["web-page-architecture","web-project-architecture"]})`. Details include the localized title, technical purpose, keywords and selection cue. Supply a domain or one to eight IDs. Filters intersect. Load only a matching ID with `get_workflow` and `response_format:workflow`. If no method fits, continue without one.
+
+Maintain one short selection cue per workflow ID in `selection-cues.json`. The compiler verifies ID coverage and includes cues in the versioned snapshot. Regenerate with `python3 mcp/generate.py`.
 
 ## Codex startup
 
-Start Codex with the MCP connection required when the first prompt should use the library.
+Require the connection at startup to make the tools available for the first prompt. This setting checks connectivity. It does not force a tool call.
 
 ```sh
 codex -c 'mcp_servers.vibe_library.url="https://vibe-coding-library.artem-satsuk.chatgpt.site/library/mcp"' \
@@ -58,9 +66,9 @@ After deployment, verify the production endpoint with the same review harness, i
 
 `review-cases.json` contains five positive cases and three negative cases, with exact tool inputs for deterministic replay. The package builder imports the reviewer fields and excludes the replay-only `calls` field. The walkthrough demonstrates live MCP requests and their responses through the public console. Reviewers can inspect the raw requests, source links and exact hashes.
 
-Use `response_format:workflow` on both tools for purposes and structured outlines. Omit it to get the original shape on search and exact-ID calls, or the structured outline on a `get_workflow` query.
+Use `response_format:workflow` on search and retrieval for purposes and structured outlines. Omit it to get the original shape on search and exact-ID calls, or the structured outline on a `get_workflow` query.
 
-For a website plan, load the planning workflow in one call. Choose `sections` for page structure and enquiries, `offer` for audience and positioning, or `architecture` for the stack and modules.
+After selecting a website plan, load that step in one call. Choose `sections` for page structure and enquiries, `offer` for audience and positioning, or `architecture` for the stack and modules.
 
 ```text
 get_website_plan_workflow({"focus":"sections","language":"ru"})
@@ -68,7 +76,7 @@ get_workflow({"query":"Бэкэнд глючит, иногда ответ не �
 get_workflow({"query":"Тесты то проходят, то падают без правок","language":"ru"})
 ```
 
-When the top matches are steps in one workflow family, `get_workflow` can start at its read-only audit. When distinct workflows tie, the response lists candidate IDs and their operations. If a description misses, search with the technical area and one concrete symptom. Browse the catalog when the area is unclear.
+When the top matches are steps in one workflow family, `get_workflow` can start at its read-only audit. When distinct workflows tie, the response lists candidate IDs and their operations. For a miss in the workflow response format, `suggested_action` gives a follow-up call that preserves the scope without repeating the search text. A text miss inside a known topic suggests browsing its members. An exhausted page calls for resetting the offset. Catalog keys identify branches, and keywords are free text for `query`. Keep explicit filters and revisit inferred filters only. Stop after a clear fit or two unsuccessful refinements.
 
 ```text
 search_workflows({"view":"catalog"})

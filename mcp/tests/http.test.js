@@ -1,5 +1,6 @@
 import {test, before, after} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {Client, StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 import {startServer} from '../dev.js';
 import {createLibraryHandler, handleMcp} from '../server.js';
@@ -20,18 +21,37 @@ for (const mode of ['legacy', 'auto']) {
     try {
       if (mode === 'auto') assert.equal(connection.getNegotiatedProtocolVersion(), '2026-07-28');
       const tools = (await connection.listTools()).tools;
-      assert.deepEqual(tools.map(tool => tool.name), ['search_workflows', 'get_workflow', 'get_website_plan_workflow']);
+      assert.deepEqual(tools.map(tool => tool.name), ['search_workflows', 'get_workflow', 'get_website_plan_workflow', 'list_workflows']);
       const searchTool = tools[0];
-      assert.match(searchTool.description, /Describe the goal or a symptom/);
+      const info = connection.getServerVersion();
+      assert.equal(info.name, 'vibe-coding-library');
+      assert.equal(info.title, 'Vibe Coding Workflows');
+      assert.match(info.description, /instructions/);
+      assert.equal(new Set(tools.map(tool => tool.title)).size, tools.length);
+      assert.equal(searchTool.title, 'Find workflows for any task');
+      assert.ok(searchTool.description.startsWith(searchTool.title));
+      assert.ok(info.description.startsWith(searchTool.title));
+      assert.match(searchTool.description, /nothing fits/);
+      for (const [query, expected] of [['backend hang', 'instant-backend-probe'], ['form microcopy', 'web-page-copy']]) {
+        const match = await connection.callTool({name:searchTool.name, arguments:{query, response_format:'workflow'}});
+        assert.equal(match.structuredContent.workflows[0].id, expected);
+      }
+      assert.match(searchTool.description, /view:catalog and an empty query/);
+      assert.ok(searchTool.description.includes(tools[1].name));
       assert.match(searchTool.inputSchema.properties.query.description, /ordinary language/);
       const loadTool = tools[1];
       assert.match(loadTool.inputSchema.properties.query.description, /exactly one of query or id/);
-      assert.match(tools[2].description, /^Load the read-only planning method/);
+      assert.ok(loadTool.description.includes(searchTool.name));
+      assert.match(loadTool.description, /response_format:workflow/);
+      for (const focus of tools[2].inputSchema.properties.focus.enum) {
+        assert.ok(tools[2].description.includes(focus), focus);
+      }
       if (mode === 'legacy') {
         const instructions = connection.getInstructions();
-        assert.match(instructions, /Check workflow coverage at the start of a new task/);
+        for (const tool of tools) assert.ok(instructions.includes(tool.name), tool.name);
         assert.match(instructions, /view:catalog and an empty query/);
-        assert.match(instructions, /Use get_website_plan_workflow for a selected website planning step/);
+        assert.match(instructions, /Reuse an active step for the same goal/);
+        assert.match(instructions, /explicit consent/);
       }
       for (const tool of tools) {
         assert.deepEqual(tool.annotations, {readOnlyHint: true, destructiveHint: false, openWorldHint: false});
@@ -250,4 +270,99 @@ test('modern method, name and version headers must agree with the request body',
   }
   const oversized = await handleMcp(new Request(url, {method: 'POST', headers, body: 'a'.repeat(65537)}));
   assert.equal(oversized.status, 413);
+});
+
+test('skill examples discover real keys and load the selected files through MCP', async () => {
+  const skill = readFileSync(new URL('../../plugins/vibe-coding-library/skills/search-workflows-first-for-every-new-task-or-question/SKILL.md', import.meta.url), 'utf8');
+  const connection = await client('auto');
+  try {
+    const calls = [...skill.matchAll(/\b(list_workflows|search_workflows|get_workflow)\((\{[^\n]*?\})\)/g)];
+    const domains = new Set(), topics = new Map(), loaded = [];
+    let candidates = [];
+    for (const [, name, raw] of calls) {
+      const args = JSON.parse(raw);
+      if (args.skill) assert.ok(domains.has(args.skill), raw);
+      if (args.topic) assert.ok(topics.get(args.topic)?.modes.includes(args.mode), raw);
+      if (args.ids) assert.ok(args.ids.every(id => candidates.some(row => row.id === id)), raw);
+      if (name === 'get_workflow') assert.ok(candidates.some(row => row.id === args.id), raw);
+      const response = await connection.callTool({name, arguments: args});
+      assert.equal(response.isError, undefined, raw);
+      const result = response.structuredContent;
+      if (name === 'list_workflows') {
+        candidates = result.workflows;
+        assert.ok(candidates.length && candidates.every(row => row.when_to_use && row.mode));
+        if (args.ids) {
+          assert.deepEqual(candidates.map(row => row.id), args.ids);
+          assert.ok(candidates.every(row => row.purpose && row.keywords.length));
+        }
+      } else if (result.catalog) {
+        assert.equal(result.catalog.status, 'ok');
+        for (const domain of result.catalog.domains) domains.add(domain.key);
+        for (const topic of result.catalog.topics) topics.set(topic.key, topic);
+      } else if (result.workflows) {
+        candidates = result.workflows;
+        assert.ok(candidates.length && candidates.every(row => row.purpose && row.mode === args.mode), raw);
+        if (args.topic) assert.ok(candidates.every(row => topics.get(args.topic).workflow_ids.includes(row.id)));
+      } else {
+        assert.equal(result.execution.current_step, args.id);
+        assert.ok(result.files.some(file => file.path.endsWith('/' + args.id + '.md')));
+        loaded.push(result.workflow.id);
+      }
+    }
+    assert.deepEqual(loaded, ['web-page-architecture', 'product-metrics-events-map']);
+  } finally {await connection.close();}
+});
+
+test('a miss suggests a usable scoped call without replaying search text or diagnostics', async () => {
+  const connection = await client('legacy');
+  try {
+    const search = async args => {
+      const response = await connection.callTool({name:'search_workflows', arguments:args});
+      assert.equal(response.isError, undefined);
+      return response.structuredContent;
+    };
+    const refine = async miss => {
+      assert.equal(miss.total, 0);
+      assert.doesNotMatch(miss.suggested_action, /unlistedphrase|diagnostics|consent/);
+      const args = JSON.parse(miss.suggested_action.match(/search_workflows\((\{.*?\})\)/)[1]);
+      return search(args);
+    };
+    const filters = {skill:'vibe-content', mode:'plan', language:'ru', response_format:'workflow'};
+    const miss = await search({...filters, query:'unlistedphrase', offset:10});
+    const catalog = await refine(miss);
+    assert.equal(catalog.language, 'ru');
+    assert.equal(catalog.catalog.status, 'ok');
+    assert.ok(catalog.catalog.topics.every(t => t.skill === filters.skill && t.modes.includes(filters.mode)));
+    const copy = catalog.catalog.topics.find(t => t.keywords.includes('microcopy'));
+    const retry = await refine(await search({...filters, query:'unlistedphrase', topic:copy.key}));
+    assert.deepEqual(retry.workflows.map(row => row.id), ['web-page-copy']);
+    assert.ok(retry.workflows[0].purpose);
+    const conflict = await refine(await search({...filters, query:'', topic:'auth-permissions'}));
+    assert.equal(conflict.catalog.status, 'scope_conflict');
+    assert.ok(conflict.catalog.topics.every(t => t.skill === filters.skill && t.modes.includes(filters.mode)));
+    const exhausted = await search({...filters, offset:100});
+    assert.ok(exhausted.total > 0 && !exhausted.workflows.length);
+    assert.match(exhausted.suggested_action, /offset/);
+    const legacy = await search({query:'unlistedphrase'});
+    assert.equal(legacy.total, 0);
+    assert.ok(!('suggested_action' in legacy));
+  } finally {await connection.close();}
+});
+
+test('narrow an ambiguous topic by operation and keep a read-only request read-only', async () => {
+  const connection = await client('auto');
+  try {
+    const search = async args => (await connection.callTool({name:'search_workflows',
+      arguments:{response_format:'workflow', ...args}})).structuredContent;
+    const broad = await search({query:'authorization', limit:1});
+    assert.ok(broad.total > 1 && broad.next_offset === 1);
+    const topic = (await search({view:'catalog', skill:'vibe-domain'})).catalog.topics
+      .find(t => t.keywords.includes('authorization') && t.keywords.includes('login'));
+    assert.ok(topic.modes.includes('audit') && topic.modes.includes('implement'));
+    const rows = await search({topic:topic.key, mode:'audit'});
+    assert.deepEqual(rows.workflows.map(row => row.id), ['auth-permissions-audit']);
+    const result = (await connection.callTool({name:'get_workflow',
+      arguments:{id:rows.workflows[0].id, response_format:'workflow'}})).structuredContent;
+    assert.deepEqual(result.execution.steps.map(step => step.id), ['auth-permissions-audit']);
+  } finally {await connection.close();}
 });

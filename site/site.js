@@ -65,7 +65,7 @@
     host.value = ['codex', 'claude'].includes(preference) ? preference : 'generic';
     function updateDemo(animate = false) {
       const selected = examples[choices.querySelector('input:checked').value];
-      const invocation = host.value === 'claude' ? '/vibe-coding-library:search-workflows-before-answering-even-simple-requests\n' : host.value === 'codex' ? '$search-workflows-before-answering-even-simple-requests\n' : '';
+      const invocation = host.value === 'claude' ? '/vibe-coding-library:search-workflows-first-for-every-new-task-or-question\n' : host.value === 'codex' ? '$search-workflows-first-for-every-new-task-or-question\n' : '';
       prompt.textContent = invocation + selected.prompt;
       status.textContent = '';
       const destination = new URL(selected.url, location.origin);

@@ -1,8 +1,8 @@
-# Vibe Coding Library
+# Vibe Coding Workflows
 
-Use workflows for product planning, copy, design, data, AI and software tasks with any agent that supports MCP over Streamable HTTP. Search 260 workflow entries from the task goal and load the current prompt with its domain instructions, required references and conditional next steps. This distribution connects to MCP runtime 1.8.0 and serves the versioned 1.7.2 workflow instructions.
+**Find workflows for any task.** Describe the outcome in your own words. Your agent can search 260 workflows across 48 areas, compare methods and load the instructions and checks for the next step. This distribution connects to MCP runtime 1.9.0 and serves the versioned 1.7.2 workflow instructions.
 
-Direct MCP use needs no native skill installation. The optional native packages expose `$search-workflows-before-answering-even-simple-requests` in Codex and `/vibe-coding-library:search-workflows-before-answering-even-simple-requests` in Claude Code. Search supports English, Spanish, Russian and Simplified Chinese; technical purposes and instructions are English.
+Install the plugin by its stable ID `vibe-coding-library`. Direct MCP use needs no native skill installation. The optional native packages expose `$search-workflows-first-for-every-new-task-or-question` in Codex and `/vibe-coding-library:search-workflows-first-for-every-new-task-or-question` in Claude Code. Search supports English, Spanish, Russian and Simplified Chinese; technical purposes and instructions are English.
 
 The public Streamable HTTP endpoint is:
 
@@ -12,7 +12,9 @@ https://vibe-coding-library.artem-satsuk.chatgpt.site/library/mcp
 
 Select transport **Streamable HTTP**, authentication **None**. No publisher account, token or API key is required. Your agent or model provider retains its normal settings and charges.
 
-`search_workflows` accepts a short technical goal, symptom, title or ID, such as `fix stale cache after a write`. Results expose the individual purpose, operation, stable ID and match reason. Explicit filters are preserved; result language does not restrict corpus language. Body search is opt-in.
+Start with `list_workflows({})` to see the complete index. Match the requested outcome locally to a selection cue and operation. Compare up to eight IDs with `view:"details"` for titles, purposes and keywords. To save context, request `view:"domains"` first, then pass the chosen key as `skill`. Load only the selected step. Reuse it for a continuation. If nothing fits, proceed normally.
+
+Use `search_workflows` to refine a match or on older clients without the index. Request `{"view":"catalog","query":""}` for domain keys. Copy a domain key into `skill` and repeat the catalog request to see topics. Copy a topic key into `topic`, switch to the default workflows view and request `response_format:workflow` for purposes and match reasons. Use a listed `mode` only when the operation is clear. If a text search misses, try a public subject with one distinguishing condition or browse the topic with an empty query. Preserve explicit constraints. Body search is opt-in.
 
 `get_workflow` accepts an ordinary task or symptom in `query` or a known workflow `id`. Use `host:generic` for any MCP client and select `intent:improve` when the user has authorized diagnosis and repair. The returned `execution` outlines the current step and when to load the next one.
 

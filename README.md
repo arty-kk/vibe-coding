@@ -1,8 +1,8 @@
 # Vibe Coding
 
-**Understand the code. Make the change. Verify the result.**
+**Find workflows for any task.**
 
-Engineering workflows for coding agents with MCP: project mapping, planning, code review, debugging, implementation and verification. The library offers 260 focused entry points; native offline packages provide 49 skills for Codex and Claude Code.
+Describe the result you need or the problem you see. An MCP-compatible agent can compare 260 workflows across 48 areas and load the instructions and checks for the next step. The separate offline plugin provides 49 local skills for Codex and Claude Code.
 
 ## Repository profile
 
@@ -10,7 +10,7 @@ Choose an [installation](#install) for the host. The [offline plugin](plugins/vi
 
 ## Product and design system
 
-Developers can browse by topic or search for a task, select a mode and open the matching workflow. The [catalog engine](site/catalog-engine.js), [browser interactions](site/site.js) and [stylesheet](site/site.css) define the site experience. The [MCP site](mcp/site/app) has its own layout and styles. In a coding agent, the host renders responses and controls tool permissions.
+You can browse by topic or search for a task, select a mode and open the matching workflow. The [catalog engine](site/catalog-engine.js), [browser interactions](site/site.js) and [stylesheet](site/site.css) define the site experience. The [MCP site](mcp/site/app) has its own layout and styles. The MCP client renders responses and controls tool permissions.
 
 [Browse the catalog](https://arty-kk.github.io/vibe-coding) · [Русский](README.ru.md) · [Releases](https://github.com/arty-kk/vibe-coding/releases) · [Support](https://github.com/arty-kk/vibe-coding/issues)
 
@@ -18,9 +18,9 @@ For a new homepage, start with `web-offer-synthesis` to prepare a proposal or `h
 
 ## Install
 
-### Vibe Coding Library via MCP
+### Vibe Coding Workflows via MCP
 
-[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) works with agents that support MCP through Streamable HTTP. Find a workflow for product planning, design, writing, data, AI or software development. The plugin uses one skill to search the catalog for each new goal and load a matching method. No publisher account, token or API key is required.
+[Vibe Coding Workflows](https://vibe-coding-library.artem-satsuk.chatgpt.site/) works with agents that support MCP through Streamable HTTP. Describe the goal in your own words. The selection skill can check whether a method fits before work begins. The agent decides whether to invoke it. No publisher account, token or API key is required.
 
 Add this Streamable HTTP endpoint to a compatible MCP client:
 
@@ -35,11 +35,9 @@ claude plugin marketplace add arty-kk/vibe-coding
 claude plugin install vibe-coding-library@vibe-coding
 ```
 
-For other agents, select transport **Streamable HTTP** and authentication **None**. The tools describe when to use the library; no native skill command is required. Native packages expose `/vibe-coding-library:search-workflows-before-answering-even-simple-requests` in Claude Code and `$search-workflows-before-answering-even-simple-requests` in Codex. See the [Library package](plugins/vibe-coding-library/README.md) for the tool and privacy contracts.
+For other agents, select transport **Streamable HTTP** and authentication **None**. The tools describe when to use the library; no native skill command is required. Native packages expose `/vibe-coding-library:search-workflows-first-for-every-new-task-or-question` in Claude Code and `$search-workflows-first-for-every-new-task-or-question` in Codex. See the [Library package](plugins/vibe-coding-library/README.md) for the tool and privacy contracts.
 
-For teams that want the library used on every substantial website task, add this convention to the project instructions read by your agent. In Codex this can be `AGENTS.md`, in Claude Code `CLAUDE.md`.
-
-> For homepage planning, building, completion or redesign, load the appropriate Vibe Coding method before drafting or editing. Start an offer proposal with `web-offer-synthesis`. Find an unknown method with `search_workflows` and load it with `get_workflow` using `response_format:workflow`. Use one step at a time.
+Call `list_workflows({})` for the full index and compare the goal locally. Reuse the list while it is current. For a smaller view, list domains and select a skill. Use `search_workflows` to refine a match. Load a matching ID with `get_workflow`. If nothing fits, proceed with the original task.
 
 ### Codex
 

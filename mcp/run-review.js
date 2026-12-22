@@ -13,7 +13,7 @@ const results = [];
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
   const tools = (await client.listTools()).tools;
-  assert.deepEqual(tools.map(tool => tool.name), ['search_workflows', 'get_workflow', 'get_website_plan_workflow']);
+  assert.deepEqual(tools.map(tool => tool.name), ['search_workflows', 'get_workflow', 'get_website_plan_workflow', 'list_workflows']);
   for (const [kind, list] of Object.entries(cases)) {
     for (const [index, scenario] of list.entries()) {
       const calls = [];
@@ -27,7 +27,15 @@ try {
           assert.ok(!output.isError, scenario.description);
           assert.ok(output.structuredContent, scenario.description);
           const data = output.structuredContent;
-          if (call.name === 'get_workflow') {
+          if (call.name === 'list_workflows') {
+            assert.equal(data.view, call.arguments.view ?? 'index');
+            assert.ok(data.workflows.some(row => row.id === 'mcp-protocol-auth-check'));
+            assert.ok(data.workflows.every(row => row.when_to_use && !row.files));
+            if (data.view === 'details') {
+              assert.deepEqual(data.workflows.map(row => row.id), call.arguments.ids);
+              assert.ok(data.workflows.every(row => row.purpose && row.keywords.length));
+            } else assert.ok(data.workflows.every(row => row.mode === 'check'));
+          } else if (call.name === 'get_workflow') {
             assert.equal(data.workflow.id, call.arguments.id);
             for (const file of data.files) assert.equal(createHash('sha256').update(file.text).digest('hex'), file.sha256);
             assert.equal(data.files.some(file => file.path === 'references/hosts.md'), call.arguments.host === 'claude');

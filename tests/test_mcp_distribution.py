@@ -53,13 +53,64 @@ class MCPDistributionTests(unittest.TestCase):
                     self.assertEqual(path.read_bytes(), packed)
                     source = packed.decode('utf-8')
                     self.assertIn(f'\nname: {path.parent.name}\n', source)
+                    self.assertIn('every-new-task', path.parent.name)
+                    self.assertIn('every new user task or question', source.split('---')[1])
+                    self.assertIn('{"view":"catalog","query":""}', source)
+                    policy = archive.read(prefix + f'skills/{distribution.SKILL}/agents/openai.yaml').decode()
+                    self.assertRegex(policy, r'(?m)^  allow_implicit_invocation: true$')
+                    self.assertIn(f'${distribution.SKILL} ', policy)
                     self.assertIn('get_workflow', source)
                     references = re.findall(r'`(?:id:)?([a-z]+(?:-[a-z]+)+)`', source)
+                    self.assertLess(source.index('list_workflows'), source.index('search_workflows'))
                     self.assertLess(source.index('search_workflows'), source.index('get_workflow'))
+                    self.assertIn('list_workflows({})', source)
                     self.assertTrue(set(references) <= ids, (path, set(references) - ids))
                 self.assertEqual([prefix + f'skills/{distribution.SKILL}/SKILL.md'],
                                  [name for name in archive.namelist() if name.endswith('/SKILL.md')])
                 self.assertNotRegex(portable['extensions']['com.openai']['interface']['longDescription'], r'Claude|Codex|ChatGPT')
+
+    def test_library_metadata_matches_native_packages_and_catalog(self):
+        def read(path):
+            return json.loads(path.read_text(encoding='utf-8'))
+
+        portable = read(distribution.PLUGIN/'plugin.json')
+        codex = read(distribution.PLUGIN/'.codex-plugin/plugin.json')
+        claude = read(distribution.PLUGIN/'.claude-plugin/plugin.json')
+        listing = next(entry for entry in read(ROOT/'.claude-plugin/marketplace.json')['plugins']
+                       if entry['name'] == portable['name'])
+        self.assertEqual(portable['name'], 'vibe-coding-library')
+        for other in (codex, claude, listing):
+            self.assertEqual(other['description'], portable['description'])
+        ui = portable['extensions']['com.openai']['interface']
+        self.assertEqual(ui, codex['interface'])
+        self.assertEqual(ui['displayName'], 'Vibe Coding Workflows')
+        policy = (distribution.PLUGIN/'skills'/distribution.SKILL/'agents/openai.yaml').read_text(encoding='utf-8')
+        self.assertEqual('Find workflows for any task', ui['shortDescription'])
+        self.assertTrue(portable['description'].startswith(ui['shortDescription']))
+        self.assertIn(f'short_description: "{ui["shortDescription"]}"', policy)
+        skill = (distribution.PLUGIN/'skills'/distribution.SKILL/'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn(f'description: "{ui["shortDescription"]}.', skill)
+        self.assertIn(f'display_name: "{ui["displayName"]}"', policy)
+        catalog = read(ROOT/'plugins/vibe-coding/catalog.json')['recipes']
+        translations = portable['extensions']['com.openai']['publication']['translations']
+        self.assertEqual(set(translations), {'zh-CN', 'ru-RU', 'es-ES'})
+        self.assertEqual(translations, codex['extensions']['com.openai']['publication']['translations'])
+        for text in [ui['longDescription'], *(t['description'] for t in translations.values())]:
+            self.assertIn(str(len(catalog)), text)
+            self.assertIn(str(len({r['skill'] for r in catalog})), text)
+        for subtitle in [ui['shortDescription'], *(t['subtitle'] for t in translations.values())]:
+            self.assertTrue(0 < len(subtitle) <= 30, subtitle)
+
+    def test_explicit_invocations_resolve_to_the_discoverable_skill(self):
+        codex = '$' + distribution.SKILL
+        claude = '/vibe-coding-library:' + distribution.SKILL
+        examples = (ROOT/'site/site.js').read_text(encoding='utf-8')
+        for command in (codex, claude):
+            self.assertIn(command + r'\n', examples)
+        content = json.loads((ROOT/'site/content.json').read_text(encoding='utf-8'))
+        for lang, page in content.items():
+            self.assertEqual(codex, page['workflowPrompt'].splitlines()[0], lang)
+            self.assertEqual(claude, page['workflowPromptClaude'].splitlines()[0], lang)
 
     def test_video_url_cannot_contain_credentials_or_use_a_local_transport(self):
         for url in ['http://127.0.0.1/demo.mp4', 'https://user:secret@example.invalid/demo', 'https://example.invalid/a b']:
@@ -108,7 +159,7 @@ class MCPDistributionTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stderr)
             with zipfile.ZipFile(output) as archive:
                 manifest = json.loads(archive.read('vibe-coding-library/plugin.json'))
-                self.assertEqual('数字产品工作流', manifest['extensions']['com.openai']['publication']['translations']['zh-CN']['subtitle'])
+                self.assertEqual('为任何任务查找工作流', manifest['extensions']['com.openai']['publication']['translations']['zh-CN']['subtitle'])
 
 
 if __name__ == '__main__':

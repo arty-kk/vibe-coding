@@ -74,7 +74,7 @@ def graph(version):
          'inLanguage': list(LANGUAGES), 'publisher': {'@id': BASE+'#maintainer'}},
         {'@type': 'SoftwareSourceCode', '@id': BASE+'#software', 'name': 'Vibe Coding Library',
          'url': BASE, 'codeRepository': REPO, 'version': version,
-         'description': 'Find engineering workflows and load website planning or implementation guidance with read-only MCP tools over Streamable HTTP.',
+         'description': 'Find workflows for any task. Search by goal and load instructions and checks with read-only MCP tools over Streamable HTTP.',
          'runtimePlatform': ['MCP clients with Streamable HTTP support'], 'programmingLanguage': ['Markdown', 'JavaScript'],
          'license': REPO+'/blob/main/LICENSE', 'isAccessibleForFree': True,
          'maintainer': {'@id': BASE+'#maintainer'},
@@ -132,12 +132,12 @@ def page(lang, path, title, description, body, content, resources, version,
 <meta property="og:image" content="{BASE}social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vibe Coding Library — engineering workflows for MCP-compatible coding agents">
+<meta property="og:image:alt" content="Vibe Coding Library — Find workflows for any task">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(description)}">
 <meta name="twitter:image" content="{BASE}social-card.png">
-<meta name="twitter:image:alt" content="Vibe Coding Library — engineering workflows for MCP-compatible coding agents">
+<meta name="twitter:image:alt" content="Vibe Coding Library — Find workflows for any task">
 <meta name="theme-color" content="{'#121a15' if on_home else '#f6f7f2'}">
 <link rel="icon" href="{PREFIX}icon.png" type="image/png">
 <link rel="stylesheet" href="{resources['css']}">
@@ -436,7 +436,7 @@ def build(destination=SITE):
 <p class="eyebrow">{e(row['category'])} · {e(locales['en']['modes'][row['mode']])}</p><h1>{e(title)}</h1>
 <p class="intro">{e(introduction)}</p><p class="fine">MCP library {mcp_version} · Instruction library {instruction_version} · English technical instructions</p><a id="catalog-back" class="text-link" href="{PREFIX}#catalog">← Back to search</a>
 <section class="run-workflow" aria-labelledby="run-title"><h2 id="run-title">Use this workflow</h2><p>{e(content['en']['workflowIntro'])}</p>
-<div class="tools prompt-options" hidden><label class="select-field" for="host">Coding agent<select id="host"><option value="generic">{e(content['en']['genericHost'])}</option><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
+<div class="tools prompt-options" hidden><label class="select-field" for="host">Agent<select id="host"><option value="generic">{e(content['en']['genericHost'])}</option><option value="codex">Codex</option><option value="claude">Claude Code</option></select></label>
 <label class="select-field" for="prompt-language">Prompt language<select id="prompt-language">{''.join(f'<option value="{code}">{label}</option>' for code,label in LANGUAGES.items())}</select></label></div>
 <label class="help" for="prompt">Prompt</label><textarea id="prompt" class="prompt" readonly>{e(prompt)}</textarea>
 <div class="actions"><button class="copy" id="copy" hidden>Copy prompt</button><span id="copy-status" class="status" role="status"></span><a href="{PREFIX}#install">Connect Vibe Coding Library</a></div>
@@ -448,7 +448,7 @@ def build(destination=SITE):
         output = page('en',path,title+' — Vibe Coding',description,body,content,resources,version,article={'title':title,'category':row['category'],'source':source_url,'version':instruction_version})
         write(destination,path+'index.html',output); paths.append(path)
     missing = '<section class="policy"><p class="eyebrow">404</p><h1>Page not found.</h1><p>This address does not match a published workflow.</p><p><a href="'+PREFIX+'#catalog">Find a workflow in the catalog →</a></p></section>'
-    write(destination,'404.html',page('en','404.html','Page not found — Vibe Coding','Find engineering workflows for MCP-compatible coding agents.',missing,content,resources,version,noindex=True))
+    write(destination,'404.html',page('en','404.html','Page not found — Vibe Coding','Search the workflow catalog by task or topic.',missing,content,resources,version,noindex=True))
     ET.register_namespace('', 'http://www.sitemaps.org/schemas/sitemap/0.9')
     sitemap = ET.Element('{http://www.sitemaps.org/schemas/sitemap/0.9}urlset')
     for path in sorted(paths):

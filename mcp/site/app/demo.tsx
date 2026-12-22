@@ -88,9 +88,33 @@ export function CopyEndpoint({endpoint, c}: {endpoint: string; c: UiCopy}) {
   </>;
 }
 
+type IndexRow = {id: string; mode: string; when_to_use: string};
+
+function WorkflowIndex({rows, c, busy, onLoad}: {
+  rows: IndexRow[]; c: UiCopy; busy: boolean; onLoad: (id: string) => void;
+}) {
+  const [filter, setFilter] = useState('');
+  const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = rows.filter(row => {
+    const terms = [row.id, row.when_to_use, c.modeLabels[row.mode] || row.mode].join(' ').toLowerCase();
+    return words.every(word => terms.includes(word));
+  });
+  return <section className="index-panel" aria-label={c.listAll}>
+    <label>{c.filterIndex}<input type="search" maxLength={240} value={filter}
+      onChange={event => setFilter(event.target.value)} /></label>
+    <p role="status">{matches.length ? text(c.indexCount, {total: rows.length, count: matches.length}) : c.noIndexMatch}</p>
+    <ul className="index-rows" key={filter}>{matches.map(row =>
+      <li key={row.id}><div><strong lang="en">{row.when_to_use}</strong>
+        <small>{c.modeLabels[row.mode] || row.mode} · <code>{row.id}</code></small></div>
+        <button type="button" disabled={busy} aria-label={c.load + ' · ' + row.id} onClick={() => onLoad(row.id)}>{c.load}</button>
+      </li>)}</ul>
+  </section>;
+}
+
 export default function Demo({modes, language: interfaceLanguage, version}: {modes: string[]; language: Language; version: string}) {
   const c = COPY[interfaceLanguage];
-  const [query, setQuery] = useState('MCP');
+  const [ready, setReady] = useState(false);
+  const [query, setQuery] = useState('');
   const [language, setLanguage] = useState<Language>(interfaceLanguage);
   const [mode, setMode] = useState('');
   const [skill, setSkill] = useState('');
@@ -103,6 +127,8 @@ export default function Demo({modes, language: interfaceLanguage, version}: {mod
   const [selected, setSelected] = useState<number | null>(null);
   const [scenario, setScenario] = useState('');
   const resultHeading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => { setReady(true); }, []);
 
   useEffect(() => {
     if (!busy && scenario) {
@@ -159,7 +185,7 @@ export default function Demo({modes, language: interfaceLanguage, version}: {mod
   return <section className="demo" id="try-library" aria-labelledby="find-title">
     <div className="section-heading"><div><p className="eyebrow">{c.try}</p><h2 id="find-title">{c.find}</h2></div><span className="live">{c.public}</span></div>
     <form onSubmit={event => {event.preventDefault(); void run([{name: 'search_workflows', arguments: searchArguments}], c.catalogSearch);}}>
-      <fieldset disabled={busy} className="search-grid">
+      <fieldset disabled={!ready || busy} aria-busy={!ready || busy} className="search-grid">
         <label className="query">{c.keywords}<input maxLength={240} value={query} onChange={event => {setQuery(event.target.value); setSelected(null);}} placeholder={c.placeholder} aria-describedby="search-hint" /></label>
         <label className="select-field">{c.catalogLanguage}<select value={language} onChange={event => {setLanguage(event.target.value as Language); setSelected(null);}}>{(Object.keys(LANGUAGES) as Language[]).map(value => <option key={value} value={value}>{LANGUAGES[value]}</option>)}</select></label>
         <label className="select-field">{c.operation}<select value={mode} onChange={event => {setMode(event.target.value); setSelected(null);}}><option value="">{c.allOperations}</option>{modes.map(value => <option key={value} value={value}>{c.modeLabels[value] || value}</option>)}</select></label>
@@ -169,6 +195,8 @@ export default function Demo({modes, language: interfaceLanguage, version}: {mod
     </form>
     <p className="hint" id="search-hint">{c.hint}</p>
     {canBrowseTopics && <div className="catalog-actions">
+      {supportsWorkflowResponse(version, [1, 9, 0]) && <button type="button" disabled={!ready || busy}
+        onClick={() => void run([{name: 'list_workflows', arguments: {}}], c.listAll)}>{c.listAll}</button>}
       <button type="button" disabled={busy} onClick={() => browseTopics(skill)}>{c.browseTopics}</button>
       {topic && <span className="active-topic"><span>{c.selectedTopic}: </span><code>{topic}</code>
         <button type="button" disabled={busy} onClick={() => void run([{name: 'search_workflows',
@@ -183,7 +211,8 @@ export default function Demo({modes, language: interfaceLanguage, version}: {mod
       {records.length > 0 && <div className="request-summary">{records.map((record, index) => <span key={index}><code>{record.call.name}</code><b>HTTP {record.status}</b></span>)}</div>}
       {data?.catalog && <TopicCatalog catalog={data.catalog} c={c} busy={busy}
         onDomain={(key, title) => browseTopics(key, title)} onTopic={chooseTopic} onRoot={() => browseTopics()} />}
-      {data?.workflows && !data?.catalog && <><p className="result-count">{text(c.searchCount, {total: data.total, count: data.workflows.length})}</p>{!data.workflows.length && <div className="empty"><p>{c.noResults}</p>{canBrowseTopics && <button type="button" disabled={busy} onClick={() => browseTopics(skill)}>{c.browseTopics}</button>}</div>}<div className="workflow-results">{data.workflows.map((row: any) => <article key={row.id}><div><span className="mode">{c.modeLabels[row.mode] || row.mode}</span><h3>{row.title}</h3><p>{row.summary}</p>{row.purpose && <p lang="en"><span className="metadata-label">{c.purpose}: </span>{row.purpose}</p>}{Array.isArray(row.match?.terms) && row.match.terms.length > 0 && <p className="match-terms">{c.matched}: {row.match.terms.join(', ')}</p>}<code>{row.id}</code></div><button disabled={busy} type="button" onClick={() => loadInstructions(row.id, row.title)}>{c.load}</button></article>)}</div></>}
+      {data?.view === 'index' && <WorkflowIndex rows={data.workflows} c={c} busy={busy} onLoad={id => loadInstructions(id, id)} />}
+      {data?.workflows && !data?.catalog && data.view !== 'index' && <><p className="result-count">{text(c.searchCount, {total: data.total, count: data.workflows.length})}</p>{!data.workflows.length && <div className="empty"><p>{c.noResults}</p>{canBrowseTopics && <button type="button" disabled={busy} onClick={() => browseTopics(skill)}>{c.browseTopics}</button>}</div>}<div className="workflow-results">{data.workflows.map((row: any) => <article key={row.id}><div><span className="mode">{c.modeLabels[row.mode] || row.mode}</span><h3>{row.title}</h3><p>{row.summary}</p>{row.purpose && <p lang="en"><span className="metadata-label">{c.purpose}: </span>{row.purpose}</p>}{Array.isArray(row.match?.terms) && row.match.terms.length > 0 && <p className="match-terms">{c.matched}: {row.match.terms.join(', ')}</p>}<code>{row.id}</code></div><button disabled={busy} type="button" onClick={() => loadInstructions(row.id, row.title)}>{c.load}</button></article>)}</div></>}
       {data?.files && <div className="loaded"><p className="eyebrow">{c.loaded}</p><h3>{data.workflow.title}</h3><p>{c.files}: <b>{data.files.length}</b> · {c.words}: <b>{data.words}</b> · {c.instructionVersion} {data.instruction_version} · {data.instruction_language.toUpperCase()}</p><details><summary>{c.sourceFiles}</summary><ul>{data.files.map((file: any) => <li key={file.path}><a href={file.source_url}>{file.path}</a><code>{file.sha256.slice(0,16)}…</code></li>)}</ul></details><details><summary>{c.readRecipe}</summary><pre>{data.files.find((file: any) => file.path.endsWith(`/${data.workflow.id}.md`))?.text}</pre></details></div>}
       {data?.execution && <InstructionOutline execution={data.execution} c={c} busy={busy} onLoad={id => loadInstructions(id, id, true)} />}
       {typeof data?.suggested_action === 'string' && <p className="suggested-action"><span>{c.suggestedAction}: </span><span lang="en">{data.suggested_action}</span></p>}

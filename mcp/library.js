@@ -41,6 +41,59 @@ function rankWorkflows(query, {skill = '', mode = '', full_text = false} = {}) {
   return engine.select(prepared, {q: query, topic: skill, action: mode, full: full_text}, bodies).matches;
 }
 
+export function listWorkflows({view = 'index', skill, ids, mode, language = 'en'} = {}) {
+  const base = {version: VERSION, instruction_version: INSTRUCTION_VERSION, view};
+  if (view === 'domains') {
+    if (skill || ids) throw catalogError('invalid_list_scope', 'Use domains without skill or ids. Choose index to narrow the list.');
+    const {domains} = discovery.catalog({mode, language});
+    return {...base, total: domains.length, domains};
+  }
+  if (view === 'details' && !skill && !ids) {
+    throw catalogError('invalid_list_scope', 'Choose a skill or up to eight listed ids for details. Use index for the full list.');
+  }
+  if (ids?.some(id => !byId.has(id))) {
+    throw catalogError('unknown_id', 'Unknown workflow ID. Refresh list_workflows and copy an exact id.');
+  }
+  const rows = ids ? [...new Set(ids)].map(id => byId.get(id)) : library.recipes;
+  const workflows = rows.filter(row => (!skill || row.skill === skill) && (!mode || row.mode === mode))
+    .map(({id, mode, when_to_use, skill, purpose, keywords}) => view === 'details'
+      ? {id, mode, when_to_use, skill, title: library.locales[language].titles[id], purpose, keywords}
+      : {id, mode, when_to_use});
+  return {...base, total: workflows.length, workflows};
+}
+
+function catalogGuidance(catalog) {
+  switch (catalog.status) {
+    case 'unknown_topic':
+      return 'Unknown topic. Check the returned keys or browse its domain with an empty catalog query. Correct an inferred key, preserve explicit constraints.';
+    case 'scope_conflict':
+      return 'The topic conflicts with the domain or mode. Check only inferred filters against the returned alternatives. If explicit constraints conflict, report the conflict.';
+    case 'empty_scope':
+      return 'No method supports these filters. Revisit only inferred filters. If all constraints are explicit, stop and explain the gap.';
+  }
+  return catalog.level === 'domains'
+    ? 'Match the goal to a title and keywords. Copy domains[].key into skill and repeat search_workflows with view:catalog and query:"". This list contains no instructions.'
+    : 'Copy topics[].key into topic and choose a supported mode if known. Use search_workflows with query:"" and response_format:workflow to compare purposes. Load a clear workflow_ids match directly by id.';
+}
+
+function searchGuidance({query, skill, mode, topic, full_text, language}, total, page, nextOffset) {
+  if (page.length) {
+    const more = nextOffset === null ? '' : ' If needed, repeat this search with offset ' + nextOffset + '.';
+    return 'Compare purpose and mode. Load a matching id with get_workflow and response_format:workflow. If several fit, narrow by a distinguishing condition or operation.' + more;
+  }
+  if (total) return 'Past the last result. Reset offset to zero. Follow next_offset only while the query and filters stay unchanged.';
+  const scope = {skill, topic, mode, language};
+  if (topic && query.trim()) {
+    const browse = {query: '', ...scope, response_format: 'workflow'};
+    return 'Check the topic without extra words. Try search_workflows(' + JSON.stringify(browse) + '). If still empty, check the domain and mode against the catalog.';
+  }
+  const browse = {view: 'catalog', query: '', ...scope};
+  const retry = query.trim()
+    ? 'Retry with one listed keyword and a distinguishing symptom.' + (full_text ? '' : ' Use full_text:true only for a term inside instructions.')
+    : 'Check for conflicting filters.';
+  return 'Inspect available keys with search_workflows(' + JSON.stringify(browse) + '). ' + retry + ' Preserve explicit filters. Stop when no plausible alternative remains.';
+}
+
 export function searchWorkflows({query = '', skill, mode, topic, view = 'workflows', language = 'en', full_text = false, limit = 5, offset = 0}) {
   if (skill && !SKILLS.includes(skill)) throw catalogError('unknown_skill', 'Unknown skill. Use a skill identifier returned by search_workflows.');
   if (view === 'catalog' || topic && !discovery.byTopic.has(topic)) {
@@ -49,25 +102,16 @@ export function searchWorkflows({query = '', skill, mode, topic, view = 'workflo
     return {version: VERSION, instruction_version: INSTRUCTION_VERSION, language,
       total: view === 'catalog' ? (catalog.level === 'domains' ? catalog.domains.length : catalog.topics.length) : 0,
       next_offset: null, workflows: [], catalog,
-      suggested_action: catalog.status === 'unknown_topic'
-        ? 'The supplied topic key does not exist. Choose a key from this actual catalog; do not invent a keyword or stop at the unknown key.'
-        : catalog.status === 'scope_conflict'
-          ? 'That topic does not support the supplied domain/operation combination. The catalog lists alternatives within the same explicit scope; select one only if it fits the task.'
-        : catalog.status === 'empty_scope'
-          ? 'No catalog topics support these domain/operation filters. Preserve explicit user constraints. Check whether your inferred operation/domain was correct; do not substitute an unrelated workflow.'
-        : catalog.level === 'domains'
-          ? 'Choose the domain key that fits the user’s goal, then call search_workflows with view:catalog and skill:<that key>. The catalog contains metadata only, not prompt bodies.'
-          : 'Choose a returned topic key and call search_workflows with topic:<that key> and the requested mode. Reuse known keys for this library version. Then load a returned workflow ID with get_workflow.'};
+      suggested_action: catalogGuidance(catalog)};
   }
   const matches = rankWorkflows(query, {skill, mode, full_text});
   const scoped = topic ? matches.filter(({entry}) => discovery.byTopic.get(topic).recipe_ids.includes(entry.id)) : matches;
   const page = scoped.slice(offset, offset + limit);
+  const nextOffset = offset + page.length < scoped.length ? offset + page.length : null;
   return {version: VERSION, instruction_version: INSTRUCTION_VERSION, language, total: scoped.length,
-    next_offset: offset + page.length < scoped.length ? offset + page.length : null,
+    next_offset: nextOffset,
     workflows: page.map(({entry, match}) => ({...metadata(entry, language), match: {kind: match.kind, terms: match.terms}})),
-    suggested_action: page.length
-      ? 'Choose the workflow whose purpose and operation fit the task, then call get_workflow with its ID and response_format:workflow. Titles are localized; the purpose and instructions are English. This search has not inspected your project.'
-      : 'Retry with a short technical area and one concrete symptom. If the area is unclear, use view:catalog with an empty query to choose a listed domain or topic. Keep the supplied filters. If the client lacks view:catalog, browse with an empty query and the same filters.'};
+    suggested_action: searchGuidance({query, skill, mode, topic, full_text, language}, scoped.length, page, nextOffset)};
 }
 
 function workflowForQuery(query) {

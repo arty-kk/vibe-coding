@@ -15,6 +15,14 @@ from topic_index import build_topics
 
 def build_library():
     catalog = json.loads((PLUGIN / 'catalog.json').read_text(encoding='utf-8'))
+    cues = json.loads((HERE/'selection-cues.json').read_text(encoding='utf-8'))
+    if set(cues) != {row['id'] for row in catalog['recipes']}:
+        raise ValueError('Selection cues must cover exactly the current workflow IDs.')
+    for row in catalog['recipes']:
+        cue = cues[row['id']]
+        if not isinstance(cue, str) or not cue.strip() or len(cue) > 90 or not cue.isprintable():
+            raise ValueError(f'Invalid selection cue: {row["id"]}')
+        row['when_to_use'] = cue
     workflows = load_workflows(PLUGIN, catalog['recipes'])
     discovery = build_topics(PLUGIN, catalog['recipes'], workflows)
     version = json.loads((PLUGIN / 'plugin.json').read_text(encoding='utf-8'))['version']

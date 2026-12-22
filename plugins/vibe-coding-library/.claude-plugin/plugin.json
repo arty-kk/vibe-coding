@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-library",
-  "version": "1.8.0",
-  "description": "Search the workflow library for each new task and load the relevant instructions when a method fits.",
+  "version": "1.9.0",
+  "description": "Find workflows for any task. Describe the result you want or the problem you see. Match it to a method in the catalog and load only the instructions and checks that fit.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"
@@ -11,10 +11,12 @@
   "license": "MIT",
   "keywords": [
     "workflows",
-    "product",
-    "design",
+    "skills",
+    "task planning",
+    "problem solving",
+    "analysis",
     "writing",
-    "analytics",
+    "design",
     "development",
     "review",
     "mcp"

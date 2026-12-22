@@ -2,7 +2,7 @@ import * as z from 'zod/v4';
 import {MODES, VERSION} from './metadata.js';
 
 export const requestErrorCodes = new Set([
-  'invalid_catalog_query', 'unknown_skill', 'no_match', 'ambiguous', 'invalid_selector', 'unknown_id'
+  'invalid_list_scope', 'invalid_catalog_query', 'unknown_skill', 'no_match', 'ambiguous', 'invalid_selector', 'unknown_id'
 ]);
 
 export const categories = z.object({

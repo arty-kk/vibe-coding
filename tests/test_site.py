@@ -62,6 +62,17 @@ class SiteTests(unittest.TestCase):
         broken=copy.deepcopy(self.locales);broken['zh-CN']['ui']['promptClaude']='Use {skill}.'
         with self.assertRaisesRegex(ValueError,'mismatched placeholders'): site.validate_locales(broken,self.rows)
 
+    def test_catalog_and_mcp_share_localized_task_headlines(self):
+        manifest=json.loads((site.LIBRARY_PLUGIN/'plugin.json').read_text(encoding='utf-8'))
+        title=manifest['extensions']['com.openai']['interface']['shortDescription']
+        console=(ROOT/'mcp/site/app/copy.ts').read_text(encoding='utf-8')
+        self.assertEqual(title, self.content['en']['headline']+' '+self.content['en']['accent'])
+        for lang, content in self.content.items():
+            page=self.pages[site.route(lang)+'index.html']
+            self.assertIn(f"{site.e(content['headline'])} <span>{site.e(content['accent'])}</span>",page)
+            self.assertIn(f"headline: '{content['headline']}', accent: '{content['accent']}'",console)
+            self.assertIn(f"<title>{site.e(content['title'])}</title>",page)
+
     def test_library_product_version_is_separate_from_instruction_sources(self):
         product=json.loads((site.LIBRARY_PLUGIN/'plugin.json').read_text(encoding='utf-8'))['version']
         instructions=json.loads((site.PLUGIN/'plugin.json').read_text(encoding='utf-8'))['version']
