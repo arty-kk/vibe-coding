@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-library",
   "version": "1.8.0",
-  "description": "Find a workflow for a project goal, from an early idea or a confusing screen to a data question, a bug or a release.",
+  "description": "Search the workflow library for each new task and load the relevant instructions when a method fits.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"

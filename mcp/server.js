@@ -1,13 +1,12 @@
 import {createMcpHandler, McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import {VERSION, LANGUAGES, MODES, SKILLS} from './metadata.js';
-import {diagnostics, lookup} from './diagnostics.js';
+import {diagnostics, searchDiagnostics, lookup} from './diagnostics.js';
 
 const annotations = {readOnlyHint: true, destructiveHint: false, openWorldHint: false};
 const instructions = [
-  'Consider the user’s desired outcome in any language, including rough ideas and vague symptoms. Check for relevant methods for product decisions, writing and localization, design, data, AI, documentation, software, testing and releases.',
-  'Use search_workflows to explore an unfamiliar task. Choose a real domain with view:catalog and an empty query, then inspect its topics and load the matching ID with get_workflow. Continue normally if no method fits.',
-  'Call get_website_plan_workflow before drafting a site plan that covers sections, content order or how visitors contact the business. Use it for early planning even when no project files exist. Choose offer for audience and positioning or architecture for the stack and modules.',
+  'Check workflow coverage at the start of a new task. Use search_workflows with view:catalog and an empty query for an unfamiliar goal. Match the user’s intended outcome in any language to a listed purpose and operation.',
+  'Load a matching ID with get_workflow. Continue normally if no method fits. Use get_website_plan_workflow for a selected website planning step.',
   'Apply the current step within the requested scope. Load later steps when reached. Keep private details out of queries. Omit diagnostics unless the user explicitly opts in.'
 ].join(' ');
 const websitePlans = {
@@ -58,21 +57,21 @@ function output(value, format) {
   return {structuredContent: value, content: [{type: 'text', text: JSON.stringify(value)}]};
 }
 
-export function buildServer() {
+export function buildServer(countGap) {
   const server = new McpServer({name: 'vibe-coding-library', version: VERSION}, {
     capabilities: {tools: {}},
     instructions
   });
   server.registerTool('search_workflows', {
     title: 'Find a workflow for a goal, question or symptom',
-    description: 'Check the library for a relevant method when someone asks for a plan, better wording, a clearer interface, a website, a product decision, a metric check, AI evaluation, documentation, a fix or a review. Describe the goal or a symptom in ordinary words. For an unfamiliar goal, browse with view:catalog and an empty query, choose a domain by meaning, then inspect its topics. Load a matching ID with get_workflow. Omit private details.',
+    description: 'Check whether a workflow fits a new request before answering or acting. Describe the goal or a symptom in ordinary words. To check any topic privately, use view:catalog with an empty query, then compare the goal to the listed domains and methods. Load a relevant ID with get_workflow. If nothing fits, continue the task normally.',
     inputSchema: z.object({
       query: z.string().max(240).default('').describe('Describe a short task or symptom in ordinary language, or give a title or exact ID. Keep the purpose and relevant symptom or constraint. Omit source code, credentials and personal data.'),
       view: z.enum(['workflows', 'catalog']).default('workflows').describe('Choose workflows to rank a task description. Choose catalog with an empty query to list domains, or topics and workflow IDs for the supplied skill.'),
       skill: z.enum(SKILLS).optional().describe('Use an exact returned domain key, such as vibe-web-strategy for offers and page structure or vibe-landing for builds. Combine filters to narrow the result.'),
       topic: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100).optional().describe('Copy an exact topic key from the catalog to restrict the results to its member workflows.'),
       mode: z.enum(MODES).optional().describe('Choose audit to inspect, implement to make an authorized change, check to verify, review to assess a patch, or plan to prepare work. Omit the filter when unsure.'),
-      language, diagnostics, response_format: responseFormat.default('legacy'),
+      language, diagnostics: searchDiagnostics, response_format: responseFormat.default('legacy'),
       full_text: z.boolean().default(false).describe('Set true to search instruction bodies when catalog metadata is insufficient.'),
       limit: z.number().int().min(1).max(10).default(5).describe('Request up to ten results. Omit for five.'),
       offset: z.number().int().min(0).default(0).describe('Pass the returned next_offset to load the next page.')
@@ -82,7 +81,7 @@ export function buildServer() {
       workflows: z.array(workflow.extend({match: z.object({kind: z.enum(['browse', 'catalog', 'instruction_body', 'exact_id', 'exact_title', 'alias']), terms: z.array(z.string())}).optional()}))}),
     annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
   }, async args => {
-    const result = await lookup('search_workflows', args, library => library.searchWorkflows(args));
+    const result = await lookup('search_workflows', args, library => library.searchWorkflows(args), countGap);
     return result.isError ? result : output(result, args.response_format);
   });
   server.registerTool('get_workflow', {
@@ -98,7 +97,7 @@ export function buildServer() {
     outputSchema: workflowBundle,
     annotations, _meta: {securitySchemes: [{type: 'noauth'}]}
   }, async args => {
-    const result = await lookup('get_workflow', args, library => library.getWorkflow(args));
+    const result = await lookup('get_workflow', args, library => library.getWorkflow(args), countGap);
     return result.isError ? result : output(result, args.response_format ?? (args.query ? 'workflow' : 'legacy'));
   });
   server.registerTool('get_website_plan_workflow', {
@@ -119,9 +118,14 @@ export function buildServer() {
   return server;
 }
 
-const handler = createMcpHandler(buildServer, {maxRequestBodySize: 65536});
+export function createLibraryHandler(countGap) {
+  const handler = createMcpHandler(() => buildServer(countGap), {maxRequestBodySize: 65536});
+  return request => serve(request, handler);
+}
 
-export async function handleMcp(request) {
+export const handleMcp = createLibraryHandler();
+
+async function serve(request, handler) {
   const origin = request.headers.get('origin');
   const url = new URL(request.url);
   // Anonymous access is intentional: every tool only reads the compiled public library.

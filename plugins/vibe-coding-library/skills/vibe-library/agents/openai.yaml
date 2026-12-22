@@ -1,6 +1,0 @@
-interface:
-  display_name: "Vibe Coding Library"
-  short_description: "Find a workflow for the task at hand"
-  default_prompt: "Use $vibe-library to find and apply a workflow for my goal."
-policy:
-  allow_implicit_invocation: true

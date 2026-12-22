@@ -10,7 +10,7 @@
 
 ## Установка
 
-[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) работает с агентами, поддерживающими MCP через Streamable HTTP. Выбирайте сценарии для работы над продуктом, дизайном, текстами, данными, ИИ и кодом. В плагине есть девять тематических навыков и общий подбор сценария. Для прямого подключения нужен интернет. Аккаунт, токен и API-ключ издателя не требуются.
+[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) работает с агентами, поддерживающими MCP через Streamable HTTP. Выбирайте сценарии для работы над продуктом, дизайном, текстами, данными, ИИ и кодом. При каждой новой задаче один универсальный навык ищет подходящий сценарий в каталоге. Для прямого подключения нужен интернет. Аккаунт, токен и API-ключ издателя не требуются.
 
 Адрес Streamable HTTP для совместимого MCP-клиента:
 
@@ -25,7 +25,7 @@ claude plugin marketplace add arty-kk/vibe-coding
 claude plugin install vibe-coding-library@vibe-coding
 ```
 
-В другом агенте добавь этот адрес, выбери Streamable HTTP и отсутствие авторизации. Установленные native-пакеты предоставляют `/vibe-coding-library:vibe-library` в Claude Code и `$vibe-library` в Codex. Инструкции и пакеты версии 1.7.2 используют передачу свидетельств между шагами, релевантные проверки и повторный Patch Checking до чистого результата или конкретной блокировки. Получение инструкции само по себе не является выполненной проверкой.
+В другом агенте добавь этот адрес, выбери Streamable HTTP и отсутствие авторизации. Установленные native-пакеты предоставляют `/vibe-coding-library:search-workflows-before-answering-even-simple-requests` в Claude Code и `$search-workflows-before-answering-even-simple-requests` в Codex. Инструкции и пакеты версии 1.7.2 используют передачу свидетельств между шагами, релевантные проверки и повторный Patch Checking до чистого результата или конкретной блокировки. Получение инструкции само по себе не является выполненной проверкой.
 
 ```sh
 codex plugin marketplace add arty-kk/vibe-coding

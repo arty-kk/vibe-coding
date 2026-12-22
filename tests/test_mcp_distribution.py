@@ -44,7 +44,8 @@ class MCPDistributionTests(unittest.TestCase):
                 self.assertEqual(video, review['demo_recording_url'])
                 self.assertEqual(json.loads((distribution.PLUGIN/'plugin.json').read_text(encoding='utf-8'))['version'], portable['version'])
                 skills = sorted((distribution.PLUGIN/'skills').glob('*/SKILL.md'))
-                self.assertEqual(10, len(skills))
+                self.assertEqual(1, len(skills))
+                self.assertEqual(distribution.SKILL, skills[0].parent.name)
                 catalog = json.loads((ROOT/'plugins/vibe-coding/catalog.json').read_text(encoding='utf-8'))
                 ids = {row['id'] for row in catalog['recipes']}
                 for path in skills:
@@ -54,10 +55,10 @@ class MCPDistributionTests(unittest.TestCase):
                     self.assertIn(f'\nname: {path.parent.name}\n', source)
                     self.assertIn('get_workflow', source)
                     references = re.findall(r'`(?:id:)?([a-z]+(?:-[a-z]+)+)`', source)
-                    self.assertTrue(references, path)
+                    self.assertLess(source.index('search_workflows'), source.index('get_workflow'))
                     self.assertTrue(set(references) <= ids, (path, set(references) - ids))
-                self.assertEqual((distribution.PLUGIN/'skills/vibe-library/SKILL.md').read_bytes(),
-                                 archive.read(prefix + 'skills/vibe-library/SKILL.md'))
+                self.assertEqual([prefix + f'skills/{distribution.SKILL}/SKILL.md'],
+                                 [name for name in archive.namelist() if name.endswith('/SKILL.md')])
                 self.assertNotRegex(portable['extensions']['com.openai']['interface']['longDescription'], r'Claude|Codex|ChatGPT')
 
     def test_video_url_cannot_contain_credentials_or_use_a_local_transport(self):

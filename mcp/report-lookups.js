@@ -33,7 +33,8 @@ function collect(record) {
   const workflow = workflowIds.has(event.workflow) ? event.workflow : undefined;
   const domain = SKILLS.includes(event.domain) ? event.domain : undefined;
   const filter = MODES.includes(event.filter) ? event.filter : undefined;
-  count(lookups, {tool: event.tool, ...labels.data, outcome: event.outcome, concepts, workflow, domain, filter});
+  const feedback = event.outcome === 'catalog' && event.feedback === 'no_fit' ? 'no_fit' : undefined;
+  count(lookups, {tool: event.tool, ...labels.data, outcome: event.outcome, feedback, concepts, workflow, domain, filter});
 }
 
 for await (const line of createInterface({input: process.stdin})) {

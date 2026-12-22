@@ -20,7 +20,7 @@ For a new homepage, start with `web-offer-synthesis` to prepare a proposal or `h
 
 ### Vibe Coding Library via MCP
 
-[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) works with agents that support MCP through Streamable HTTP. Find a workflow for product planning, design, writing, data, AI or software development. The optional plugin adds nine task-specific skills and a general selector. No publisher account, token or API key is required.
+[Vibe Coding Library](https://vibe-coding-library.artem-satsuk.chatgpt.site/) works with agents that support MCP through Streamable HTTP. Find a workflow for product planning, design, writing, data, AI or software development. The plugin uses one skill to search the catalog for each new goal and load a matching method. No publisher account, token or API key is required.
 
 Add this Streamable HTTP endpoint to a compatible MCP client:
 
@@ -35,7 +35,7 @@ claude plugin marketplace add arty-kk/vibe-coding
 claude plugin install vibe-coding-library@vibe-coding
 ```
 
-For other agents, select transport **Streamable HTTP** and authentication **None**. The tools describe when to use the library; no native skill command is required. Native packages expose `/vibe-coding-library:vibe-library` in Claude Code and `$vibe-library` in Codex. See the [Library package](plugins/vibe-coding-library/README.md) for the tool and privacy contracts.
+For other agents, select transport **Streamable HTTP** and authentication **None**. The tools describe when to use the library; no native skill command is required. Native packages expose `/vibe-coding-library:search-workflows-before-answering-even-simple-requests` in Claude Code and `$search-workflows-before-answering-even-simple-requests` in Codex. See the [Library package](plugins/vibe-coding-library/README.md) for the tool and privacy contracts.
 
 For teams that want the library used on every substantial website task, add this convention to the project instructions read by your agent. In Codex this can be `AGENTS.md`, in Claude Code `CLAUDE.md`.
 

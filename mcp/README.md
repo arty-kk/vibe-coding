@@ -25,6 +25,8 @@ Run `node mcp/report-lookups.js < events.ndjson` after generating the library to
 
 Omit `diagnostics` for standard use. A client with the user's explicit consent can attach a category to a single call, for example `{"diagnostics":{"consent":true,"trigger":"implicit","area":"product","operation":"audit"}}`. Only send the field to a server that advertises it. Use `unknown` when the caller cannot identify how a request started.
 
+Check the private `workflow_gaps` table in Sites for cumulative opted-in request counts. The `no_match` rows count empty lookups. The `no_fit` rows count client feedback after reviewing a catalog, supplied once per unmet goal through `diagnostics.feedback` with `view:catalog`. Keep the two measures separate because a task can produce both. Counts measure calls, including potential retries, and cannot identify individual users.
+
 Read `workflow_lookup` events in the hosting logs. Group by trigger, area, operation, outcome and public catalog concepts. A search with zero results and a failed query-based load both report `no_match`. Count these separately by tool. Use `page_exhausted` for an out-of-range page. Count the ordinary `tool_error` log separately to avoid counting the same call twice. Per-call diagnostics describe requests that reached the tool handler. They cannot measure missed activations or reconstruct the original prompt.
 
 ## Local development
@@ -41,7 +43,7 @@ The local endpoint binds to `127.0.0.1:3105/mcp`. `generate.py` validates catalo
 
 ## Hosting
 
-The deployed public endpoint is `https://vibe-coding-library.artem-satsuk.chatgpt.site/library/mcp`. `site/app` contains the reviewed routes, console and policies for a Sites Vinext checkout. Set up the standard Sites starter in an isolated checkout, retain its build integration and configure `@modelcontextprotocol/server` 2.3.1 and Zod 4.3.6. Persist the Site's returned project ID, then stage with:
+The deployed public endpoint is `https://vibe-coding-library.artem-satsuk.chatgpt.site/library/mcp`. `site/app` contains the reviewed routes, console and policies for a Sites Vinext checkout. Set up the standard Sites starter in an isolated checkout, retain its build integration and configure `@modelcontextprotocol/server` 2.3.1 and Zod 4.3.6. Keep the Site project ID and set its D1 binding to `DB`. Stage the source, then generate a migration with `npm run db:generate` in the hosting checkout whenever the schema changes.
 
 ```sh
 python3 mcp/generate.py

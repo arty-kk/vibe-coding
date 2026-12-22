@@ -24,6 +24,7 @@ if json.loads((HERE/'generated/metadata.json').read_text(encoding='utf-8')) != b
 if (HERE/'generated/catalog-engine.js').read_text(encoding='utf-8') != build_engine():
     parser.error('Compiled search engine is stale; regenerate before staging.')
 shutil.copytree(HERE/'site/app', destination/'app', dirs_exist_ok=True)
+shutil.copyfile(HERE/'site/db/schema.ts', destination/'db/schema.ts')
 target = destination/'lib/vibe'
 target.mkdir(parents=True, exist_ok=True)
 for name in ('server.js', 'metadata.js', 'library.js', 'workflow.js', 'discovery.js', 'diagnostics.js', 'review-cases.json'):

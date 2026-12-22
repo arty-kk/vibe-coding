@@ -64,6 +64,10 @@ class EvaluationRecordTests(unittest.TestCase):
         self.mcp_activation = json.loads(MCP_ACTIVATION.read_text(encoding='utf-8'))
         self.task_discovery = json.loads(TASK_DISCOVERY.read_text(encoding='utf-8'))
 
+    def current_digest(self, name):
+        target = self.task_discovery['renamed'].get(name, name)
+        return hashlib.sha256((ROOT/target).read_bytes()).hexdigest()
+
     def task_fingerprint(self, name, expected):
         change = self.task_discovery['changes'].get(name)
         if change:
@@ -270,7 +274,7 @@ class EvaluationRecordTests(unittest.TestCase):
                     self.assertEqual(expected, change['before'])
                     expected = change['after']
                 expected = self.revised_fingerprint(name, expected)
-                self.assertEqual(expected, hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+                self.assertEqual(expected, self.current_digest(name), name)
         self.assertTrue(all(case['observed'] and case['limits'] for case in self.current['checks']))
 
     def test_website_changes_have_separate_evidence_without_rewriting_release_results(self):
@@ -281,7 +285,7 @@ class EvaluationRecordTests(unittest.TestCase):
             self.assertEqual(self.website['artifacts'][name], change['after'])
         for name, expected in self.website['artifacts'].items():
             expected = self.revised_fingerprint(name, expected)
-            self.assertEqual(expected, hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(expected, self.current_digest(name), name)
         self.assertTrue(self.website['checks'])
         self.assertTrue(all(case['observed'] and case['limits'] for case in self.website['checks']))
 
@@ -325,7 +329,7 @@ class EvaluationRecordTests(unittest.TestCase):
         for section in ('instructions', 'inputs_and_artifacts'):
             for name, expected in self.revision[section].items():
                 expected = self.listing_fingerprint(name, expected)
-                self.assertEqual(expected, hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+                self.assertEqual(expected, self.current_digest(name), name)
         self.assertTrue(self.revision['limits'])
         self.assertTrue(all(case['observed'] and case['limits'] for case in self.revision['checks']))
 
@@ -347,11 +351,11 @@ class EvaluationRecordTests(unittest.TestCase):
         self.assertEqual('1.5.0', self.library['release'])
         self.assertFalse(set(self.library['changes']) & set(self.revision['instructions']))
         for name, change in self.library['changes'].items():
-            self.assertEqual(self.portability_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.portability_fingerprint(name, change['after']), self.current_digest(name), name)
             self.assertTrue(change['before'])
             self.assertTrue(change['review'])
         for name, expected in self.library['new_files'].items():
-            self.assertEqual(self.portability_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.portability_fingerprint(name, expected), self.current_digest(name), name)
         self.assertIn('mcp/server.js', self.library['new_files'])
         self.assertIn('plugins/vibe-coding-library/skills/vibe-library/SKILL.md', self.library['new_files'])
         self.assertTrue(self.library['checks'])
@@ -362,66 +366,66 @@ class EvaluationRecordTests(unittest.TestCase):
         self.assertEqual('1.5.0', self.portability['baseline']['release'])
         self.assertFalse(set(self.portability['changes']) & set(self.revision['instructions']))
         for name, change in self.portability['changes'].items():
-            self.assertEqual(self.site_refresh_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.site_refresh_fingerprint(name, change['after']), self.current_digest(name), name)
             self.assertTrue(change['review'])
 
     def test_website_refresh_preserves_instruction_release_and_records_its_sources(self):
         self.assertEqual(hashlib.sha256(PORTABILITY.read_bytes()).hexdigest(), self.site_refresh['baseline']['sha256'])
         self.assertFalse(set(self.site_refresh['changes']) & set(self.revision['instructions']))
         for name, change in self.site_refresh['changes'].items():
-            self.assertEqual(self.site_policy_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.site_policy_fingerprint(name, change['after']), self.current_digest(name), name)
         for name, expected in self.site_refresh['new_files'].items():
-            self.assertEqual(self.site_policy_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.site_policy_fingerprint(name, expected), self.current_digest(name), name)
         self.assertTrue(self.site_refresh['checks'])
 
     def test_site_policy_correction_preserves_the_published_website_record(self):
         self.assertEqual(hashlib.sha256(SITE_REFRESH.read_bytes()).hexdigest(), self.site_policies['baseline']['sha256'])
         self.assertFalse(set(self.site_policies['changes']) & set(self.revision['instructions']))
         for name, change in self.site_policies['changes'].items():
-            self.assertEqual(self.polishing_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.polishing_fingerprint(name, change['after']), self.current_digest(name), name)
         for name, expected in self.site_policies['new_files'].items():
-            self.assertEqual(self.polishing_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.polishing_fingerprint(name, expected), self.current_digest(name), name)
         self.assertTrue(self.site_policies['checks'])
 
     def test_workflow_revision_has_sequential_review_and_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(SITE_POLICIES.read_bytes()).hexdigest(), self.polishing['baseline']['sha256'])
         for name, change in self.polishing['changes'].items():
-            self.assertEqual(self.ci_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.ci_fingerprint(name, change['after']), self.current_digest(name), name)
             self.assertTrue(change['review'])
         for name, expected in self.polishing['new_files'].items():
-            self.assertEqual(self.ci_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.ci_fingerprint(name, expected), self.current_digest(name), name)
         ledger = json.loads((ROOT/'review/skill-polish-1.6.0.json').read_text(encoding='utf-8'))
         self.assertEqual(ledger['order'], ledger['completed'])
         self.assertEqual(47, len(ledger['completed']))
         self.assertIsNone(ledger['current'])
         for record in ledger['records'].values():
             for name, expected in record['fingerprints'].items():
-                self.assertEqual(self.search_key_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+                self.assertEqual(self.search_key_fingerprint(name, expected), self.current_digest(name), name)
         self.assertTrue(self.polishing['limits'])
 
     def test_ci_encoding_correction_preserves_the_product_release(self):
         self.assertEqual(hashlib.sha256(POLISHING.read_bytes()).hexdigest(), self.ci_utf8['baseline']['sha256'])
         self.assertTrue(all(name.startswith('tests/') for name in self.ci_utf8['changes']))
         for name, change in self.ci_utf8['changes'].items():
-            self.assertEqual(self.search_key_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.search_key_fingerprint(name, change['after']), self.current_digest(name), name)
 
     def test_key_catalog_revision_retains_history_and_current_inputs(self):
         self.assertEqual(hashlib.sha256(CI_UTF8.read_bytes()).hexdigest(), self.search_keys['baseline']['sha256'])
         for name, change in self.search_keys['changes'].items():
-            self.assertEqual(self.ci_temp_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.ci_temp_fingerprint(name, change['after']), self.current_digest(name), name)
         for name, expected in self.search_keys['new_files'].items():
-            self.assertEqual(self.ci_temp_fingerprint(name, expected), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.ci_temp_fingerprint(name, expected), self.current_digest(name), name)
         self.assertEqual(hashlib.sha256(SEARCH_KEYS.read_bytes()).hexdigest(), self.ci_temp['baseline']['sha256'])
         self.assertEqual({'.github/workflows/openai-distribution.yml', 'tests/test_evaluations.py'}, set(self.ci_temp['changes']))
         for name, change in self.ci_temp['changes'].items():
-            self.assertEqual(self.web_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.web_fingerprint(name, change['after']), self.current_digest(name), name)
 
     def test_website_release_artifacts_preserve_baseline(self):
         self.assertEqual(hashlib.sha256(CI_TEMP.read_bytes()).hexdigest(), self.web['baseline']['sha256'])
         for name, value in self.web['changes'].items():
-            self.assertEqual(self.redesign_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.redesign_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.web['new_files'].items():
-            self.assertEqual(self.redesign_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.redesign_fingerprint(name, value), self.current_digest(name), name)
 
     def test_redesign_retains_release_and_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(WEB.read_bytes()).hexdigest(), self.redesign['baseline']['sha256'])
@@ -429,19 +433,19 @@ class EvaluationRecordTests(unittest.TestCase):
         approved = ('site/', 'docs/', 'scripts/build_site.py', 'tests/test_evaluations.py', 'tests/test_site.py')
         for name, value in self.redesign['changes'].items():
             self.assertTrue(name.startswith(approved), name)
-            self.assertEqual(self.material_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.material_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.redesign['new_files'].items():
             self.assertTrue(name.startswith(approved), name)
-            self.assertEqual(self.material_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.material_fingerprint(name, value), self.current_digest(name), name)
 
 
     def test_material_release_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(SITE_REDESIGN.read_bytes()).hexdigest(), self.material['baseline']['sha256'])
         self.assertTrue(self.material['checks'])
         for name, value in self.material['changes'].items():
-            self.assertEqual(self.controls_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.controls_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.material['new_files'].items():
-            self.assertEqual(self.controls_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.controls_fingerprint(name, value), self.current_digest(name), name)
 
     def test_site_controls_have_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MATERIAL.read_bytes()).hexdigest(), self.controls['baseline']['sha256'])
@@ -449,66 +453,66 @@ class EvaluationRecordTests(unittest.TestCase):
         approved = ('site/', 'docs/', 'scripts/build_site.py', 'tests/test_evaluations.py')
         for name, change in self.controls['changes'].items():
             self.assertTrue(name.startswith(approved), name)
-            self.assertEqual(self.browser_fingerprint(name, change['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.browser_fingerprint(name, change['after']), self.current_digest(name), name)
         for name, value in self.controls['new_files'].items():
             self.assertTrue(name.startswith(approved), name)
-            self.assertEqual(self.browser_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.browser_fingerprint(name, value), self.current_digest(name), name)
 
     def test_browser_acceptance_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(SITE_CONTROLS.read_bytes()).hexdigest(), self.browser_acceptance['baseline']['sha256'])
         self.assertTrue(self.browser_acceptance['checks'])
         for name, value in self.browser_acceptance['changes'].items():
-            self.assertEqual(self.routing_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.routing_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.browser_acceptance['new_files'].items():
-            self.assertEqual(self.routing_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.routing_fingerprint(name, value), self.current_digest(name), name)
 
     def test_mcp_routing_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(BROWSER_ACCEPTANCE.read_bytes()).hexdigest(), self.mcp_routing['baseline']['sha256'])
         self.assertEqual(self.mcp_routing['instruction_version'], self.browser_acceptance['release'])
         self.assertTrue(self.mcp_routing['checks'])
         for name, value in self.mcp_routing['changes'].items():
-            self.assertEqual(self.query_refinement_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.query_refinement_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.mcp_routing['new_files'].items():
-            self.assertEqual(value, hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(value, self.current_digest(name), name)
 
     def test_mcp_query_refinement_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MCP_ROUTING.read_bytes()).hexdigest(), self.mcp_query_refinement['baseline']['sha256'])
         self.assertEqual(self.mcp_query_refinement['instruction_version'], self.mcp_routing['instruction_version'])
         self.assertTrue(self.mcp_query_refinement['checks'])
         for name, value in self.mcp_query_refinement['changes'].items():
-            self.assertEqual(self.one_call_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.one_call_fingerprint(name, value['after']), self.current_digest(name), name)
 
     def test_mcp_one_call_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MCP_QUERY_REFINEMENT.read_bytes()).hexdigest(), self.mcp_one_call['baseline']['sha256'])
         self.assertEqual(self.mcp_one_call['instruction_version'], self.mcp_query_refinement['instruction_version'])
         self.assertTrue(self.mcp_one_call['checks'])
         for name, value in self.mcp_one_call['changes'].items():
-            self.assertEqual(self.website_plan_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.website_plan_fingerprint(name, value['after']), self.current_digest(name), name)
 
     def test_mcp_website_plan_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MCP_ONE_CALL.read_bytes()).hexdigest(), self.mcp_website_plan['baseline']['sha256'])
         self.assertEqual(self.mcp_website_plan['instruction_version'], self.mcp_one_call['instruction_version'])
         self.assertTrue(self.mcp_website_plan['checks'])
         for name, value in self.mcp_website_plan['changes'].items():
-            self.assertEqual(self.fast_startup_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.fast_startup_fingerprint(name, value['after']), self.current_digest(name), name)
 
     def test_mcp_fast_startup_has_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MCP_WEBSITE_PLAN.read_bytes()).hexdigest(), self.mcp_fast_startup['baseline']['sha256'])
         self.assertEqual(self.mcp_fast_startup['instruction_version'], self.mcp_website_plan['instruction_version'])
         self.assertTrue(self.mcp_fast_startup['checks'])
         for name, value in self.mcp_fast_startup['changes'].items():
-            self.assertEqual(self.everyday_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.everyday_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.mcp_fast_startup['new_files'].items():
-            self.assertEqual(self.everyday_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.everyday_fingerprint(name, value), self.current_digest(name), name)
 
     def test_mcp_everyday_requests_have_current_fingerprints(self):
         self.assertEqual(hashlib.sha256(MCP_FAST_STARTUP.read_bytes()).hexdigest(), self.mcp_everyday['baseline']['sha256'])
         self.assertEqual(self.mcp_everyday['instruction_version'], self.mcp_fast_startup['instruction_version'])
         self.assertTrue(self.mcp_everyday['checks'])
         for name, value in self.mcp_everyday['changes'].items():
-            self.assertEqual(self.symptom_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.symptom_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in self.mcp_everyday['new_files'].items():
-            self.assertEqual(self.symptom_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.symptom_fingerprint(name, value), self.current_digest(name), name)
 
     def test_mcp_symptom_routing_has_current_fingerprints(self):
         record = self.mcp_symptom_routing
@@ -516,9 +520,9 @@ class EvaluationRecordTests(unittest.TestCase):
         self.assertEqual(self.mcp_everyday['instruction_version'], record['instruction_version'])
         self.assertTrue(record['checks'])
         for name, value in record['changes'].items():
-            self.assertEqual(self.activation_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.activation_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in record['new_files'].items():
-            self.assertEqual(self.activation_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.activation_fingerprint(name, value), self.current_digest(name), name)
 
     def test_mcp_activation_has_current_fingerprints(self):
         record = self.mcp_activation
@@ -526,9 +530,9 @@ class EvaluationRecordTests(unittest.TestCase):
         self.assertEqual(self.mcp_symptom_routing['instruction_version'], record['instruction_version'])
         self.assertTrue(record['checks'])
         for name, value in record['changes'].items():
-            self.assertEqual(self.task_fingerprint(name, value['after']), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.task_fingerprint(name, value['after']), self.current_digest(name), name)
         for name, value in record['new_files'].items():
-            self.assertEqual(self.task_fingerprint(name, value), hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(self.task_fingerprint(name, value), self.current_digest(name), name)
 
     def test_task_discovery_has_current_fingerprints(self):
         record = self.task_discovery
@@ -538,9 +542,9 @@ class EvaluationRecordTests(unittest.TestCase):
         self.assertEqual(self.mcp_activation['instruction_version'], record['instruction_version'])
         self.assertTrue(record['checks'])
         for name, value in record['changes'].items():
-            self.assertEqual(value['after'], hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(value['after'], self.current_digest(name), name)
         for name, value in record['new_files'].items():
-            self.assertEqual(value, hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), name)
+            self.assertEqual(value, self.current_digest(name), name)
 
 
 if __name__ == '__main__':

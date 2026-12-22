@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {handleMcp} from './server.js';
 import {libraryStatus} from './metadata.js';
 
-export function startServer(port = 0) {
+export function startServer(port = 0, handle = handleMcp) {
   const server = createServer(async (incoming, outgoing) => {
     try {
       const chunks = []; let size = 0;
@@ -18,7 +18,7 @@ export function startServer(port = 0) {
         const body = Buffer.concat(chunks);
         const request = new Request(base + incoming.url, {method: incoming.method, headers: incoming.headers,
           ...(['GET', 'HEAD'].includes(incoming.method) ? {} : {body})});
-        response = await handleMcp(request);
+        response = await handle(request);
       } else response = new Response('Not found', {status: 404});
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
       outgoing.end(Buffer.from(await response.arrayBuffer()));

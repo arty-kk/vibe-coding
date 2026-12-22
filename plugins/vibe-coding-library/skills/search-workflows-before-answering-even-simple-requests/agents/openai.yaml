@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vibe Coding Library"
+  short_description: "Find a matching workflow for a new task"
+  default_prompt: "Use $search-workflows-before-answering-even-simple-requests to find and apply a suitable workflow for my goal."
+policy:
+  allow_implicit_invocation: true

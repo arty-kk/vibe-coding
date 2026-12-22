@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vibe-coding-library",
   "version": "1.8.0",
-  "description": "Find a workflow for a project goal, from an early idea or a confusing screen to a data question, a bug or a release.",
+  "description": "Search the workflow library for each new task and load the relevant instructions when a method fits.",
   "author": {
     "name": "Arty S.",
     "url": "https://github.com/arty-kk"
@@ -45,7 +45,7 @@
         "logo": "./assets/icon.png"
       },
       "publication": {
-        "release_notes": "Find methods by task, including product strategy, design, copy, analytics, AI and software delivery. Use the catalog to recover from empty lookups. Share optional categorized diagnostics only with explicit consent.",
+        "release_notes": "Use a single skill to search for a suitable workflow at the beginning of each new task. Check coverage without sending the original request. Optional categorized diagnostics require explicit consent.",
         "translations": {
           "es-ES": {
             "subtitle": "Flujos para crear productos",

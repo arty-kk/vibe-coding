@@ -15,21 +15,10 @@ from package_openai import metadata_errors
 
 REPO = Path(__file__).resolve().parents[1]
 PLUGIN = REPO / 'plugins/vibe-coding-library'
-TASK_SKILLS = (
-    'evaluate-ai-and-data-pipelines',
-    'debug-bugs-and-failing-tests',
-    'design-websites-and-interfaces',
-    'map-code-plan-architecture-and-document',
-    'plan-product-and-user-journeys',
-    'reconcile-report-numbers-and-user-metrics',
-    'review-changes-and-prepare-releases',
-    'write-copy-localize-and-improve-seo',
-    'shorten-button-text-and-write-form-error-messages',
-)
+SKILL = 'search-workflows-before-answering-even-simple-requests'
 FILES = ['.claude-plugin/plugin.json', '.codex-plugin/plugin.json', '.mcp.json', 'LICENSE',
          'README.md', 'assets/icon.png', 'mcp.json', 'plugin.json',
-         'skills/vibe-library/SKILL.md', 'skills/vibe-library/agents/openai.yaml',
-         *(f'skills/{name}/SKILL.md' for name in TASK_SKILLS)]
+         f'skills/{SKILL}/SKILL.md', f'skills/{SKILL}/agents/openai.yaml']
 
 
 def public_https(value):

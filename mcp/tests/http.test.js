@@ -2,7 +2,7 @@ import {test, before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {Client, StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 import {startServer} from '../dev.js';
-import {handleMcp} from '../server.js';
+import {createLibraryHandler, handleMcp} from '../server.js';
 
 let server, url;
 before(async () => {server = await startServer(); url = `http://127.0.0.1:${server.address().port}/mcp`;});
@@ -29,9 +29,9 @@ for (const mode of ['legacy', 'auto']) {
       assert.match(tools[2].description, /^Load the read-only planning method/);
       if (mode === 'legacy') {
         const instructions = connection.getInstructions();
-        assert.match(instructions, /product decisions, writing and localization, design, data, AI, documentation, software/);
+        assert.match(instructions, /Check workflow coverage at the start of a new task/);
         assert.match(instructions, /view:catalog and an empty query/);
-        assert.match(instructions, /Call get_website_plan_workflow before drafting a site plan/);
+        assert.match(instructions, /Use get_website_plan_workflow for a selected website planning step/);
       }
       for (const tool of tools) {
         assert.deepEqual(tool.annotations, {readOnlyHint: true, destructiveHint: false, openWorldHint: false});
@@ -175,6 +175,47 @@ test('diagnostics distinguish misses from successful loads and keep request text
     assert.equal(lookups[7].workflow, 'web-page-architecture');
     assert.doesNotMatch(JSON.stringify(events), /restricted-example|arbitraryxyz|unlistedfeature|private-value|secret-topic/);
   } finally { await connection.close(); }
+});
+
+test('only opted-in empty lookups and separately reported gaps increment counters', async t => {
+  const increments = [];
+  const handler = createLibraryHandler(async gap => {
+    increments.push(gap);
+    if (gap.subject === 'other') throw new Error('test storage unavailable');
+  });
+  const local = await startServer(0, handler);
+  const warnings = [];
+  t.mock.method(console, 'info', () => {});
+  const connection = new Client({name: 'coverage-test', version: '1.0.0'}, {versionNegotiation: {mode: 'auto'}});
+  const diagnostics = {consent: true, trigger: 'implicit', area: 'creative', operation: 'write', format: 'audio'};
+  const search = args => connection.callTool({name: 'search_workflows', arguments: args});
+  try {
+    await connection.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${local.address().port}/mcp`)));
+    t.mock.method(console, 'warn', line => warnings.push(JSON.parse(line)));
+    await search({query: 'zzzz-missing'});
+    await search({query: 'SQL', diagnostics});
+    await search({view: 'catalog', diagnostics});
+    await search({query: 'SQL', offset: 1000, diagnostics});
+    assert.equal(increments.length, 0);
+    await search({query: 'restricted-example-561@example.invalid missingzz', diagnostics});
+    assert.equal(increments.length, 1);
+    assert.equal(increments[0].kind, 'no_match');
+    const feedback = {...diagnostics, feedback: 'no_fit', subject: 'entertainment'};
+    await search({view: 'catalog', diagnostics: feedback});
+    assert.deepEqual(increments[1], {kind: 'no_fit', tool: 'search_workflows', trigger: 'implicit',
+      area: 'creative', operation: 'write', format: 'audio', subject: 'entertainment'});
+    const invalid = await search({view: 'catalog', diagnostics: {...feedback, subject: 'private-value'}});
+    assert.ok(invalid.isError);
+    assert.equal(increments.length, 2);
+    const result = await search({view: 'catalog', diagnostics: {...feedback, subject: 'other'}});
+    assert.equal(result.structuredContent.catalog.status, 'ok');
+    assert.deepEqual(warnings, [{event: 'gap_counter_error', tool: 'search_workflows'}]);
+    assert.doesNotMatch(JSON.stringify(increments), /private-value|restricted-example|missingzz/);
+  } finally {
+    await connection.close();
+    local.closeAllConnections();
+    await new Promise(resolve => local.close(resolve));
+  }
 });
 
 test('Origin denial and malformed protocol do not look like successful tool calls', async () => {
